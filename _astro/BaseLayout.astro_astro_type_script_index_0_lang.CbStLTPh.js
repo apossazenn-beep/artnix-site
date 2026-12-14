@@ -162,7 +162,7 @@ function initHeroMorph(cleanups, reducedMotion) {
   const layers = Array.from(host.querySelectorAll("[data-morph-layer]"));
   const tabs = Array.from(host.querySelectorAll("[data-morph-tab]"));
   if (!layers.length) return;
-  let cur = 0, timer = 0, paused = false;
+  let cur = 0, autoTimer = 0;
 
   const setMode = (idx) => {
     cur = ((idx % layers.length) + layers.length) % layers.length;
@@ -175,38 +175,47 @@ function initHeroMorph(cleanups, reducedMotion) {
     });
   };
 
+  const scheduleNext = () => {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = 0; }
+    if (reducedMotion) return;
+    autoTimer = setTimeout(() => {
+      if (!document.hidden) setMode(cur + 1);
+      scheduleNext();
+    }, 4000);
+  };
+  cleanups.push(() => { if (autoTimer) clearTimeout(autoTimer); });
+
+  const holdThenResume = (idx) => {
+    setMode(idx);
+    scheduleNext();
+  };
+
   tabs.forEach((btn, i) => {
-    const fn = (ev) => { ev.stopPropagation(); paused = true; setMode(i); restartLater(); };
+    const fn = (ev) => { ev.stopPropagation(); holdThenResume(i); };
     btn.addEventListener("click", fn);
     cleanups.push(() => btn.removeEventListener("click", fn));
   });
 
-  const onClickStage = () => { paused = true; setMode(cur + 1); restartLater(); };
+  const onClickStage = () => { holdThenResume(cur + 1); };
   host.addEventListener("click", onClickStage);
   cleanups.push(() => host.removeEventListener("click", onClickStage));
 
-  // Sync discipline hover on Home Hero (1->Web, 2->Web/Shop, 3->Brand/Deck, 4->Deck/System)
-  const mapIdx = [1, 1, 2, 3];
+  // 1-to-1 sync with Home Hero disciplines:
+  // 1. Сайты (0), 2. Магазины (1), 3. Брендинг и презентации (2, auto-cycles to КП=3), 4. Подряд для агентств (4)
+  const mapIdx = [0, 1, 2, 4];
   document.querySelectorAll("[data-hero-index]").forEach((link, idx) => {
-    const onE = () => { paused = true; setMode(mapIdx[idx] ?? 0); };
-    const onL = () => { paused = false; };
+    const onE = () => {
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = 0; }
+      setMode(mapIdx[idx] ?? 0);
+    };
+    const onL = () => { scheduleNext(); };
     link.addEventListener("pointerenter", onE);
     link.addEventListener("pointerleave", onL);
     cleanups.push(() => { link.removeEventListener("pointerenter", onE); link.removeEventListener("pointerleave", onL); });
   });
 
-  let resumeT = 0;
-  const restartLater = () => {
-    if (resumeT) clearTimeout(resumeT);
-    resumeT = setTimeout(() => { paused = false; }, 6500);
-  };
-  cleanups.push(() => { if (resumeT) clearTimeout(resumeT); });
-
-  if (!reducedMotion) {
-    timer = setInterval(() => { if (!paused && !document.hidden) setMode(cur + 1); }, 3600);
-    cleanups.push(() => clearInterval(timer));
-  }
   setMode(0);
+  scheduleNext();
 }
 
 function initDeckInspector(cleanups) {

@@ -4444,7 +4444,8 @@ void main() {
   const points=new Wa(ptGeo,ptMat);
   root.add(points);
 
-  let W=0, Z=0, mx=0, my=0, sx=0, sy=0, visible=!1, rafId=0, lastT=performance.now(), lastFov=46, tSec=0;
+  let W=0, Z=0, mx=0, my=0, sx=0, sy=0, visible=!1, rafId=0, lastT=performance.now(), lastFov=46, tSec=0, flowZ=0;
+  const STEP=2.65, SPAN=FRAMES*STEP;
   const sm=(a0,b0,v)=>{const u=Math.max(0,Math.min(1,(v-a0)/(b0-a0)));return u*u*(3-2*u)};
 
   const applyTheme=light=>{
@@ -4481,47 +4482,59 @@ void main() {
     sx+=(mx-sx)*0.06;
     sy+=(my-sy)*0.06;
 
-    // 3-act choreography:
+    // 3-act choreography + infinite forward glide into depth!
     // align (0 -> 1): frames & particles snap from slight chaos into laser-aligned architectural precision
     const align=sm(0.04,0.44,Z);
     const chaos=1-align;
-    const exitSoft=1-sm(0.84,1.0,Z)*0.55;
+    // Continuous forward drift accelerates subtly once scrolled deep into the portal
+    flowZ+=dt*(1.15+Z*1.45);
+    const travel=Z*15.5+flowZ;
 
-    // Camera glides steadily forward THROUGH the 9 architectural viewport portals!
-    const camZ=7.2-Z*16.2;
-    const fov=46+sm(0.10,0.75,Z)*14;
+    // Fixed reference camera while infinite corridor seamlessly streams past forever!
+    const camZ=6.2;
+    const fov=46+sm(0.08,0.85,Z)*12;
     if(Math.abs(fov-lastFov)>0.06){lastFov=fov;n.fov=fov;n.updateProjectionMatrix()}
 
     n.position.set(sx*0.42, sy*0.26, camZ);
     n.lookAt(sx*0.12, sy*0.08, camZ-9.0);
 
-    // Update each architectural portal frame (depth fade + chaos->order alignment + subtle breathing)
+    // Infinite wrapping of 9 architectural viewport portals (always gliding deeper, never stalls at scroll end!)
     for(let k=0;k<FRAMES;k++){
       const f=frameGroups[k];
-      const dz=camZ-f.group.position.z; // positive = in front of camera
-      f.group.rotation.z=f.seedAngle*chaos + Math.sin(tSec*0.55+k*0.6)*0.008*chaos;
+      const wrapped=((travel-k*STEP)%SPAN+SPAN)%SPAN; // 0..SPAN
+      const zWorld=camZ-SPAN+wrapped; // glides from far horizon (camZ-SPAN) toward & past camera (camZ)
+      const dz=camZ-zWorld; // positive = in front of camera
+      f.group.position.z=zWorld;
+      f.group.rotation.z=f.seedAngle*chaos + Math.sin(tSec*0.55+k*0.6)*0.007*chaos;
       f.group.position.x=f.seedX*chaos;
       f.group.position.y=f.seedY*chaos;
 
-      // Smooth fade when far away OR right as frame sweeps past camera lens
-      const nearFade=sm(0.25,2.4,dz);
-      const farFade=1-sm(10.5,21.0,dz);
+      // Smooth fade at far horizon and right as frame sweeps past lens
+      const nearFade=sm(0.22,2.6,dz);
+      const farFade=1-sm(12.5,SPAN-0.6,dz);
       const pulse=0.88+0.12*Math.sin(tSec*1.8-k*0.7);
-      const op=Math.max(0,nearFade*farFade)*exitSoft;
-      frameMats[k].opacity=(isLight?0.34:0.46)*op*pulse;
-      accentMats[k].opacity=(isLight?0.78:0.92)*op;
+      const op=Math.max(0,nearFade*farFade);
+      frameMats[k].opacity=(isLight?0.34:0.48)*op*pulse;
+      accentMats[k].opacity=(isLight?0.78:0.94)*op;
     }
 
-    // Perspective blueprint floor & ceiling intensify cleanly once architecture locks in
-    gridMat.opacity=(isLight?0.10:0.13)*(0.45+align*0.95)*exitSoft;
+    // Infinite perspective blueprint floor & ceiling scroll smoothly in sync with corridor!
+    gridLines.position.z=travel%STEP;
+    gridMat.opacity=(isLight?0.10:0.14)*(0.48+align*0.92);
 
-    // Morph particles from scattered chaos -> snapped blueprint intersections
+    // Morph particles from scattered chaos -> snapped blueprint intersections, wrapping infinitely in Z!
     const arr=ptAttr.array;
-    for(let k=0;k<N_PTS*3;k++){
-      arr[k]=pChaos[k]+(pOrder[k]-pChaos[k])*align;
+    const pSpan=27.0;
+    for(let k=0;k<N_PTS;k++){
+      const i3=k*3;
+      arr[i3]=pChaos[i3]+(pOrder[i3]-pChaos[i3])*align;
+      arr[i3+1]=pChaos[i3+1]+(pOrder[i3+1]-pChaos[i3+1])*align;
+      const basePz=pChaos[i3+2]+(pOrder[i3+2]-pChaos[i3+2])*align;
+      const wPz=((basePz+travel+21.5)%pSpan+pSpan)%pSpan-21.5;
+      arr[i3+2]=wPz;
     }
     ptAttr.needsUpdate=!0;
-    ptMat.opacity=(isLight?0.55:0.72)*exitSoft;
+    ptMat.opacity=isLight?0.55:0.74;
 
     e.render(t,n);
     rafId=requestAnimationFrame(renderFrame);
