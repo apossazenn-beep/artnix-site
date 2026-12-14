@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>КРОЙ / Технологичная городская верхняя одежда 3L</title>
+  <meta name="description" content="Архитектурная городская верхняя одежда из трёхслойной мембраны 20 000 мм с проклейкой швов и модульным утеплением.">
+  <link rel="stylesheet" href="assets/css/kroj.css">
+</head>
+<body>
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="/#scene-gallery"><span aria-hidden="true">&larr;</span><span>Вернуться в кейс ARTNIX</span></a>
+      <span class="return-bar__meta">Демонстрационный сайт / Technical Urban Outerwear</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="./" aria-label="КРОЙ на главную">
+        <svg class="brand-lockup__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" stroke="#111317" stroke-width="1.8"/>
+          <path d="M8 7V25M8 16L21 7M14 13L23 25" stroke="#111317" stroke-width="2.4" stroke-linecap="square"/>
+          <path d="M24 5H27V8M5 24V27H8" stroke="#1B49FF" stroke-width="1.8"/>
+        </svg>
+        <span class="brand-lockup__text">КРОЙ</span>
+        <span class="brand-lockup__tag">SYS 3L / RU</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link site-nav__link--active" href="./">Лукбук</a>
+        <a class="site-nav__link" href="#membrane">Мембрана 3L</a>
+        <a class="site-nav__link" href="#collection">Коллекция</a>
+        <a class="site-nav__link" href="catalog/">Полный каталог</a>
+        <a class="site-nav__link" href="#fitting">Подбор размера</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="cart-btn" data-open-cart aria-label="Открыть корзину">
+          <span class="cart-btn__label">Корзина</span>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.6"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.6"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="./">Лукбук</a>
+        <a class="mobile-drawer__link" href="#membrane">Мембрана 3L</a>
+        <a class="mobile-drawer__link" href="#collection">Коллекция</a>
+        <a class="mobile-drawer__link" href="catalog/">Полный каталог (8 SKU)</a>
+        <a class="mobile-drawer__link" href="#fitting">Подбор размера</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero__top-band">
+        <div class="container">
+          <div class="hero__headline-grid">
+            <h1 class="hero__title hero-enter" id="heroTitle">Инженерная верхняя одежда для сырого города</h1>
+            <div class="hero__summary hero-enter hero-enter--d1">
+              <p class="hero__lead">Модульные парки, тренчи и утепляющие слои из трёхслойной мембраны. Герметичная проклейка каждого шва лентой 13 мм и анатомический крой без лишнего объёма.</p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="#collection">Выбрать модель</a>
+                <a class="btn btn--outline" href="#membrane">Разбор 3L-мембраны</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="hero__board hero-enter hero-enter--d2">
+          <div class="draft-stage">
+            <div class="draft-stage__header">
+              <span class="draft-stage__code">ЧЕРТЁЖ ЛЕКАЛА / SKU KR-МАСШТАБ 1:10</span>
+              <div class="draft-tabs" role="group" aria-label="Режим отображения лекала">
+                <button type="button" class="draft-tab" data-draft-mode="front" aria-pressed="true">Спереди</button>
+                <button type="button" class="draft-tab" data-draft-mode="back" aria-pressed="false">Со спины</button>
+                <button type="button" class="draft-tab" data-draft-mode="seams" aria-pressed="false">Карта швов</button>
+              </div>
+            </div>
+            <div class="draft-canvas">
+              <div class="draft-figure">
+                <div id="heroDraftFigure" style="width:100%;display:flex;justify-content:center;"></div>
+                <div class="draft-figure__caption" id="heroDraftCaption">KR-Фронтальное лекало</div>
+              </div>
+              <div class="draft-callouts">
+                <div class="callout-row"><div class="callout-row__code">УЗЕЛ A1 / КАПЮШОН</div><p class="callout-row__title">Трёхосевой штормовой козырёк</p><p class="callout-row__desc">Фиксирует боковой обзор при повороте головы и отводит поток дождя мимо лица.</p></div>
+                <div class="callout-row"><div class="callout-row__code">УЗЕЛ B2 / ФУРНИТУРА</div><p class="callout-row__title">Молнии YKK AquaGuard #8</p><p class="callout-row__desc">Полиуретановое ламинирование зубцов держит прямой ливень без ветрозащитной планки.</p></div>
+                <div class="callout-row"><div class="callout-row__code">УЗЕЛ C3 / МОДУЛЬНОСТЬ</div><p class="callout-row__title">Внутренние крепления под лайнер</p><p class="callout-row__desc">Жилет KR-04 пристёгивается за 20 секунд, переводя шелл из режима +8 C в зимний -15 C.</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="hero__spec-col">
+            <div class="spec-ledger">
+              <div class="spec-cell"><div class="spec-cell__label">Водостойкость</div><div class="spec-cell__val">20 000 мм</div><div class="spec-cell__sub">Столб воды ISO 811</div></div>
+              <div class="spec-cell"><div class="spec-cell__label">Паропроницаемость</div><div class="spec-cell__val">15 000 г/м2</div><div class="spec-cell__sub">Отвод влаги за 24 ч</div></div>
+              <div class="spec-cell"><div class="spec-cell__label">Проклейка швов</div><div class="spec-cell__val">13 мм</div><div class="spec-cell__sub">100% термическая лента</div></div>
+              <div class="spec-cell"><div class="spec-cell__label">Пропитка DWR</div><div class="spec-cell__val">C0 Eco</div><div class="spec-cell__sub">Без фторуглеродов</div></div>
+            </div>
+            <div class="hero__drop-box">
+              <div class="hero__drop-top"><h2 class="hero__drop-title">Парка-шелл 3L «ШТОРМ-01»</h2><span class="hero__drop-price">38 900 &#8381;</span></div>
+              <p class="hero__drop-text">Флагман капсулы в 3 цветах и 5 размерах XS-XL. Откройте карточку для сверки таблицы мерок и добавления в заказ.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn--primary btn--sm" data-open-product="kr-01">Открыть карточку KR-01</button>
+                <a class="btn btn--outline-light btn--sm" href="catalog/">Все 8 моделей</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--dark" id="membrane" aria-labelledby="membraneHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><span class="kicker kicker--light">Интерактивная схема пакета тканей</span><h2 class="section-title" id="membraneHeading">Архитектура трёхслойной мембраны 3L</h2></div>
+          <p class="section-desc">Нажимайте на слои схемы или кнопки справа, чтобы изучить роль каждого слоя в защите от ливня, ветра и перегрева при быстрой ходьбе.</p>
+        </div>
+        <div class="membrane-grid" data-reveal>
+          <div class="membrane-stage">
+            <svg class="membrane-svg" viewBox="0 0 720 430" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Послойная диаграмма трёхслойной мембраны 3L">
+              <defs><pattern id="ripGrid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M14 0H0V14" stroke="rgba(244,245,247,0.16)" stroke-width="0.8"/></pattern></defs>
+              <!-- Rain & wind top arrows -->
+              <g opacity="0.9">
+                <path d="M380 20 L380 56" stroke="#6B93FF" stroke-width="2" stroke-dasharray="4 4"/><circle cx="380" cy="62" r="3.5" fill="#6B93FF"/>
+                <path d="M475 16 L475 50" stroke="#6B93FF" stroke-width="2" stroke-dasharray="4 4"/><circle cx="475" cy="56" r="3.5" fill="#6B93FF"/>
+                <path d="M570 20 L570 56" stroke="#6B93FF" stroke-width="2" stroke-dasharray="4 4"/><circle cx="570" cy="62" r="3.5" fill="#6B93FF"/>
+                <text x="24" y="34" fill="#8BA6FF" font-family="Manrope, sans-serif" font-size="12" font-weight="700">ВНЕШНЕЕ ВОЗДЕЙСТВИЕ</text>
+                <text x="24" y="52" fill="#A7B5CC" font-family="Manrope, sans-serif" font-size="12">Дождь и ветер (отвод DWR)</text>
+                <line x1="215" y1="42" x2="368" y2="42" stroke="rgba(107,147,255,0.45)" stroke-width="1"/>
+              </g>
+              <!-- Layer 1: Outer Ripstop -->
+              <g class="membrane-layer" data-svg-layer="outer" tabindex="0" role="button" aria-label="Слой 1: Лицевой Ripstop и DWR">
+                <polygon points="475,78 690,126 475,174 260,126" fill="#2B3342" stroke="#F4F5F7" stroke-width="1.6"/>
+                <polygon points="475,78 690,126 475,174 260,126" fill="url(#ripGrid)"/>
+                <polygon points="260,126 475,174 475,186 260,138" fill="#1B212C" stroke="rgba(244,245,247,0.35)"/>
+                <polygon points="690,126 475,174 475,186 690,138" fill="#222938" stroke="rgba(244,245,247,0.35)"/>
+                <line x1="205" y1="126" x2="258" y2="126" stroke="#F4F5F7" stroke-width="1.2" opacity="0.7"/>
+                <circle cx="258" cy="126" r="3.5" fill="#F4F5F7"/>
+                <text x="24" y="121" fill="#F4F5F7" font-family="Manrope, sans-serif" font-size="13" font-weight="700">1. RIPSTOP 40D</text>
+                <text x="24" y="139" fill="#A7B5CC" font-family="Manrope, sans-serif" font-size="12">Пропитка C0 DWR</text>
+              </g>
+              <!-- Layer 2: Core ePTFE -->
+              <g class="membrane-layer" data-svg-layer="core" tabindex="0" role="button" aria-label="Слой 2: Гидрофобная ePTFE мембрана">
+                <polygon points="475,168 690,216 475,264 260,216" fill="#1B49FF" fill-opacity="0.9" stroke="#A9BFFF" stroke-width="1.8"/>
+                <polygon points="260,216 475,264 475,274 260,226" fill="#1132B8" stroke="#7FA0FF"/>
+                <polygon points="690,216 475,264 475,274 690,226" fill="#163ED9" stroke="#7FA0FF"/>
+                <line x1="205" y1="216" x2="258" y2="216" stroke="#8BA6FF" stroke-width="1.4"/>
+                <circle cx="258" cy="216" r="3.5" fill="#8BA6FF"/>
+                <text x="24" y="211" fill="#8BA6FF" font-family="Manrope, sans-serif" font-size="13" font-weight="700">2. ePTFE МЕМБРАНА</text>
+                <text x="24" y="229" fill="#DCE4F2" font-family="Manrope, sans-serif" font-size="12">20 000 мм / 15 000 г/м2</text>
+              </g>
+              <!-- Layer 3: Backer -->
+              <g class="membrane-layer" data-svg-layer="backer" tabindex="0" role="button" aria-label="Слой 3: Трикотажный бэкер и проклейка швов">
+                <polygon points="475,258 690,306 475,354 260,306" fill="#3A414F" stroke="#CBD2DF" stroke-width="1.5"/>
+                <line x1="365" y1="282" x2="585" y2="330" stroke="#8BA6FF" stroke-width="5.5" stroke-opacity="0.72"/>
+                <polygon points="260,306 475,354 475,366 260,318" fill="#232833" stroke="rgba(244,245,247,0.3)"/>
+                <polygon points="690,306 475,354 475,366 690,318" fill="#2B303D" stroke="rgba(244,245,247,0.3)"/>
+                <line x1="205" y1="306" x2="258" y2="306" stroke="#CBD2DF" stroke-width="1.2" opacity="0.7"/>
+                <circle cx="258" cy="306" r="3.5" fill="#CBD2DF"/>
+                <text x="24" y="301" fill="#E4E8F0" font-family="Manrope, sans-serif" font-size="13" font-weight="700">3. 15D TRICOT</text>
+                <text x="24" y="319" fill="#A7B5CC" font-family="Manrope, sans-serif" font-size="12">Термолента швов 13 мм</text>
+              </g>
+              <!-- Vapor bottom arrows -->
+              <g opacity="0.86">
+                <path d="M415 408 L415 372" stroke="#A4AEBE" stroke-width="1.8" stroke-dasharray="3 3"/>
+                <path d="M535 408 L535 372" stroke="#A4AEBE" stroke-width="1.8" stroke-dasharray="3 3"/>
+                <text x="24" y="394" fill="#A4AEBE" font-family="Manrope, sans-serif" font-size="12" font-weight="600">ОТВОД ПАРА ОТ ТЕЛА</text>
+                <text x="24" y="411" fill="#8C99AE" font-family="Manrope, sans-serif" font-size="12">15 000 г/м2 за 24 часа</text>
+                <line x1="205" y1="396" x2="404" y2="396" stroke="rgba(164,174,190,0.4)" stroke-width="1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="membrane-controls">
+            <button type="button" class="layer-tab" data-layer-select="all" aria-pressed="true"><span class="layer-tab__num">00</span><span><span class="layer-tab__name">Полный пакет 3L Laminate</span><span class="layer-tab__sub">Общая работа всех трёх слоёв</span></span><span class="layer-tab__metric">0.42 мм</span></button>
+            <button type="button" class="layer-tab" data-layer-select="outer" aria-pressed="false"><span class="layer-tab__num">01</span><span><span class="layer-tab__name">Лицевой нейлон Ripstop 40D</span><span class="layer-tab__sub">Водоотталкивание C0 DWR и защита от разрыва</span></span><span class="layer-tab__metric">40D</span></button>
+            <button type="button" class="layer-tab" data-layer-select="core" aria-pressed="false"><span class="layer-tab__num">02</span><span><span class="layer-tab__name">Микропоровая мембрана ePTFE</span><span class="layer-tab__sub">Блокировка ливня и порывистого ветра</span></span><span class="layer-tab__metric">20 000 мм</span></button>
+            <button type="button" class="layer-tab" data-layer-select="backer" aria-pressed="false"><span class="layer-tab__num">03</span><span><span class="layer-tab__name">Внутренний бэкер и швы 13 мм</span><span class="layer-tab__sub">Защита мембраны и термическая сварка швов</span></span><span class="layer-tab__metric">13 мм</span></button>
+            <div class="membrane-readout" aria-live="polite">
+              <h3 class="membrane-readout__title" id="membraneTitle">Сборка 3-Layer Laminate</h3>
+              <p class="membrane-readout__desc" id="membraneDesc"></p>
+              <div class="membrane-metrics">
+                <div><div class="membrane-metric__k">Параметр 01</div><div class="membrane-metric__v" id="memM1">20 000 мм</div></div>
+                <div><div class="membrane-metric__k">Параметр 02</div><div class="membrane-metric__v" id="memM2">15 000 г/м2</div></div>
+                <div><div class="membrane-metric__k">Параметр 03</div><div class="membrane-metric__v" id="memM3">13 мм лента</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="collection" aria-labelledby="collectionHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><span class="kicker">Витрина капсулы</span><h2 class="section-title" id="collectionHeading">Модульная система одежды</h2></div>
+          <p class="section-desc">Фильтруйте изделия по назначению. Нажмите «Подробнее» на любой карточке, чтобы сверить размерную сетку XS-XL, переключить цвет и добавить модель в корзину.</p>
+        </div>
+        <div class="filter-bar" data-reveal>
+          <div class="filter-pills" role="group" aria-label="Фильтр по категориям">
+            <button type="button" class="filter-pill" data-home-cat="all" aria-pressed="true">Все избранные</button>
+            <button type="button" class="filter-pill" data-home-cat="membrane" aria-pressed="false">Мембрана 3L</button>
+            <button type="button" class="filter-pill" data-home-cat="insulation" aria-pressed="false">Утепление</button>
+            <button type="button" class="filter-pill" data-home-cat="accessories" aria-pressed="false">Аксессуары</button>
+          </div>
+          <a class="btn btn--outline btn--sm" href="catalog/">Открыть полный каталог (8 SKU)</a>
+        </div>
+        <div class="product-grid" id="homeProductGrid" data-reveal></div>
+      </div>
+    </section>
+    <section class="section section--white" aria-labelledby="standardsHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><span class="kicker">Производственный стандарт</span><h2 class="section-title" id="standardsHeading">Конструкция без компромиссов</h2></div>
+          <p class="section-desc">Каждая партия шьётся малыми сериями по 120 единиц с индивидуальной нумерацией на внутренней бирке и проверкой герметичности швов под давлением.</p>
+        </div>
+        <div class="tech-grid" data-reveal>
+          <div class="tech-cell"><div class="tech-cell__num">КАПЮШОН</div><h3 class="tech-cell__title">Жёсткий полимерный козырёк</h3><p class="tech-cell__text">Держит геометрию при встречном ветре до 18 м/с и не закрывает периферийный обзор в городе.</p></div>
+          <div class="tech-cell"><div class="tech-cell__num">РУКАВ</div><h3 class="tech-cell__title">Артикулированный изгиб</h3><p class="tech-cell__text">Две вытачки в области локтя убирают натяжение ткани при езде на велосипеде или работе с рюкзаком.</p></div>
+          <div class="tech-cell"><div class="tech-cell__num">ВЕНТИЛЯЦИЯ</div><h3 class="tech-cell__title">Двухзамковые молнии</h3><p class="tech-cell__text">Скрытые клапаны под мышками длиной 32 см быстро сбрасывают тепло при входе в метро.</p></div>
+          <div class="tech-cell"><div class="tech-cell__num">СЕРВИС</div><h3 class="tech-cell__title">Ремонт и пропитка DWR</h3><p class="tech-cell__text">Бесплатная перепроклейка швов и восстановление водоотталкивающего слоя в мастерской в Москве.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="fitting" aria-labelledby="fittingHeading">
+      <div class="container">
+        <div class="inquiry-grid" data-reveal>
+          <div>
+            <span class="kicker">Подбор по меркам и B2B</span>
+            <h2 class="section-title" id="fittingHeading">Точный подбор размера под рост и слои</h2>
+            <p class="section-desc" style="margin-top:16px;">Оставьте рост, обхват груди и желаемый сценарий носки (только шелл или поверх утеплённого лайнера). Конструктор подскажет точную посадку до отправки заказа.</p>
+          </div>
+          <form class="form-box" id="krojInquiryForm">
+            <div class="form-row">
+              <div class="field"><label for="fName">Имя</label><input id="fName" name="name" type="text" required placeholder="Алексей"></div>
+              <div class="field"><label for="fContact">Telegram или телефон</label><input id="fContact" name="contact" type="text" required placeholder="@username или +7"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="fModel">Интересующая модель</label><select id="fModel" name="model"><option>KR-01 Парка-шелл 3L «ШТОРМ-01»</option><option>KR-02 Модульный тренч 3L «КОНТУР-02»</option><option>KR-03 Анорак «СЕКТОР-03»</option><option>KR-04 Лайнер-жилет «ЯДРО-04»</option></select></div>
+              <div class="field"><label for="fMeasures">Рост и обхват груди</label><input id="fMeasures" name="measures" type="text" placeholder="182 см / 100 см"></div>
+            </div>
+            <button type="submit" class="btn btn--primary">Запросить подбор посадки</button>
+            <p class="form-note">Локальная демонстрационная форма. Данные не передаются на внешний сервер.</p>
+            <div class="form-status" id="krojInquiryStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="brand-lockup" style="margin-bottom:12px;"><span class="brand-lockup__text" style="color:#F4F5F7;">КРОЙ</span></div><p style="margin:0;color:#A4AEBE;font-size:14px;max-width:360px;">Технологичная городская верхняя одежда из трёхслойной мембраны 3L. Разработка лекал и тестирование в климатической камере.</p></div>
+        <div><p class="footer-title">Навигация</p><div class="footer-links"><a href="./">Лукбук капсулы</a><a href="#membrane">Мембрана 3L</a><a href="catalog/">Каталог (8 SKU)</a><a href="#fitting">Подбор размера</a></div></div>
+        <div><p class="footer-title">Шоурум и кейс</p><div class="footer-links"><a href="/#scene-gallery">Вернуться в кейс ARTNIX</a><span>Москва, ул. Самокатная, 4</span><span>Ежедневно 11:00 - 21:00</span></div></div>
+      </div>
+      <div class="footer-bottom"><span>КРОЙ / Technical Urban Outerwear</span><span>Демонстрационная витрина</span></div>
+    </div>
+  </footer>
+  <dialog class="product-dialog" id="productDialog" aria-labelledby="modalTitle">
+    <div class="product-dialog__bar"><span class="mono" style="font-size:12px;color:#5A6577;" id="modalSku">KR-01</span><button type="button" class="dialog-close" data-close-product aria-label="Закрыть окно">X</button></div>
+    <div class="product-dialog__body">
+      <div class="product-dialog__visual" id="modalVisual"></div>
+      <div class="product-dialog__info">
+        <div><h3 class="product-dialog__title" id="modalTitle"></h3><div class="product-dialog__price" id="modalPrice"></div></div>
+        <div class="mono" style="font-size:12px;color:#5A6577;" id="modalSpecs"></div>
+        <p class="product-dialog__desc" id="modalDesc"></p>
+        <div><span class="option-label">Цвет материала</span><div class="color-list" id="modalColors"></div></div>
+        <div><span class="option-label">Размер</span><div class="size-list" id="modalSizes"></div></div>
+        <div><span class="option-label">Таблица мерок (см)</span><table class="size-table"><thead><tr><th>Размер</th><th>Грудь</th><th>Спинка</th><th>Рукав</th></tr></thead><tbody id="modalSizeTableBody"></tbody></table></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn btn--primary" id="modalAddToCart">Добавить в корзину</button><button type="button" class="btn btn--outline" data-open-cart>Перейти в корзину</button></div>
+        <div class="form-status" id="modalAddStatus" role="status"></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="cart-drawer" id="cartDrawer" aria-labelledby="cartDrawerTitle">
+    <div class="cart-drawer__head"><h3 class="cart-drawer__title" id="cartDrawerTitle">Корзина заказа</h3><button type="button" class="dialog-close" data-close-cart aria-label="Закрыть корзину">X</button></div>
+    <div class="cart-drawer__body" id="cartItems"></div>
+    <div class="cart-drawer__foot" id="cartFoot"></div>
+  </dialog>
+  <script src="assets/js/kroj-data.js"></script>
+  <script src="assets/js/kroj-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Объекты и расчёт света / ЛУЧ.АРХ</title>
+  <meta name="description" content="Четыре архитектурных сценария освещения с переключением дневного и вечернего света, плюс онлайн-калькулятор светового проекта.">
+  <link rel="stylesheet" href="../assets/css/luch.css">
+</head>
+<body>
+
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="../../../cases/luch-arch/">
+        <span aria-hidden="true">&larr;</span>
+        <span>Вернуться в кейс ARTNIX</span>
+      </a>
+      <span class="return-bar__meta">Демонстрационный сайт / Объекты и расчёт</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="../" aria-label="ЛУЧ.АРХ на главную">
+        <svg class="brand-lockup__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" stroke="#F2EFE9" stroke-width="1.5"/>
+          <polygon points="12,5 16,5 23,23 5,23" fill="var(--kelvin-accent)"/>
+          <line x1="14" y1="1" x2="14" y2="5" stroke="#F2EFE9" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-lockup__text">ЛУЧ.АРХ</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link" href="../#lab">Лаборатория света</a>
+        <a class="site-nav__link" href="../#anatomy">Анатомия оптики</a>
+        <a class="site-nav__link" href="../catalog/">Каталог систем</a>
+        <a class="site-nav__link" href="./" aria-current="page">Объекты и расчёт</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="spec-trigger" data-open-spec aria-label="Открыть спецификацию">
+          <span class="spec-trigger__label">Спецификация</span>
+          <span class="spec-trigger__count" data-spec-count>0</span>
+        </button>
+        <a class="btn btn--primary btn--sm btn--cta-desktop" href="#calculator">Калькулятор</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="../">Главная и лаборатория</a>
+        <a class="mobile-drawer__link" href="../catalog/">Каталог систем</a>
+        <a class="mobile-drawer__link" href="./">Объекты и расчёт</a>
+        <a class="mobile-drawer__link" href="#calculator">Калькулятор проекта</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container sub-hero__grid">
+        <div>
+          <span class="eyebrow">Архитектурная практика / 4 типологии</span>
+          <h1 class="sub-hero__title">Сценарии пространства и расчёт света</h1>
+        </div>
+        <p class="section-desc">
+          Переключайте дневной и вечерний режимы на каждом архитектурном пространстве, а ниже рассчитайте ориентировочное число светильников и смету под ваш объект.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4 ARCHITECTURAL SPACES WITH DAY / EVENING SWITCHER -->
+    <section class="section section--concrete" aria-labelledby="objectsHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Дневной и вечерний сценарий</span>
+            <h2 class="section-title" id="objectsHeading">Четыре архитектурных пространства</h2>
+          </div>
+          <p class="section-desc">
+            Иллюстративные световые сценарии на базе архитектурной фотографии с управлением по протоколу DALI-2.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" id="gallery" data-project-card data-mode="evening"
+            data-day-note="Дневной режим: 20% заливки стен, естественный боковой свет 4000K"
+            data-evening-note="Вечерний сценарий: 85% музейных акцентов 4000K, контраст 1:5">
+            <div class="project-card__stage">
+              <img class="project-card__img" src="../assets/img/ando_museum.webp" width="1440" height="959" alt="Монолитная изогнутая бетонная галерея с архитектурной подсветкой">
+              <div class="project-card__wash" aria-hidden="true"></div>
+            </div>
+            <div class="project-card__modebar">
+              <span class="mono" style="font-size:11px;color:var(--ink-light-muted);text-transform:uppercase;">Режим освещения</span>
+              <div class="mode-switch" role="group" aria-label="Сценарий для Галереи бетона">
+                <button type="button" class="mode-switch__btn" data-set-mode="day" aria-pressed="false">День</button>
+                <button type="button" class="mode-switch__btn is-active" data-set-mode="evening" aria-pressed="true">Вечерний свет</button>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Галерея бетона</h3>
+              <p class="project-card__scene-note" data-scene-note>Вечерний сценарий: 85% музейных акцентов 4000K, контраст 1:5</p>
+              <p class="project-card__desc">Изогнутый выставочный зал с утопленной магнитной шиной, узколучевыми проекторами ЛУЧ-А12 и равномерной вертикальной засветкой ЛУЧ-W60.</p>
+              <div class="project-card__stats">
+                <div><span style="color:var(--ink-light-dim);">Площадь</span><br>620 м²</div>
+                <div><span style="color:var(--ink-light-dim);">Приборов</span><br>48 шт.</div>
+                <div><span style="color:var(--ink-light-dim);">Спектр</span><br>4000K / CRI 99</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="residence" data-project-card data-mode="evening"
+            data-day-note="Дневной режим: 15% базовый трек, баланс с витражным остеклением"
+            data-evening-note="Вечерний сценарий: 70% тёплый жилой свет 3000K, диммирование 25%">
+            <div class="project-card__stage">
+              <img class="project-card__img" src="../assets/img/zumthor_dark.webp" width="1440" height="1859" alt="Современная каменная резиденция с камерным архитектурным светом">
+              <div class="project-card__wash" aria-hidden="true"></div>
+            </div>
+            <div class="project-card__modebar">
+              <span class="mono" style="font-size:11px;color:var(--ink-light-muted);text-transform:uppercase;">Режим освещения</span>
+              <div class="mode-switch" role="group" aria-label="Сценарий для Резиденции на склоне">
+                <button type="button" class="mode-switch__btn" data-set-mode="day" aria-pressed="false">День</button>
+                <button type="button" class="mode-switch__btn is-active" data-set-mode="evening" aria-pressed="true">Вечерний свет</button>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Резиденция на склоне</h3>
+              <p class="project-card__scene-note" data-scene-note>Вечерний сценарий: 70% тёплый жилой свет 3000K, диммирование 25%</p>
+              <p class="project-card__desc">Безрамочные модули ЛУЧ-Р24 и магнитный трек ЛУЧ-М36, скрытые в монолитных перекрытиях. Потолок остаётся чистой плоскостью без видимых источников.</p>
+              <div class="project-card__stats">
+                <div><span style="color:var(--ink-light-dim);">Площадь</span><br>340 м²</div>
+                <div><span style="color:var(--ink-light-dim);">Приборов</span><br>64 шт.</div>
+                <div><span style="color:var(--ink-light-dim);">Спектр</span><br>3000K / CRI 98+</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="restaurant" data-project-card data-mode="evening"
+            data-day-note="Дневной режим: 40% нейтральный сервис, мягкий залив столов"
+            data-evening-note="Вечерний сценарий: 2200K янтарь, фокус 18° на столешницах, UGR < 11">
+            <div class="project-card__stage">
+              <img class="project-card__img" src="../assets/img/langen_gallery.webp" width="1440" height="960" alt="Ночной бетонный павильон с вертикальными световыми конусами над водой">
+              <div class="project-card__wash" aria-hidden="true"></div>
+            </div>
+            <div class="project-card__modebar">
+              <span class="mono" style="font-size:11px;color:var(--ink-light-muted);text-transform:uppercase;">Режим освещения</span>
+              <div class="mode-switch" role="group" aria-label="Сценарий для Ночного зала ресторана">
+                <button type="button" class="mode-switch__btn" data-set-mode="day" aria-pressed="false">День</button>
+                <button type="button" class="mode-switch__btn is-active" data-set-mode="evening" aria-pressed="true">Вечерний свет</button>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Ночной зал ресторана</h3>
+              <p class="project-card__scene-note" data-scene-note>Вечерний сценарий: 2200K янтарь, фокус 18° на столешницах, UGR &lt; 11</p>
+              <p class="project-card__desc">Подвесные цилиндры ЛУЧ-П18 и узкие споты ЛУЧ-Т15 выстраивают камерный ритм световых пятен на столах и фактурном бетоне фасада.</p>
+              <div class="project-card__stats">
+                <div><span style="color:var(--ink-light-dim);">Площадь</span><br>210 м²</div>
+                <div><span style="color:var(--ink-light-dim);">Приборов</span><br>42 шт.</div>
+                <div><span style="color:var(--ink-light-dim);">Спектр</span><br>2200K / DALI-2</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" id="atrium" data-project-card data-mode="day"
+            data-day-note="Дневной режим: 35% компенсация теней в атриуме, 4000K"
+            data-evening-note="Вечерний сценарий: 90% фасадный и линейный свет, тёплая графика стен">
+            <div class="project-card__stage">
+              <img class="project-card__img" src="../assets/img/kolumba_light.webp" width="1440" height="2151" alt="Высокий атриум музея с архитектурной игрой света на кирпичной кладке">
+              <div class="project-card__wash" aria-hidden="true"></div>
+            </div>
+            <div class="project-card__modebar">
+              <span class="mono" style="font-size:11px;color:var(--ink-light-muted);text-transform:uppercase;">Режим освещения</span>
+              <div class="mode-switch" role="group" aria-label="Сценарий для Атриума музея">
+                <button type="button" class="mode-switch__btn is-active" data-set-mode="day" aria-pressed="true">День</button>
+                <button type="button" class="mode-switch__btn" data-set-mode="evening" aria-pressed="false">Вечерний свет</button>
+              </div>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Атриум музея</h3>
+              <p class="project-card__scene-note" data-scene-note>Дневной режим: 35% компенсация теней в атриуме, 4000K</p>
+              <p class="project-card__desc">Комбинация линейных подвесов ЛУЧ-Л120 и герметичных прожекторов ЛУЧ-F40 для шестиметровых пролётов с датчиками естественной освещённости.</p>
+              <div class="project-card__stats">
+                <div><span style="color:var(--ink-light-dim);">Площадь</span><br>880 м²</div>
+                <div><span style="color:var(--ink-light-dim);">Приборов</span><br>92 шт.</div>
+                <div><span style="color:var(--ink-light-dim);">Спектр</span><br>4000K / KNX</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROJECT CALCULATOR (LIMESTONE BAND) -->
+    <section class="section section--limestone" id="calculator" aria-labelledby="calcHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow eyebrow--dark">Инженерная оценка</span>
+            <h2 class="section-title" id="calcHeading">Калькулятор светового проекта</h2>
+          </div>
+          <p class="section-desc">
+            Задайте тип пространства, площадь, высоту потолков и систему управления, чтобы получить предварительное число приборов, суммарную мощность и ориентир бюджета.
+          </p>
+        </div>
+
+        <div class="calc-grid" data-reveal>
+          <div class="calc-controls">
+            <div class="control-group">
+              <span class="control-label" style="color:var(--ink-dark-muted);">1. Тип объекта</span>
+              <div class="calc-option-grid" role="group" aria-label="Выбор типа объекта">
+                <button type="button" class="calc-btn is-active" data-calc-space="gallery" aria-pressed="true">
+                  <span class="calc-btn__title">Галерея / Музей</span>
+                  <span class="calc-btn__sub">4000K / CRI 99</span>
+                </button>
+                <button type="button" class="calc-btn" data-calc-space="restaurant" aria-pressed="false">
+                  <span class="calc-btn__title">Ресторан / Бар</span>
+                  <span class="calc-btn__sub">2200K / UGR &lt; 11</span>
+                </button>
+                <button type="button" class="calc-btn" data-calc-space="residence" aria-pressed="false">
+                  <span class="calc-btn__title">Резиденция</span>
+                  <span class="calc-btn__sub">3000K / Трек 48В</span>
+                </button>
+                <button type="button" class="calc-btn" data-calc-space="office" aria-pressed="false">
+                  <span class="calc-btn__title">Архитектурный офис</span>
+                  <span class="calc-btn__sub">4000K / UGR &lt; 15</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group" style="border-top-color:var(--line-light);">
+              <div class="control-label-row">
+                <label class="control-label" for="calcAreaSlider" style="color:var(--ink-dark-muted);">2. Площадь помещения</label>
+                <span class="mono" id="calcAreaValue" style="font-size:18px;font-weight:600;color:var(--ink-dark);">240 м²</span>
+              </div>
+              <input class="range-input" id="calcAreaSlider" type="range" min="40" max="800" step="10" value="240" style="background:#CFC8BC;">
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-dark-muted);">
+                <span>40 м²</span>
+                <span>400 м²</span>
+                <span>800 м²</span>
+              </div>
+            </div>
+
+            <div class="control-group" style="border-top-color:var(--line-light);">
+              <span class="control-label" style="color:var(--ink-dark-muted);">3. Высота потолков</span>
+              <div class="calc-option-grid calc-option-grid--4" role="group" aria-label="Выбор высоты потолков">
+                <button type="button" class="calc-btn" data-calc-height="2.8" aria-pressed="false">
+                  <span class="calc-btn__title">2.8 м</span>
+                  <span class="calc-btn__sub">Стандарт</span>
+                </button>
+                <button type="button" class="calc-btn is-active" data-calc-height="3.5" aria-pressed="true">
+                  <span class="calc-btn__title">3.5 м</span>
+                  <span class="calc-btn__sub">Высокий</span>
+                </button>
+                <button type="button" class="calc-btn" data-calc-height="4.5" aria-pressed="false">
+                  <span class="calc-btn__title">4.5 м</span>
+                  <span class="calc-btn__sub">Зал</span>
+                </button>
+                <button type="button" class="calc-btn" data-calc-height="6.0" aria-pressed="false">
+                  <span class="calc-btn__title">6.0 м+</span>
+                  <span class="calc-btn__sub">Атриум</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group" style="border-top-color:var(--line-light);">
+              <span class="control-label" style="color:var(--ink-dark-muted);">4. Система управления</span>
+              <div class="calc-option-grid calc-option-grid--3" role="group" aria-label="Выбор системы управления">
+                <button type="button" class="calc-btn" data-calc-control="switch" aria-pressed="false">
+                  <span class="calc-btn__title">Выключатель</span>
+                  <span class="calc-btn__sub">Вкл / Выкл</span>
+                </button>
+                <button type="button" class="calc-btn is-active" data-calc-control="dali2" aria-pressed="true">
+                  <span class="calc-btn__title">DALI-2</span>
+                  <span class="calc-btn__sub">Шина сценариев</span>
+                </button>
+                <button type="button" class="calc-btn" data-calc-control="casambi" aria-pressed="false">
+                  <span class="calc-btn__title">Casambi</span>
+                  <span class="calc-btn__sub">Bluetooth Mesh</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-result" aria-live="polite">
+            <div class="mono" style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--kelvin-accent);">Предварительная спецификация</div>
+
+            <div class="calc-result__kpi-grid">
+              <div class="calc-kpi">
+                <div class="calc-kpi__label">Число светильников</div>
+                <div class="calc-kpi__value" id="calcOutFixtures">36 шт.</div>
+                <div class="calc-kpi__sub" id="calcOutBreakdown">20 базовых + 16 акцентных</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi__label">Мощность системы</div>
+                <div class="calc-kpi__value" id="calcOutPower">0.66 кВт</div>
+                <div class="calc-kpi__sub" id="calcOutDensity">662 Вт (2.8 Вт/м²)</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi__label">Срок поставки</div>
+                <div class="calc-kpi__value" id="calcOutLead">22 раб. дней</div>
+                <div class="calc-kpi__sub" id="calcOutControl">DALI-2 сценарный</div>
+              </div>
+              <div class="calc-kpi">
+                <div class="calc-kpi__label">Рекомендуемая оптика</div>
+                <div class="calc-kpi__value" style="font-size:14px;line-height:1.4;color:#F2EFE9;" id="calcOutOptics">4000K / CRI 99 / 12-15° + Wall-Wash 60°</div>
+              </div>
+            </div>
+
+            <div class="calc-budget">
+              <div class="calc-budget__label">Ориентир сметы (оборудование + драйверы + расчёт)</div>
+              <div class="calc-budget__val" id="calcOutBudget">1 240 000 - 1 480 000 &#8381;</div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--primary" id="calcSaveBtn" style="flex:1;">Зафиксировать расчёт</button>
+              <a class="btn btn--ghost" href="../catalog/">Подобрать модели</a>
+            </div>
+
+            <div class="form-status" id="calcStatus" role="status" aria-live="polite" hidden></div>
+            <p class="form-note">
+              Расчёт носит ориентировочный характер и выполняется локально в браузере. Точная ведомость составляется по архитектурному плану.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED SPEC BASKET DRAWER -->
+  <dialog class="drawer-dialog" id="specDrawer" aria-labelledby="specDrawerHeading">
+    <div class="drawer__head">
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--kelvin-accent);text-transform:uppercase;">Световой расчёт</div>
+        <h2 id="specDrawerHeading" style="margin:4px 0 0;font-size:19px;">Ваша спецификация</h2>
+      </div>
+      <button type="button" class="drawer__close" data-close-spec aria-label="Закрыть спецификацию">&times;</button>
+    </div>
+    <div class="drawer__body">
+      <div id="specDrawerList"></div>
+      <div id="specDrawerSummary"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn--primary" href="../catalog/" style="flex:1;">Открыть каталог</a>
+        <button type="button" class="btn btn--ghost" id="specClearBtn">Очистить</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand-lockup" href="../">
+          <svg class="brand-lockup__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" stroke="#F2EFE9" stroke-width="1.5"/>
+            <polygon points="12,5 16,5 23,23 5,23" fill="var(--kelvin-accent)"/>
+          </svg>
+          <span class="brand-lockup__text">ЛУЧ.АРХ</span>
+        </a>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="../">Главная</a>
+          <a href="../catalog/">Каталог систем</a>
+          <a href="./">Объекты и расчёт</a>
+          <a href="../../../cases/luch-arch/">Кейс ARTNIX</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>Демонстрационная разработка студии ARTNIX</span>
+        <span>Архитектурные фотографии используются в иллюстративных целях по лицензиям CC BY 2.0 и CC BY-SA 4.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/luch-core.js" defer></script>
+  <script src="../assets/js/luch-projects.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="robots" content="noindex, follow">
+
+  <title>Демо-кабинет аналитика / ВЕКТОР МЕТРИКА</title>
+
+  <meta name="description" content="Интерактивный рабочий кабинет сквозной аналитики с фильтрацией сегментов, сортировкой каналов и выгрузкой CSV.">
+
+  <link rel="stylesheet" href="../assets/css/vektor.css">
+
+</head>
+
+<body>
+
+  <div class="return-bar">
+
+    <div class="container return-bar__inner">
+
+      <a class="return-bar__link" href="../../../cases/vektor-metrika/"><span aria-hidden="true">&larr;</span><span>Вернуться в кейс ARTNIX</span></a>
+
+      <span class="return-bar__meta">Интерактивный кабинет аналитика / Локальный экспорт CSV</span>
+
+    </div>
+
+  </div>
+
+  <div class="ws-layout">
+
+    <aside class="ws-sidebar" id="wsSidebar" aria-label="Навигация рабочего пространства">
+
+      <a class="brand" href="../">
+
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="5" stroke="#2A5BFF" stroke-width="1.8"/><path d="M8 9L16 23L24 9" stroke="#F1F5F9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="8" cy="9" r="2.6" fill="#10B981"/><circle cx="24" cy="9" r="2.6" fill="#2A5BFF"/><circle cx="16" cy="23" r="2.6" fill="#F1F5F9"/></svg>
+
+        <span class="brand__name">ВЕКТОР</span>
+
+      </a>
+
+      <div>
+
+        <p class="ws-nav-label">Сегменты клиентов</p>
+
+        <div class="ws-nav-list" role="group" aria-label="Фильтр по сегментам">
+
+          <button type="button" class="ws-seg-btn" data-ws-seg="all" aria-pressed="true"><span>Все сегменты</span><span class="mono">8</span></button>
+
+          <button type="button" class="ws-seg-btn" data-ws-seg="enterprise" aria-pressed="false"><span>B2B Enterprise</span><span class="mono">3</span></button>
+
+          <button type="button" class="ws-seg-btn" data-ws-seg="smb" aria-pressed="false"><span>SaaS SMB</span><span class="mono">3</span></button>
+
+          <button type="button" class="ws-seg-btn" data-ws-seg="ecom" aria-pressed="false"><span>E-com</span><span class="mono">2</span></button>
+
+        </div>
+
+      </div>
+
+      <div style="margin-top:auto;padding-top:16px;border-top:1px solid rgba(148,163,184,0.16);display:flex;flex-direction:column;gap:8px;font-size:13px;">
+
+        <a href="../" style="color:#94A3B8;">&larr; На главную продукта</a>
+
+        <a href="../../../cases/vektor-metrika/" style="color:#6A90FF;">Кейс ARTNIX</a>
+
+      </div>
+
+    </aside>
+
+    <main class="ws-main">
+
+      <div class="ws-topbar">
+
+        <div>
+
+          <span class="kicker" style="margin-bottom:4px;">Рабочая область / Сводка атрибуции</span>
+
+          <h1 style="margin:0;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.15;">Сквозная эффективность каналов</h1>
+
+        </div>
+
+        <div class="ws-controls">
+
+          <button type="button" class="btn btn--ghost btn--sm ws-mobile-toggle" id="wsMobileToggle">Сегменты</button>
+
+          <input type="search" class="ws-search" id="wsSearch" placeholder="Поиск по каналу или сегменту" aria-label="Поиск канала">
+
+          <button type="button" class="btn btn--emerald btn--sm" id="wsExportCsv">Экспорт CSV</button>
+
+        </div>
+
+      </div>
+
+      <div class="form-status" id="wsToast" role="status" style="margin-top:0;"></div>
+
+      <div class="ws-panel">
+
+        <div class="dash-kpis" style="border-bottom:0;">
+
+          <div class="kpi-card"><div class="kpi-card__label">Выручка (выборка)</div><div class="kpi-card__val" id="wsKpiRev">0</div></div>
+
+          <div class="kpi-card"><div class="kpi-card__label">Рекламный расход</div><div class="kpi-card__val" id="wsKpiSpend">0</div></div>
+
+          <div class="kpi-card"><div class="kpi-card__label">Квал. лиды CRM</div><div class="kpi-card__val" id="wsKpiLeads">0</div></div>
+
+          <div class="kpi-card"><div class="kpi-card__label">Итоговый ROMI</div><div class="kpi-card__val" id="wsKpiRomi" style="color:#10B981;">0%</div></div>
+
+        </div>
+
+      </div>
+
+      <div class="ws-panel">
+
+        <div class="ws-panel__head"><h2 style="margin:0;font-size:15px;">Сравнение выручки по отфильтрованным каналам (млн &#8381;)</h2><span class="mono" style="font-size:11px;color:#94A3B8;">Обновляется мгновенно при смене сегмента</span></div>
+
+        <div style="padding:16px;"><svg id="wsChartSvg" viewBox="0 0 700 208" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Столбчатая диаграмма выручки по каналам"></svg></div>
+
+      </div>
+
+      <div class="ws-panel">
+
+        <div class="ws-panel__head"><h2 style="margin:0;font-size:15px;">Таблица каналов (нажмите на заголовок колонки для сортировки)</h2><span class="mono" style="font-size:11px;color:#94A3B8;">Данные обновляются локально</span></div>
+
+        <div class="ws-table-wrap">
+
+          <table class="ws-table">
+
+            <thead><tr><th><button type="button" class="ws-sort-btn" data-ws-sort="name">Канал &#8597;</button></th><th>Сегмент</th><th><button type="button" class="ws-sort-btn" data-ws-sort="spend">Расход &#8597;</button></th><th><button type="button" class="ws-sort-btn" data-ws-sort="leads">Лиды &#8597;</button></th><th><button type="button" class="ws-sort-btn" data-ws-sort="rev">Выручка &#8597;</button></th><th><button type="button" class="ws-sort-btn" data-ws-sort="cac">CAC &#8597;</button></th><th><button type="button" class="ws-sort-btn" data-ws-sort="romi">ROMI &#8597;</button></th></tr></thead>
+
+            <tbody id="wsTableBody"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="../assets/js/vektor-app.js"></script>
+
+</body>
+
+</html>
+

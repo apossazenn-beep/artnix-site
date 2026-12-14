@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /showcase/
+Sitemap: https://artnix-design.ru/sitemap.xml

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Каталог систем / ЛУЧ.АРХ</title>
+  <meta name="description" content="8 базовых моделей архитектурных светильников ЛУЧ.АРХ с фильтрами по монтажу, углу оптики, световому потоку и полярными кривыми КСС.">
+  <link rel="stylesheet" href="../assets/css/luch.css">
+</head>
+<body>
+
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="../../../cases/luch-arch/">
+        <span aria-hidden="true">&larr;</span>
+        <span>Вернуться в кейс ARTNIX</span>
+      </a>
+      <span class="return-bar__meta">Демонстрационный сайт / Каталог оптики</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="../" aria-label="ЛУЧ.АРХ на главную">
+        <svg class="brand-lockup__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" stroke="#F2EFE9" stroke-width="1.5"/>
+          <polygon points="12,5 16,5 23,23 5,23" fill="var(--kelvin-accent)"/>
+          <line x1="14" y1="1" x2="14" y2="5" stroke="#F2EFE9" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-lockup__text">ЛУЧ.АРХ</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link" href="../#lab">Лаборатория света</a>
+        <a class="site-nav__link" href="../#anatomy">Анатомия оптики</a>
+        <a class="site-nav__link" href="./" aria-current="page">Каталог систем</a>
+        <a class="site-nav__link" href="../projects/">Объекты и расчёт</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="spec-trigger" data-open-spec aria-label="Открыть спецификацию">
+          <span class="spec-trigger__label">Спецификация</span>
+          <span class="spec-trigger__count" data-spec-count>0</span>
+        </button>
+        <a class="btn btn--primary btn--sm btn--cta-desktop" href="../projects/#calculator">Калькулятор</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="../">Главная и лаборатория</a>
+        <a class="mobile-drawer__link" href="./">Каталог систем</a>
+        <a class="mobile-drawer__link" href="../projects/">Объекты и расчёт</a>
+        <a class="mobile-drawer__link" href="../#inquiry">Подобрать свет</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container sub-hero__grid">
+        <div>
+          <span class="eyebrow">Каталог оборудования / 8 базовых моделей</span>
+          <h1 class="sub-hero__title">Оптические светильники и треки</h1>
+        </div>
+        <p class="section-desc">
+          Отфильтруйте приборы по способу монтажа и углу раскрытия луча, откройте полярную кривую силы света (КСС) и соберите предварительную спецификацию проекта.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--concrete">
+      <div class="container">
+        <div class="filter-bar" aria-label="Фильтры каталога">
+          <div class="filter-bar__row">
+            <div class="filter-group" role="group" aria-label="Тип монтажа">
+              <span class="filter-group__label">Монтаж:</span>
+              <button type="button" class="chip-btn is-active" data-filter-mount="all" aria-pressed="true">Все</button>
+              <button type="button" class="chip-btn" data-filter-mount="track" aria-pressed="false">Трековые</button>
+              <button type="button" class="chip-btn" data-filter-mount="recessed" aria-pressed="false">Встраиваемые</button>
+              <button type="button" class="chip-btn" data-filter-mount="pendant" aria-pressed="false">Подвесные</button>
+              <button type="button" class="chip-btn" data-filter-mount="facade" aria-pressed="false">Фасадные</button>
+            </div>
+
+            <div class="filter-controls">
+              <label class="sr-only" for="catalogSearch">Поиск по каталогу</label>
+              <input class="filter-search" id="catalogSearch" type="search" placeholder="Поиск: спот, трек, зум...">
+
+              <label class="sr-only" for="catalogSort">Сортировка по световому потоку</label>
+              <select class="filter-select" id="catalogSort">
+                <option value="default">Сортировка: по сериям</option>
+                <option value="lumens-desc">Световой поток: по убыванию (лм)</option>
+                <option value="lumens-asc">Световой поток: по возрастанию (лм)</option>
+                <option value="price-asc">Цена: по возрастанию</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bar__row">
+            <div class="filter-group" role="group" aria-label="Угол раскрытия луча">
+              <span class="filter-group__label">Угол луча:</span>
+              <button type="button" class="chip-btn is-active" data-filter-angle="all" aria-pressed="true">Все</button>
+              <button type="button" class="chip-btn" data-filter-angle="narrow" aria-pressed="false">Узкий 12-18°</button>
+              <button type="button" class="chip-btn" data-filter-angle="medium" aria-pressed="false">Средний 36°</button>
+              <button type="button" class="chip-btn" data-filter-angle="wide" aria-pressed="false">Широкий 60°</button>
+            </div>
+            <span class="mono" id="catalogCount" style="font-size:12px;color:var(--ink-light-muted);">Показано моделей: 8 из 8</span>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODEL DETAIL DRAWER -->
+  <dialog class="drawer-dialog" id="modelDrawer" aria-labelledby="drawerTitle">
+    <div class="drawer__head">
+      <div>
+        <div class="mono" id="drawerCode" style="font-size:11px;color:var(--kelvin-accent);text-transform:uppercase;">LA-T15-30K-98</div>
+        <h2 id="drawerTitle" style="margin:4px 0 0;font-size:20px;">ЛУЧ-Т15 Спот</h2>
+      </div>
+      <button type="button" class="drawer__close" data-close-model aria-label="Закрыть карточку модели">&times;</button>
+    </div>
+
+    <div class="drawer__body">
+      <p id="drawerSummary" style="margin:0;font-size:14px;line-height:1.6;color:var(--ink-light-muted);"></p>
+
+      <div class="kss-box">
+        <div id="drawerKssChart" style="display:flex;justify-content:center;"></div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="mono" style="font-size:11px;text-transform:uppercase;color:var(--ink-light-dim);">Кривая силы света (КСС)</div>
+          <div>
+            <div style="font-size:12px;color:var(--ink-light-muted);">Осевая сила света</div>
+            <div class="mono" id="drawerKssPeak" style="font-size:20px;color:var(--kelvin-accent);font-weight:600;">8 400 кд</div>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--ink-light-muted);">Угол раскрытия (50% Imax)</div>
+            <div class="mono" id="drawerKssAngle" style="font-size:16px;color:var(--ink-light);">15° (TIR)</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="control-label" style="margin-bottom:8px;">Выбор цветовой температуры</div>
+        <div class="segment-row" role="group" aria-label="Температура света модели">
+          <button type="button" class="seg-btn" data-drawer-kelvin="2700K" aria-pressed="false">
+            <span class="seg-btn__main">2700K</span>
+            <span class="seg-btn__sub">Тёплый</span>
+          </button>
+          <button type="button" class="seg-btn is-active" data-drawer-kelvin="3000K" aria-pressed="true">
+            <span class="seg-btn__main">3000K</span>
+            <span class="seg-btn__sub">Жилой</span>
+          </button>
+          <button type="button" class="seg-btn" data-drawer-kelvin="4000K" aria-pressed="false">
+            <span class="seg-btn__main">4000K</span>
+            <span class="seg-btn__sub">Галерея</span>
+          </button>
+        </div>
+      </div>
+
+      <table class="spec-table" aria-label="Фотометрические параметры модели">
+        <tbody id="drawerSpecsTable"></tbody>
+      </table>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;flex-wrap:wrap;">
+        <div>
+          <div class="mono" style="font-size:11px;color:var(--ink-light-dim);text-transform:uppercase;">Ориентир стоимости</div>
+          <div class="mono" id="drawerPrice" style="font-size:22px;font-weight:600;color:var(--ink-light);">18 400 &#8381;</div>
+        </div>
+        <button type="button" class="btn btn--primary" id="drawerAddSpecBtn">Добавить в световой расчёт</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SHARED SPEC BASKET DRAWER -->
+  <dialog class="drawer-dialog" id="specDrawer" aria-labelledby="specDrawerHeading">
+    <div class="drawer__head">
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--kelvin-accent);text-transform:uppercase;">Световой расчёт</div>
+        <h2 id="specDrawerHeading" style="margin:4px 0 0;font-size:19px;">Ваша спецификация</h2>
+      </div>
+      <button type="button" class="drawer__close" data-close-spec aria-label="Закрыть спецификацию">&times;</button>
+    </div>
+    <div class="drawer__body">
+      <div id="specDrawerList"></div>
+      <div id="specDrawerSummary"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn--primary" href="../projects/#calculator" style="flex:1;">Перейти к калькулятору</a>
+        <button type="button" class="btn btn--ghost" id="specClearBtn">Очистить</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand-lockup" href="../">
+          <svg class="brand-lockup__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" stroke="#F2EFE9" stroke-width="1.5"/>
+            <polygon points="12,5 16,5 23,23 5,23" fill="var(--kelvin-accent)"/>
+          </svg>
+          <span class="brand-lockup__text">ЛУЧ.АРХ</span>
+        </a>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="../">Главная</a>
+          <a href="./">Каталог систем</a>
+          <a href="../projects/">Объекты и расчёт</a>
+          <a href="../../../cases/luch-arch/">Кейс ARTNIX</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>Демонстрационная разработка студии ARTNIX</span>
+        <span>Фотометрические графики и спецификации приведены в демонстрационных целях</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/luch-core.js" defer></script>
+  <script src="../assets/js/luch-catalog.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>РОСА БОТАНИКА / Ботанический уход за кожей и аптекарская рецептура</title>
+  <meta name="description" content="Ботанические формулы в тёмном янтарном стекле, интерактивный подбор ритуала ухода и прозрачный состав INCI.">
+  <link rel="stylesheet" href="assets/css/rosa.css">
+</head>
+<body>
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="../../cases/rosa-botanika/"><span aria-hidden="true">&larr;</span><span>Вернуться в кейс ARTNIX</span></a>
+      <span class="return-bar__meta">Демонстрационный сайт / Botanical Skincare &amp; Packaging</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./" aria-label="РОСА БОТАНИКА на главную">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="14.5" stroke="#1C241D" stroke-width="1.4"/>
+          <path d="M16 6.5C16 6.5 22.5 13.8 22.5 18.6C22.5 22.2 19.6 25 16 25C12.4 25 9.5 22.2 9.5 18.6C9.5 13.8 16 6.5 16 6.5Z" stroke="#B67B58" stroke-width="1.6"/>
+          <path d="M16 11.5V22.5M16 17.5L19.5 14.5M16 19.5L12.8 16.8" stroke="#1C241D" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name">РОСА БОТАНИКА</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link site-nav__link--active" href="./">Аптека</a>
+        <a class="site-nav__link" href="#ritual">Подбор ритуала</a>
+        <a class="site-nav__link" href="#catalog">Каталог (6 SKU)</a>
+        <a class="site-nav__link" href="packaging/">Упаковка и препресс</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="bag-btn" data-open-rosa-cart aria-label="Открыть корзину">
+          <span class="bag-btn__label">Корзина</span>
+          <span class="bag-btn__count" data-rosa-count>0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.5"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.5"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="./">Аптека</a>
+        <a class="mobile-drawer__link" href="#ritual">Подбор ритуала</a>
+        <a class="mobile-drawer__link" href="#catalog">Каталог (6 SKU)</a>
+        <a class="mobile-drawer__link" href="packaging/">Упаковка и препресс</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container">
+        <div class="hero__header">
+          <div class="hero-enter">
+            <span class="kicker">Аптекарская лаборатория и чистый INCI</span>
+            <h1 class="hero__title" id="heroHeading">Тихий ботанический уход в янтарном стекле</h1>
+          </div>
+          <div class="hero-enter hero-enter--d1">
+            <p class="hero__lead">Шесть концентрированных формул на гидролатах дикорастущих трав, церамидах и холодном отжиме. Защитное стекло UV и полная открытость каждого компонента INCI.</p>
+            <div class="hero__actions">
+              <a class="btn btn--olive" href="#ritual">Подобрать ритуал</a>
+              <a class="btn btn--outline" href="packaging/">Бренд-система упаковки</a>
+            </div>
+          </div>
+        </div>
+        <div class="hero__diptych hero-enter hero-enter--d1">
+          <figure class="photo-frame" style="margin:0;">
+            <div class="photo-frame__media"><img class="photo-frame__img" src="assets/img/cover.webp" width="864" height="540" alt="Линейка флаконов Роса Ботаника из янтарного аптекарского стекла"></div>
+            <figcaption class="photo-frame__caption"><span>КОЛЛЕКЦИЯ ЯНТАРНОЕ СТЕКЛО UV</span><span>ПАРТИИ ПО 400 ШТ.</span></figcaption>
+          </figure>
+          <figure class="photo-frame" style="margin:0;">
+            <div class="photo-frame__media photo-frame__media--jar"><img class="photo-frame__img" src="assets/img/jar.webp" width="1152" height="864" alt="Стеклянная банка крема-барьера Сквалан и Вербена крупным планом"></div>
+            <figcaption class="photo-frame__caption"><span>RB-КРЕМ-БАРЬЕР 50 МЛ</span><span>pH 5.2 / БЕЗ ОТДУШЕК</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="section section--olive" id="ritual" aria-labelledby="ritualHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><span class="kicker kicker--light">Интерактивный конструктор схемы</span><h2 class="section-title" id="ritualHeading">Подбор ритуала ухода за 10 секунд</h2></div>
+          <p class="section-desc">Укажите тип кожи, приоритетную задачу и время дня. Алгоритм соберёт последовательную 3-шаговую схему с активными экстрактами и скидкой 10% на набор.</p>
+        </div>
+        <div class="ritual-wrap" data-reveal>
+          <div class="ritual-controls">
+            <div>
+              <span class="choice-label">Шаг 1 / Тип кожи</span>
+              <div class="choice-grid" role="group" aria-label="Тип кожи">
+                <button type="button" class="choice-btn" data-skin="dry" aria-pressed="true">Сухая</button>
+                <button type="button" class="choice-btn" data-skin="combo" aria-pressed="false">Комбинированная</button>
+                <button type="button" class="choice-btn" data-skin="sensitive" aria-pressed="false">Чувствительная</button>
+              </div>
+            </div>
+            <div>
+              <span class="choice-label">Шаг 2 / Задача ухода</span>
+              <div class="choice-grid" role="group" aria-label="Задача ухода">
+                <button type="button" class="choice-btn" data-goal="hydrate" aria-pressed="true">Увлажнение</button>
+                <button type="button" class="choice-btn" data-goal="repair" aria-pressed="false">Восстановление</button>
+                <button type="button" class="choice-btn" data-goal="glow" aria-pressed="false">Сияние</button>
+              </div>
+            </div>
+            <div>
+              <span class="choice-label">Шаг 3 / Время ритуала</span>
+              <div class="time-toggle" role="group" aria-label="Время ритуала">
+                <button type="button" class="time-btn" data-time="morning" aria-pressed="true">Утро</button>
+                <button type="button" class="time-btn" data-time="evening" aria-pressed="false">Вечер</button>
+              </div>
+            </div>
+          </div>
+          <div class="ritual-result" aria-live="polite">
+            <div class="ritual-result__top">
+              <div><span class="mono" style="font-size:11px;color:#B67B58;text-transform:uppercase;">Рекомендованная схема</span><h3 style="margin:4px 0 0;font-size:19px;" id="ritualPlanTitle">Сухая кожа / Глубокое увлажнение (Утро)</h3></div>
+            </div>
+            <div class="ritual-steps" id="ritualSteps"></div>
+            <div class="ritual-footer">
+              <div><div class="mono" style="font-size:11px;color:#576258;text-transform:uppercase;">Стоимость набора со скидкой 10%</div><div class="mono" style="font-size:17px;font-weight:600;margin-top:4px;" id="ritualBundlePrice"></div></div>
+              <button type="button" class="btn btn--amber" id="addRitualBundle">Добавить набор (3 средства) в корзину</button>
+            </div>
+            <div class="form-status" id="ritualBundleStatus" role="status"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="catalog" aria-labelledby="catalogHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><span class="kicker">Каталог 6 формул</span><h2 class="section-title" id="catalogHeading">Базовая аптечка для ежедневного барьера</h2></div>
+          <p class="section-desc">Раскройте блок INCI на любой карточке, чтобы проверить полный перечень ингредиентов перед добавлением в корзину.</p>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Фильтр формул" data-reveal>
+          <button type="button" class="filter-pill" data-rosa-cat="all" aria-pressed="true">Все 6 средств</button>
+          <button type="button" class="filter-pill" data-rosa-cat="cleanse" aria-pressed="false">Очищение</button>
+          <button type="button" class="filter-pill" data-rosa-cat="serum" aria-pressed="false">Сыворотки</button>
+          <button type="button" class="filter-pill" data-rosa-cat="cream" aria-pressed="false">Кремы и масла</button>
+        </div>
+        <div class="catalog-grid" id="rosaCatalogGrid" data-reveal></div>
+      </div>
+    </section>
+    <section class="section section--paper" aria-labelledby="packTeaser">
+      <div class="container">
+        <div class="packaging-banner" data-reveal>
+          <div>
+            <span class="kicker">Система упаковки и препресс</span>
+            <h2 class="section-title" id="packTeaser" style="font-size:clamp(1.6rem,3vw,2.4rem);">Тактильная этикетка и точная высечка в типографии</h2>
+            <p class="section-desc" style="margin-top:14px;">Отдельная страница проекта посвящена бренд-системе упаковки: CMYK-палитре, миллиметровой раскладке этикетки 1 SKU с вылетами и требованиям к тиснению бронзовой фольгой.</p>
+            <div style="margin-top:20px;"><a class="btn btn--olive" href="packaging/">Открыть бренд-систему упаковки</a></div>
+          </div>
+          <div class="mono" style="padding:22px;background:#F7F2EC;border:1px solid #DDD3C7;font-size:12px;line-height:1.8;color:#576258;">
+            <div>БУМАГА: TINTORETTO GESSO 95 Г/М2</div>
+            <div>ПРОФИЛЬ: ISO COATED V2 (FOGRA39)</div>
+            <div>РАЗМЕР ЭТИКЕТКИ: 148 X 62 ММ (+3 ММ ВЫЛЕТ)</div>
+            <div>ОТДЕЛКА: ТИСНЕНИЕ KURZ LUXOR 355 + UV ЛАК</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="consult" aria-labelledby="consultHeading">
+      <div class="container">
+        <div class="consult-grid" data-reveal>
+          <div><span class="kicker">Индивидуальный разбор состава</span><h2 class="section-title" id="consultHeading">Консультация технолога-косметолога</h2><p class="section-desc" style="margin-top:14px;">Напишите текущее состояние кожи и активы, которыми уже пользуетесь. Подберём совместимую рутину без конфликта кислот и ретиноидов.</p></div>
+          <form class="warm-form" id="rosaConsultForm">
+            <div class="form-row"><div class="field"><label for="rName">Ваше имя</label><input id="rName" name="name" type="text" required placeholder="Мария"></div><div class="field"><label for="rContact">Telegram или email</label><input id="rContact" name="contact" type="text" required placeholder="@maria_skin"></div></div>
+            <div class="field"><label for="rType">Приоритет ухода</label><select id="rType" name="goal"><option>Увлажнение и снятие стянутости</option><option>Восстановление барьера и покраснения</option><option>Ровный тон и сияние</option></select></div>
+            <button type="submit" class="btn btn--amber">Отправить заявку (демо)</button>
+            <p style="margin:10px 0 0;font-size:12px;color:#576258;">Локальная демонстрационная форма без отправки данных на сервер.</p>
+            <div class="form-status" id="rosaConsultStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-row"><span>РОСА БОТАНИКА / Ботанический уход и аптекарская упаковка</span><div style="display:flex;gap:18px;flex-wrap:wrap;"><a href="packaging/" style="color:#DFB190;">Упаковка и препресс</a><a href="../../cases/rosa-botanika/">&larr; Вернуться в кейс ARTNIX</a></div></div></footer>
+  <dialog class="cart-drawer" id="rosaCartDrawer" aria-labelledby="rosaCartTitle">
+    <div class="cart-drawer__head"><h3 style="margin:0;font-size:16px;" id="rosaCartTitle">Корзина ритуала</h3><button type="button" class="dialog-close" data-close-rosa-cart aria-label="Закрыть корзину">X</button></div>
+    <div class="cart-drawer__body" id="rosaCartList"></div>
+    <div class="cart-drawer__foot" id="rosaCartFoot"></div>
+  </dialog>
+  <script src="assets/js/rosa-app.js"></script>
+</body>
+</html>

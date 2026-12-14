@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Каталог 8 SKU / КРОЙ</title>
+  <meta name="description" content="Полный каталог технологичной верхней одежды КРОЙ: 3L мембрана, модульное утепление, герметичные аксессуары.">
+  <link rel="stylesheet" href="../assets/css/kroj.css">
+</head>
+<body>
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="/#scene-gallery"><span aria-hidden="true">&larr;</span><span>Вернуться в кейс ARTNIX</span></a>
+      <span class="return-bar__meta">Демонстрационный каталог / 8 SKU</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="../" aria-label="КРОЙ на главную">
+        <svg class="brand-lockup__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" stroke="#111317" stroke-width="1.8"/>
+          <path d="M8 7V25M8 16L21 7M14 13L23 25" stroke="#111317" stroke-width="2.4" stroke-linecap="square"/>
+          <path d="M24 5H27V8M5 24V27H8" stroke="#1B49FF" stroke-width="1.8"/>
+        </svg>
+        <span class="brand-lockup__text">КРОЙ</span>
+        <span class="brand-lockup__tag">КАТАЛОГ 8 SKU</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link" href="../">Лукбук</a>
+        <a class="site-nav__link" href="../#membrane">Мембрана 3L</a>
+        <a class="site-nav__link site-nav__link--active" href="./">Полный каталог</a>
+        <a class="site-nav__link" href="../#fitting">Подбор размера</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="cart-btn" data-open-cart aria-label="Открыть корзину">
+          <span class="cart-btn__label">Корзина</span>
+          <span class="cart-btn__count" data-cart-count>0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.6"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.6"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="../">Лукбук</a>
+        <a class="mobile-drawer__link" href="../#membrane">Мембрана 3L</a>
+        <a class="mobile-drawer__link" href="./">Полный каталог (8 SKU)</a>
+        <a class="mobile-drawer__link" href="../#fitting">Подбор размера</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="section" aria-labelledby="catalogTitle">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="kicker">Полная матрица капсулы FW / 04</span><h1 class="section-title" id="catalogTitle">Каталог 8 моделей КРОЙ</h1></div>
+          <p class="section-desc">Сортируйте модели по цене или сезону, отбирайте по классу водостойкости и добавляйте позиции в общую корзину между страницами сайта.</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-pills" role="group" aria-label="Категории каталога">
+            <button type="button" class="filter-pill" data-cat-filter="all" aria-pressed="true">Все (8)</button>
+            <button type="button" class="filter-pill" data-cat-filter="membrane" aria-pressed="false">Мембрана 3L</button>
+            <button type="button" class="filter-pill" data-cat-filter="insulation" aria-pressed="false">Утепление</button>
+            <button type="button" class="filter-pill" data-cat-filter="accessories" aria-pressed="false">Аксессуары</button>
+          </div>
+          <div class="catalog-controls">
+            <select class="select-field" id="filterWaterproof" aria-label="Фильтр водостойкости">
+              <option value="0">Водостойкость: любая</option>
+              <option value="12000">От 12 000 мм</option>
+              <option value="18000">От 18 000 мм</option>
+              <option value="20000">От 20 000 мм</option>
+            </select>
+            <select class="select-field" id="filterSeason" aria-label="Фильтр по сезону">
+              <option value="any">Сезон: любой</option>
+              <option value="winter">Зима / Осень</option>
+              <option value="demi">Демисезон</option>
+              <option value="all">Всесезон</option>
+            </select>
+            <select class="select-field" id="sortCatalog" aria-label="Сортировка каталога">
+              <option value="default">Сортировка: по порядку</option>
+              <option value="price-asc">Цена: по возрастанию</option>
+              <option value="price-desc">Цена: по убыванию</option>
+              <option value="season">По сезону</option>
+            </select>
+          </div>
+        </div>
+        <div class="mono" id="catalogFoundCount" style="font-size:12px;color:#5A6577;margin-bottom:18px;">Показано моделей: 8 из 8</div>
+        <div class="product-grid" id="catalogProductGrid"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;"><span>КРОЙ / Каталог 8 SKU</span><a href="/#scene-gallery" style="color:#8BA6FF;">&larr; Вернуться в кейс ARTNIX</a></div>
+    </div>
+  </footer>
+  <dialog class="product-dialog" id="productDialog" aria-labelledby="modalTitle">
+    <div class="product-dialog__bar"><span class="mono" style="font-size:12px;color:#5A6577;" id="modalSku">KR-01</span><button type="button" class="dialog-close" data-close-product aria-label="Закрыть окно">X</button></div>
+    <div class="product-dialog__body">
+      <div class="product-dialog__visual" id="modalVisual"></div>
+      <div class="product-dialog__info">
+        <div><h3 class="product-dialog__title" id="modalTitle"></h3><div class="product-dialog__price" id="modalPrice"></div></div>
+        <div class="mono" style="font-size:12px;color:#5A6577;" id="modalSpecs"></div>
+        <p class="product-dialog__desc" id="modalDesc"></p>
+        <div><span class="option-label">Цвет материала</span><div class="color-list" id="modalColors"></div></div>
+        <div><span class="option-label">Размер</span><div class="size-list" id="modalSizes"></div></div>
+        <div><span class="option-label">Таблица мерок (см)</span><table class="size-table"><thead><tr><th>Размер</th><th>Грудь</th><th>Спинка</th><th>Рукав</th></tr></thead><tbody id="modalSizeTableBody"></tbody></table></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="btn btn--primary" id="modalAddToCart">Добавить в корзину</button><button type="button" class="btn btn--outline" data-open-cart>Перейти в корзину</button></div>
+        <div class="form-status" id="modalAddStatus" role="status"></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="cart-drawer" id="cartDrawer" aria-labelledby="cartDrawerTitle">
+    <div class="cart-drawer__head"><h3 class="cart-drawer__title" id="cartDrawerTitle">Корзина заказа</h3><button type="button" class="dialog-close" data-close-cart aria-label="Закрыть корзину">X</button></div>
+    <div class="cart-drawer__body" id="cartItems"></div>
+    <div class="cart-drawer__foot" id="cartFoot"></div>
+  </dialog>
+  <script src="../assets/js/kroj-data.js"></script>
+  <script src="../assets/js/kroj-app.js"></script>
+</body>
+</html>

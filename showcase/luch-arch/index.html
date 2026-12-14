@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>ЛУЧ.АРХ / Архитектурный свет и оптические трековые системы</title>
+  <meta name="description" content="Архитектурные световые системы, магнитные треки 48В и музейная оптика TIR для галерей, ресторанов и современных резиденций.">
+  <link rel="stylesheet" href="assets/css/luch.css">
+</head>
+<body>
+
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="../../cases/luch-arch/">
+        <span aria-hidden="true">&larr;</span>
+        <span>Вернуться в кейс ARTNIX</span>
+      </a>
+      <span class="return-bar__meta">Демонстрационный сайт / Архитектурный свет</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="./" aria-label="ЛУЧ.АРХ на главную">
+        <svg class="brand-lockup__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" stroke="#F2EFE9" stroke-width="1.5"/>
+          <polygon points="12,5 16,5 23,23 5,23" fill="var(--kelvin-accent)"/>
+          <line x1="14" y1="1" x2="14" y2="5" stroke="#F2EFE9" stroke-width="1.5"/>
+        </svg>
+        <span class="brand-lockup__text">ЛУЧ.АРХ</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link" href="#lab">Лаборатория света</a>
+        <a class="site-nav__link" href="#anatomy">Анатомия оптики</a>
+        <a class="site-nav__link" href="catalog/">Каталог систем</a>
+        <a class="site-nav__link" href="projects/">Объекты и расчёт</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="spec-trigger" data-open-spec aria-label="Открыть спецификацию">
+          <span class="spec-trigger__label">Спецификация</span>
+          <span class="spec-trigger__count" data-spec-count>0</span>
+        </button>
+        <a class="btn btn--primary btn--sm btn--cta-desktop" href="#inquiry">Подобрать свет</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="#lab">Лаборатория света</a>
+        <a class="mobile-drawer__link" href="#anatomy">Анатомия оптики</a>
+        <a class="mobile-drawer__link" href="catalog/">Каталог систем</a>
+        <a class="mobile-drawer__link" href="projects/">Объекты и расчёт</a>
+        <a class="mobile-drawer__link" href="#inquiry">Подобрать свет</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="hero__media">
+        <img class="hero__img" src="assets/img/langen_gallery.webp" width="1440" height="960" alt="Архитектурный бетонный фасад с тремя световыми конусами над водой в сумерках">
+        <div class="hero__scrim"></div>
+      </div>
+
+      <div class="container hero__body">
+        <div class="hero__content">
+          <span class="eyebrow hero-enter">Оптические системы для архитектуры</span>
+          <h1 class="hero__title hero-enter hero-enter--delay-1" id="heroHeading">Свет, который лепит архитектуру</h1>
+          <p class="hero__lead hero-enter hero-enter--delay-2">
+            Магнитные треки 48В, сменная оптика TIR и цифровое диммирование DALI-2 для музеев, ресторанов и современных бетонных резиденций.
+          </p>
+          <div class="hero__actions hero-enter hero-enter--delay-3">
+            <a class="btn btn--primary" href="#lab">Открыть фотометрию</a>
+            <a class="btn btn--ghost" href="catalog/">Каталог систем</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__rail">
+        <div class="container">
+          <div class="hero__specs">
+            <div class="hero__spec">
+              <div class="hero__spec-val">CRI 98+</div>
+              <div class="hero__spec-label">Музейная цветопередача R9 &gt; 92</div>
+            </div>
+            <div class="hero__spec">
+              <div class="hero__spec-val">12-60°</div>
+              <div class="hero__spec-label">Сменная вторичная оптика TIR</div>
+            </div>
+            <div class="hero__spec">
+              <div class="hero__spec-val">DALI-2</div>
+              <div class="hero__spec-label">Плавное диммирование 0.1-100%</div>
+            </div>
+            <div class="hero__spec">
+              <div class="hero__spec-val">UGR &lt; 13</div>
+              <div class="hero__spec-label">Глубокая антибликовая бленда</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOMETRIC LAB -->
+    <section class="section lab-section" id="lab" aria-labelledby="labHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Интерактивная фотометрия</span>
+            <h2 class="section-title" id="labHeading">Лаборатория света в реальном времени</h2>
+          </div>
+          <p class="section-desc">
+            Проверьте поведение одного трекового модуля мощностью 18 Вт на высоте подвеса 3.2 м. Меняйте температуру в Кельвинах, угол линзы TIR, уровень диммирования и индекс CRI.
+          </p>
+        </div>
+
+        <div class="lab-grid" data-reveal>
+          <div class="lab-viewport-wrap">
+            <div class="lab-stage show-grid" id="labStage">
+              <img class="lab-stage__photo" src="assets/img/ando_museum.webp" width="1440" height="959" alt="Монолитный изогнутый бетонный зал галереи для моделирования архитектурного светового луча">
+              <img class="lab-stage__photo-lit" id="labPhotoLit" src="assets/img/ando_museum.webp" width="1440" height="959" alt="" aria-hidden="true">
+              <div class="lab-stage__vignette" aria-hidden="true"></div>
+              <div class="lab-stage__kelvin-tint" aria-hidden="true"></div>
+
+              <svg class="lab-stage__beam-svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <filter id="beamSoftBlur" x="-30%" y="-20%" width="160%" height="150%">
+                    <feGaussianBlur stdDeviation="24"/>
+                  </filter>
+                  <filter id="wallSpotBlur" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="36"/>
+                  </filter>
+                  <filter id="coreGlowBlur" x="-60%" y="-60%" width="220%" height="220%">
+                    <feGaussianBlur stdDeviation="9"/>
+                  </filter>
+                  <linearGradient id="beamConeGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop id="beamStop1" offset="0%" stop-color="#FFF4E0" stop-opacity="0.58"/>
+                    <stop id="beamStop2" offset="38%" stop-color="#F8CA88" stop-opacity="0.22"/>
+                    <stop id="beamStop3" offset="100%" stop-color="#F8CA88" stop-opacity="0"/>
+                  </linearGradient>
+                  <radialGradient id="beamRadGrad" cx="50%" cy="46%" r="54%">
+                    <stop id="radStopCore" offset="0%" stop-color="#FFF7E8" stop-opacity="0.52"/>
+                    <stop id="radStop1" offset="32%" stop-color="#F8CA88" stop-opacity="0.34"/>
+                    <stop id="radStop2" offset="70%" stop-color="#F8CA88" stop-opacity="0.10"/>
+                    <stop offset="100%" stop-color="#F8CA88" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <polygon id="beamConePoly" points="660,86 694,86 960,710 394,710" fill="url(#beamConeGrad)" filter="url(#beamSoftBlur)" opacity="0.46"/>
+                <ellipse id="beamWallGlow" cx="668" cy="405" rx="205" ry="225" fill="url(#beamRadGrad)" filter="url(#wallSpotBlur)" opacity="0.72"/>
+                <ellipse id="beamFloorPool" cx="676" cy="642" rx="278" ry="82" fill="url(#beamRadGrad)" filter="url(#wallSpotBlur)" opacity="0.50"/>
+                <!-- Реалистичный корпус трекового спота и оптический блик линзы -->
+                <rect x="652" y="64" width="50" height="14" rx="2" fill="#14171F" stroke="rgba(255,255,255,0.22)"/>
+                <rect x="658" y="77" width="38" height="10" rx="1.5" fill="#0B0D12" stroke="rgba(255,255,255,0.16)"/>
+                <ellipse id="beamApertureGlow" cx="677" cy="88" rx="34" ry="12" fill="#F8CA88" filter="url(#coreGlowBlur)" opacity="0.85"/>
+                <ellipse id="beamAperture" cx="677" cy="87" rx="16" ry="3.8" fill="#FFF8EC"/>
+              </svg>
+
+              <svg class="lab-stage__grid-svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <line x1="677" y1="86" x2="677" y2="660" stroke="rgba(242,239,233,0.20)" stroke-width="0.9" stroke-dasharray="4 6"/>
+                <line id="gridLeftLine" x1="677" y1="86" x2="394" y2="660" stroke="rgba(242,239,233,0.26)" stroke-width="0.9" stroke-dasharray="3 5"/>
+                <line id="gridRightLine" x1="677" y1="86" x2="960" y2="660" stroke="rgba(242,239,233,0.26)" stroke-width="0.9" stroke-dasharray="3 5"/>
+                <line id="gridSpanLine" x1="394" y1="660" x2="960" y2="660" stroke="rgba(242,239,233,0.58)" stroke-width="1.1"/>
+                <rect x="504" y="672" width="346" height="26" rx="2" fill="rgba(9,10,13,0.72)"/>
+                <text id="gridSpanText" x="677" y="690" text-anchor="middle" fill="#F2EFE9" font-family="Manrope, sans-serif" font-size="13">Пятно: 2.08 м (H = 3.2 м)</text>
+                <rect x="708" y="96" width="128" height="24" rx="2" fill="rgba(9,10,13,0.72)"/>
+                <text id="gridAngleText" x="772" y="113" text-anchor="middle" fill="#F8CA88" font-family="Manrope, sans-serif" font-size="12">36° Flood</text>
+              </svg>
+            </div>
+
+            <div class="lab-telemetry" aria-live="polite">
+              <div class="lab-telemetry__cell">
+                <div class="lab-telemetry__label">Освещённость (3.2 м)</div>
+                <div class="lab-telemetry__value" id="telLux">357 lx</div>
+                <div class="lab-telemetry__sub">В центре светового пятна</div>
+              </div>
+              <div class="lab-telemetry__cell">
+                <div class="lab-telemetry__label">Диаметр пятна</div>
+                <div class="lab-telemetry__value" id="telDia">2.08 м</div>
+                <div class="lab-telemetry__sub">На уровне пола</div>
+              </div>
+              <div class="lab-telemetry__cell">
+                <div class="lab-telemetry__label">Цветовая шкала</div>
+                <div class="lab-telemetry__value" id="telKelvin">3000K</div>
+                <div class="lab-telemetry__sub" id="telKelvinSub">Тёплый жилой</div>
+              </div>
+              <div class="lab-telemetry__cell">
+                <div class="lab-telemetry__label">Индекс передачи</div>
+                <div class="lab-telemetry__value" id="telCri">CRI 98+</div>
+                <div class="lab-telemetry__sub" id="telCriSub">R9 94 / Музейный спектр</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-console cri-98" id="labConsole">
+            <div>
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span class="control-label">Цветовая температура (Кельвин)</span>
+                  <span class="control-readout">4 сценария</span>
+                </div>
+                <div class="kelvin-grid" role="group" aria-label="Выбор цветовой температуры">
+                  <button type="button" class="kelvin-btn" data-kelvin="2200" aria-pressed="false">
+                    <span class="kelvin-swatch" style="background:#F5A64B;"></span>
+                    <span>
+                      <span class="kelvin-btn__k">2200K</span>
+                      <span class="kelvin-btn__name">Ресторан</span>
+                    </span>
+                  </button>
+                  <button type="button" class="kelvin-btn is-active" data-kelvin="3000" aria-pressed="true">
+                    <span class="kelvin-swatch" style="background:#F8CA88;"></span>
+                    <span>
+                      <span class="kelvin-btn__k">3000K</span>
+                      <span class="kelvin-btn__name">Резиденция</span>
+                    </span>
+                  </button>
+                  <button type="button" class="kelvin-btn" data-kelvin="4000" aria-pressed="false">
+                    <span class="kelvin-swatch" style="background:#F4F6FA;"></span>
+                    <span>
+                      <span class="kelvin-btn__k">4000K</span>
+                      <span class="kelvin-btn__name">Галерея</span>
+                    </span>
+                  </button>
+                  <button type="button" class="kelvin-btn" data-kelvin="5600" aria-pressed="false">
+                    <span class="kelvin-swatch" style="background:#B8D6FF;"></span>
+                    <span>
+                      <span class="kelvin-btn__k">5600K</span>
+                      <span class="kelvin-btn__name">Студия</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span class="control-label">Угол раскрытия оптики TIR</span>
+                  <span class="control-readout">H = 3.2 м</span>
+                </div>
+                <div class="segment-row" role="group" aria-label="Выбор угла луча">
+                  <button type="button" class="seg-btn" data-angle="15" aria-pressed="false">
+                    <span class="seg-btn__main">15°</span>
+                    <span class="seg-btn__sub">Spot</span>
+                  </button>
+                  <button type="button" class="seg-btn is-active" data-angle="36" aria-pressed="true">
+                    <span class="seg-btn__main">36°</span>
+                    <span class="seg-btn__sub">Flood</span>
+                  </button>
+                  <button type="button" class="seg-btn" data-angle="60" aria-pressed="false">
+                    <span class="seg-btn__main">60°</span>
+                    <span class="seg-btn__sub">Wall-Wash</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="dimSlider">Диммирование DALI-2</label>
+                  <span class="control-readout" id="dimReadout">85% / 15.3 Вт</span>
+                </div>
+                <input class="range-input" id="dimSlider" type="range" min="10" max="100" step="5" value="85">
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span class="control-label">Цветопередача материалов</span>
+                  <span class="control-readout">Сравнение R9</span>
+                </div>
+                <div class="segment-row segment-row--2" role="group" aria-label="Сравнение CRI">
+                  <button type="button" class="seg-btn" data-cri="80" aria-pressed="false">
+                    <span class="seg-btn__main">CRI 80</span>
+                    <span class="seg-btn__sub">Стандартный LED</span>
+                  </button>
+                  <button type="button" class="seg-btn is-active" data-cri="98" aria-pressed="true">
+                    <span class="seg-btn__main">CRI 98+</span>
+                    <span class="seg-btn__sub">Оптика ЛУЧ.АРХ</span>
+                  </button>
+                </div>
+                <div class="cri-materials" aria-label="Влияние CRI на оттенки материалов">
+                  <div class="cri-chip">
+                    <div class="cri-chip__swatch" style="background:#8D8F8A;"></div>
+                    <div class="cri-chip__name">Бетон</div>
+                  </div>
+                  <div class="cri-chip">
+                    <div class="cri-chip__swatch" style="background:#B47F4C;"></div>
+                    <div class="cri-chip__name">Дуб</div>
+                  </div>
+                  <div class="cri-chip">
+                    <div class="cri-chip__swatch" style="background:#BA5A3A;"></div>
+                    <div class="cri-chip__name">Терракота</div>
+                  </div>
+                  <div class="cri-chip">
+                    <div class="cri-chip__swatch" style="background:#A62E38;"></div>
+                    <div class="cri-chip__name">Кармин</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-console__footer">
+              <label class="toggle-check">
+                <input type="checkbox" id="gridToggle" checked>
+                <span>Фотометрическая сетка</span>
+              </label>
+              <a class="btn btn--ghost btn--sm" id="labCatalogLink" href="catalog/?angle=medium">Модели с этой оптикой &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGINEERING ANATOMY (LIMESTONE CONTRAST) -->
+    <section class="section section--limestone" id="anatomy" aria-labelledby="anatomyHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow eyebrow--dark">Инженерия узлов</span>
+            <h2 class="section-title" id="anatomyHeading">Анатомия трекового модуля ЛУЧ-Т15</h2>
+          </div>
+          <p class="section-desc">
+            Нажмите на любой из четырёх узлов чертежа, чтобы проверить оптику, теплоотвод, цифровой драйвер и защиту от ослепления.
+          </p>
+        </div>
+
+        <div class="anatomy-grid" data-reveal>
+          <div class="anatomy-blueprint">
+            <svg class="anatomy-svg" viewBox="0 0 600 460" fill="none" role="img" aria-label="Инженерный чертёж светильника ЛУЧ-Т15 в разрезе с четырьмя кликабельными узлами">
+              <!-- Technical Grid -->
+              <g stroke="rgba(17,19,24,0.08)" stroke-width="1">
+                <line x1="60" y1="20" x2="60" y2="440"/>
+                <line x1="180" y1="20" x2="180" y2="440"/>
+                <line x1="300" y1="20" x2="300" y2="440"/>
+                <line x1="420" y1="20" x2="420" y2="440"/>
+                <line x1="540" y1="20" x2="540" y2="440"/>
+                <line x1="30" y1="115" x2="570" y2="115"/>
+                <line x1="30" y1="230" x2="570" y2="230"/>
+                <line x1="30" y1="345" x2="570" y2="345"/>
+              </g>
+
+              <!-- Dimension Lines -->
+              <g stroke="#4C5260" stroke-width="1" font-family="Manrope, sans-serif" font-size="11" fill="#4C5260">
+                <line x1="138" y1="130" x2="138" y2="365"/>
+                <line x1="132" y1="130" x2="144" y2="130"/>
+                <line x1="132" y1="365" x2="144" y2="365"/>
+                <text x="82" y="252">H 138 мм</text>
+
+                <line x1="230" y1="406" x2="370" y2="406"/>
+                <line x1="230" y1="400" x2="230" y2="412"/>
+                <line x1="370" y1="400" x2="370" y2="412"/>
+                <text x="272" y="426">Ø 54 мм</text>
+              </g>
+
+              <!-- Track Rail & DALI-2 Driver Adapter (Zone 3) -->
+              <rect x="175" y="40" width="250" height="22" fill="#D8D2C6" stroke="#111318" stroke-width="1.5"/>
+              <rect data-zone="3" class="anatomy-zone" x="210" y="62" width="180" height="44" rx="2"/>
+              <rect x="215" y="66" width="170" height="36" fill="#F2EFE9" stroke="#111318" stroke-width="1.5"/>
+              <rect x="235" y="76" width="46" height="16" stroke="#4C5260" stroke-width="1"/>
+              <rect x="292" y="76" width="72" height="16" stroke="#4C5260" stroke-width="1"/>
+              <text x="300" y="55" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10" fill="#111318">МАГНИТНАЯ ШИНА 48В</text>
+
+              <!-- Articulated Pivot -->
+              <rect x="286" y="102" width="28" height="28" fill="#D8D2C6" stroke="#111318" stroke-width="1.5"/>
+              <circle cx="300" cy="116" r="5" fill="#111318"/>
+
+              <!-- Main Cylindrical Body Outline -->
+              <rect x="230" y="130" width="140" height="235" rx="3" fill="#FAF8F4" stroke="#111318" stroke-width="1.8"/>
+
+              <!-- Zone 2: CNC Heatsink -->
+              <rect data-zone="2" class="anatomy-zone" x="234" y="134" width="132" height="86"/>
+              <g stroke="#111318" stroke-width="1.2">
+                <line x1="230" y1="148" x2="370" y2="148"/>
+                <line x1="230" y1="162" x2="370" y2="162"/>
+                <line x1="230" y1="176" x2="370" y2="176"/>
+                <line x1="230" y1="190" x2="370" y2="190"/>
+                <line x1="230" y1="204" x2="370" y2="204"/>
+              </g>
+              <!-- COB LED Chip -->
+              <rect x="278" y="216" width="44" height="10" fill="#F5A64B" stroke="#111318" stroke-width="1.2"/>
+
+              <!-- Zone 1: TIR Optical Lens -->
+              <polygon data-zone="1" class="anatomy-zone is-active" points="274,226 326,226 352,296 248,296"/>
+              <path d="M276 226 L252 296 H348 L324 226 Z" fill="rgba(248,202,136,0.16)" stroke="#111318" stroke-width="1.5"/>
+              <path d="M258 296 Q300 282 342 296" stroke="#111318" stroke-width="1.2" fill="none"/>
+
+              <!-- Zone 4: Anti-glare Baffle & Honeycomb -->
+              <rect data-zone="4" class="anatomy-zone" x="236" y="298" width="128" height="64"/>
+              <path d="M242 298 L250 365 M358 298 L350 365" stroke="#111318" stroke-width="1.5"/>
+              <g stroke="#111318" stroke-width="1">
+                <line x1="254" y1="336" x2="346" y2="336"/>
+                <line x1="254" y1="348" x2="346" y2="348"/>
+                <line x1="272" y1="336" x2="272" y2="348"/>
+                <line x1="290" y1="336" x2="290" y2="348"/>
+                <line x1="308" y1="336" x2="308" y2="348"/>
+                <line x1="326" y1="336" x2="326" y2="348"/>
+              </g>
+
+              <!-- Callout Connectors -->
+              <g stroke="#111318" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="342" y1="262" x2="466" y2="262"/>
+                <line x1="370" y1="176" x2="466" y2="176"/>
+                <line x1="385" y1="84" x2="466" y2="84"/>
+                <line x1="358" y1="342" x2="466" y2="342"/>
+              </g>
+
+              <!-- 4 Interactive Hotspots -->
+              <g class="hotspot-group is-active" data-node="1" tabindex="0" role="button" aria-label="Узел 01: Оптическая линза TIR">
+                <circle class="hotspot-ring" cx="484" cy="262" r="18"/>
+                <text class="hotspot-num" x="484" y="266" text-anchor="middle">01</text>
+              </g>
+              <g class="hotspot-group" data-node="2" tabindex="0" role="button" aria-label="Узел 02: Радиатор CNC">
+                <circle class="hotspot-ring" cx="484" cy="176" r="18"/>
+                <text class="hotspot-num" x="484" y="180" text-anchor="middle">02</text>
+              </g>
+              <g class="hotspot-group" data-node="3" tabindex="0" role="button" aria-label="Узел 03: Драйвер DALI-2">
+                <circle class="hotspot-ring" cx="484" cy="84" r="18"/>
+                <text class="hotspot-num" x="484" y="88" text-anchor="middle">03</text>
+              </g>
+              <g class="hotspot-group" data-node="4" tabindex="0" role="button" aria-label="Узел 04: Антибликовая бленда UGR менее 13">
+                <circle class="hotspot-ring" cx="484" cy="342" r="18"/>
+                <text class="hotspot-num" x="484" y="346" text-anchor="middle">04</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="anatomy-panel">
+            <div class="anatomy-tabs" role="group" aria-label="Выбор узла светильника">
+              <button type="button" class="anatomy-tab is-active" data-node="1" aria-pressed="true">
+                <span class="anatomy-tab__num">01</span>
+                <span class="anatomy-tab__title">Оптическая линза TIR</span>
+              </button>
+              <button type="button" class="anatomy-tab" data-node="2" aria-pressed="false">
+                <span class="anatomy-tab__num">02</span>
+                <span class="anatomy-tab__title">Радиатор CNC</span>
+              </button>
+              <button type="button" class="anatomy-tab" data-node="3" aria-pressed="false">
+                <span class="anatomy-tab__num">03</span>
+                <span class="anatomy-tab__title">Драйвер DALI-2</span>
+              </button>
+              <button type="button" class="anatomy-tab" data-node="4" aria-pressed="false">
+                <span class="anatomy-tab__num">04</span>
+                <span class="anatomy-tab__title">Бленда UGR &lt; 13</span>
+              </button>
+            </div>
+
+            <div class="anatomy-detail" aria-live="polite">
+              <div>
+                <div class="anatomy-detail__tag" id="anatomyTag">Узел 1: Вторичная оптика</div>
+                <h3 class="anatomy-detail__title" id="anatomyTitle">Оптическая линза TIR</h3>
+                <p class="anatomy-detail__text" id="anatomyText">
+                  Литая оптика из оптического ПММА с полным внутренним отражением формирует чистую границу светового пятна без цветных ореолов и паразитной засветки потолка.
+                </p>
+              </div>
+              <div class="anatomy-metrics" id="anatomyMetrics">
+                <div>
+                  <div class="anatomy-metric__val">94%</div>
+                  <div class="anatomy-metric__lbl">Оптический КПД</div>
+                </div>
+                <div>
+                  <div class="anatomy-metric__val">12-60°</div>
+                  <div class="anatomy-metric__lbl">Сменные линзы</div>
+                </div>
+                <div>
+                  <div class="anatomy-metric__val">SDCM &lt; 2</div>
+                  <div class="anatomy-metric__lbl">Точность бина</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 SPACE SCENARIOS + CATALOG BRIDGE -->
+    <section class="section section--concrete" aria-labelledby="scenariosHeading">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="eyebrow">Сценарии применения</span>
+            <h2 class="section-title" id="scenariosHeading">Три типологии архитектурной среды</h2>
+          </div>
+          <p class="section-desc">
+            Для каждой задачи подбирается собственное соотношение фонового и акцентного света, температура спектра и индекс ослеплённости.
+          </p>
+        </div>
+
+        <div class="scenarios-grid" data-reveal>
+          <a class="scenario-card" href="projects/#gallery">
+            <div class="scenario-card__media">
+              <img class="scenario-card__img" src="assets/img/kolumba_light.webp" width="1440" height="2151" loading="lazy" alt="Архитектурный свет в музейной галерее из светлого кирпича и бетона">
+            </div>
+            <div class="scenario-card__body">
+              <div class="scenario-card__meta">4000K / CRI 99 / 12-15° Spot</div>
+              <h3 class="scenario-card__title">Галереи и музеи</h3>
+              <p class="scenario-card__text">Ровный вертикальный залив экспозиционных стен и кадрированные лучи на произведения без УФ-излучения.</p>
+              <span class="scenario-card__link">Смотреть объект &rarr;</span>
+            </div>
+          </a>
+
+          <a class="scenario-card" href="projects/#restaurant">
+            <div class="scenario-card__media">
+              <img class="scenario-card__img" src="assets/img/langen_gallery.webp" width="1440" height="960" loading="lazy" alt="Вечерние световые конусы на архитектурной стене над водной гладью">
+            </div>
+            <div class="scenario-card__body">
+              <div class="scenario-card__meta">2200K / UGR &lt; 11 / Диммирование 10%</div>
+              <h3 class="scenario-card__title">Рестораны и бары</h3>
+              <p class="scenario-card__text">Глубокий тёплый янтарь, сфокусированные световые островки на столах и полное отсутствие бликов в поле зрения гостей.</p>
+              <span class="scenario-card__link">Смотреть объект &rarr;</span>
+            </div>
+          </a>
+
+          <a class="scenario-card" href="projects/#residence">
+            <div class="scenario-card__media">
+              <img class="scenario-card__img" src="assets/img/zumthor_dark.webp" width="1440" height="1859" loading="lazy" alt="Камерный вечерний свет в современном архитектурном пространстве из тёмного камня">
+            </div>
+            <div class="scenario-card__body">
+              <div class="scenario-card__meta">3000K / Трек 48В / Сценарии DALI-2</div>
+              <h3 class="scenario-card__title">Современные резиденции</h3>
+              <p class="scenario-card__text">Скрытый безрамочный монтаж в гипсокартон и монолитный бетон с автоматическим переходом из дневного режима в вечерний.</p>
+              <span class="scenario-card__link">Смотреть объект &rarr;</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="catalog-bridge" data-reveal>
+          <div>
+            <h3 class="catalog-bridge__title">Полный каталог оптических приборов</h3>
+            <p class="catalog-bridge__sub">8 базовых моделей с фильтрами по типу монтажа, полярными кривыми КСС и сбором спецификации.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn btn--primary" href="catalog/">Перейти в каталог</a>
+            <a class="btn btn--ghost" href="projects/#calculator">Рассчитать проект</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INQUIRY SECTION -->
+    <section class="section section--graphite" id="inquiry" aria-labelledby="inquiryHeading">
+      <div class="container">
+        <div class="inquiry-grid" data-reveal>
+          <div>
+            <span class="eyebrow">Светотехнический расчёт</span>
+            <h2 class="section-title" id="inquiryHeading">Подбор системы под ваш чертёж</h2>
+            <p class="section-desc" style="margin-top:16px;">
+              Работаем с архитектурными бюро, дизайнерами интерьеров и частными заказчиками по планам в DWG или PDF.
+            </p>
+            <div class="pricing-list">
+              <div class="pricing-row">
+                <span class="pricing-row__k">Фотометрический расчёт (Dialux)</span>
+                <span class="pricing-row__v">3-5 рабочих дней</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__k">Ориентир бюджета оборудования</span>
+                <span class="pricing-row__v">от 4 200 &#8381;/м²</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__k">Срок комплектации и поставки</span>
+                <span class="pricing-row__v">14-21 рабочий день</span>
+              </div>
+              <div class="pricing-row">
+                <span class="pricing-row__k">Интеграция управления</span>
+                <span class="pricing-row__v">DALI-2 / KNX / Casambi</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="demo-form" id="inquiryForm" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label class="field__label" for="inqName">Имя или бюро</label>
+                <input class="field__input" id="inqName" name="name" type="text" placeholder="Алексей Соколов" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="inqContact">Telegram или Email</label>
+                <input class="field__input" id="inqContact" name="contact" type="text" placeholder="name@studio.ru" required>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label class="field__label" for="inqSpace">Тип пространства</label>
+                <select class="field__select" id="inqSpace" name="space">
+                  <option value="Галерея или музей">Галерея или музей</option>
+                  <option value="Ресторан или бар">Ресторан или бар</option>
+                  <option value="Частная резиденция" selected>Частная резиденция</option>
+                  <option value="Архитектурный офис">Архитектурный офис</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="inqArea">Площадь, м²</label>
+                <input class="field__input" id="inqArea" name="area" type="number" min="20" max="5000" value="180">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="inqComment">Комментарий по потолкам и задачам</label>
+              <textarea class="field__textarea" id="inqComment" name="comment" placeholder="Высота потолков 3.6 м, монолитный бетон, требуется диммирование DALI-2"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Проверить расчёт заявки</button>
+            <div class="form-status" id="inquiryStatus" role="status" aria-live="polite" hidden></div>
+            <p class="form-note">
+              Локальная демонстрационная форма: данные проверяются прямо в браузере и не передаются на внешние серверы.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SHARED SPEC BASKET DRAWER -->
+  <dialog class="drawer-dialog" id="specDrawer" aria-labelledby="specDrawerHeading">
+    <div class="drawer__head">
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--kelvin-accent);text-transform:uppercase;">Световой расчёт</div>
+        <h2 id="specDrawerHeading" style="margin:4px 0 0;font-size:19px;">Ваша спецификация</h2>
+      </div>
+      <button type="button" class="drawer__close" data-close-spec aria-label="Закрыть спецификацию">&times;</button>
+    </div>
+    <div class="drawer__body">
+      <div id="specDrawerList"></div>
+      <div id="specDrawerSummary"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn--primary" href="catalog/" style="flex:1;">Открыть каталог</a>
+        <button type="button" class="btn btn--ghost" id="specClearBtn">Очистить</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <a class="brand-lockup" href="./">
+          <svg class="brand-lockup__mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" stroke="#F2EFE9" stroke-width="1.5"/>
+            <polygon points="12,5 16,5 23,23 5,23" fill="var(--kelvin-accent)"/>
+          </svg>
+          <span class="brand-lockup__text">ЛУЧ.АРХ</span>
+        </a>
+        <nav class="footer__nav" aria-label="Навигация в подвале">
+          <a href="./">Главная</a>
+          <a href="catalog/">Каталог систем</a>
+          <a href="projects/">Объекты и расчёт</a>
+          <a href="../../cases/luch-arch/">Кейс ARTNIX</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>Демонстрационная разработка студии ARTNIX</span>
+        <span>Архитектурные фотографии используются в иллюстративных целях по лицензиям CC BY 2.0 и CC BY-SA 4.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/luch-core.js" defer></script>
+  <script src="assets/js/luch-home.js" defer></script>
+</body>
+</html>

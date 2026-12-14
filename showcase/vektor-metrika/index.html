@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>ВЕКТОР МЕТРИКА / Платформа сквозной выручки и когортной аналитики</title>
+  <meta name="description" content="B2B SaaS платформа сквозной выручки, когортного удержания и оценки ROMI каналов с интеграцией CRM и биллинга.">
+  <link rel="stylesheet" href="assets/css/vektor.css">
+</head>
+<body>
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="../../cases/vektor-metrika/"><span aria-hidden="true">&larr;</span><span>Вернуться в кейс ARTNIX</span></a>
+      <span class="return-bar__meta">Демонстрационный сайт / B2B SaaS Analytics</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./" aria-label="ВЕКТОР МЕТРИКА на главную">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="5" stroke="#2A5BFF" stroke-width="1.8"/>
+          <path d="M8 9L16 23L24 9" stroke="#F1F5F9" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="8" cy="9" r="2.6" fill="#10B981"/><circle cx="24" cy="9" r="2.6" fill="#2A5BFF"/><circle cx="16" cy="23" r="2.6" fill="#F1F5F9"/>
+        </svg>
+        <span class="brand__name">ВЕКТОР МЕТРИКА</span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link site-nav__link--active" href="#dashboard">Живой дашборд</a>
+        <a class="site-nav__link" href="#integrations">Интеграции</a>
+        <a class="site-nav__link" href="#pricing">Тарифы и ROI</a>
+        <a class="site-nav__link" href="workspace/">Демо-кабинет</a>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm" href="workspace/">Открыть кабинет</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.6"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.6"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="#dashboard">Живой дашборд</a>
+        <a class="mobile-drawer__link" href="#integrations">Интеграции</a>
+        <a class="mobile-drawer__link" href="#pricing">Тарифы и ROI</a>
+        <a class="mobile-drawer__link" href="workspace/">Демо-кабинет аналитика</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="dashboard" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero__top">
+          <div class="hero-enter">
+            <span class="kicker">Сквозная аналитика выручки B2B SaaS</span>
+            <h1 class="hero__title" id="heroTitle">Связываем каждый клик с оплаченным счётом в CRM</h1>
+          </div>
+          <div class="hero-enter hero-enter--d1">
+            <p class="hero__lead">Единая платформа для финансового и маркетингового директора: когорты удержания, чистый ROMI каналов и сверка рекламных расходов с реальным биллингом.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="workspace/">Открыть демо-кабинет</a>
+              <a class="btn btn--ghost" href="#pricing">Калькулятор окупаемости</a>
+            </div>
+          </div>
+        </div>
+        <div class="dash-shell hero-enter hero-enter--d1">
+          <div class="dash-toolbar">
+            <div class="dash-tabs" role="group" aria-label="Режим отчёта">
+              <button type="button" class="dash-tab" data-dash-tab="funnel" aria-pressed="true">Воронка выручки</button>
+              <button type="button" class="dash-tab" data-dash-tab="cohorts" aria-pressed="false">Когорты удержания</button>
+              <button type="button" class="dash-tab" data-dash-tab="romi" aria-pressed="false">ROMI каналов</button>
+            </div>
+            <div class="period-tabs" role="group" aria-label="Период анализа">
+              <button type="button" class="period-btn" data-dash-period="30d" aria-pressed="true">30 дней</button>
+              <button type="button" class="period-btn" data-dash-period="qtr" aria-pressed="false">Квартал</button>
+              <button type="button" class="period-btn" data-dash-period="year" aria-pressed="false">Год</button>
+            </div>
+          </div>
+          <div class="dash-kpis" id="dashKpis" aria-live="polite"></div>
+          <div class="dash-stage" id="dashStage" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="integrations" aria-labelledby="integTitle">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div><span class="kicker">Коннекторы без ручных выгрузок</span><h2 class="section-title" id="integTitle">Три контура данных в одной модели</h2></div>
+          <p class="section-desc">Прямые API-интеграции забирают расходы, этапы воронки CRM и фактические поступления денег каждые 5 минут с автоматической склейкой ClientID и дублей.</p>
+        </div>
+        <div class="integ-grid" data-reveal>
+          <article class="integ-card"><div class="integ-card__head"><span>КОНТУР CRM</span><span>SYNC 5 MIN</span></div><h3 class="integ-card__title">Сделки и этапы воронки</h3><p class="integ-card__desc">Отслеживание квалификации лида, циклов B2B-продаж и причин отказов в разрезе каждого рекламного объявления.</p><div class="connector-list"><span class="connector-chip">amoCRM</span><span class="connector-chip">Битрикс24</span><span class="connector-chip">HubSpot</span><span class="connector-chip">RetailCRM</span></div></article>
+          <article class="integ-card"><div class="integ-card__head"><span>КОНТУР РЕКЛАМА</span><span>UTM + API</span></div><h3 class="integ-card__title">Рекламные кабинеты</h3><p class="integ-card__desc">Автоматический импорт расходов с учётом НДС и комиссий, контроль ставок и мгновенный сигнал при просадке ROMI.</p><div class="connector-list"><span class="connector-chip">Яндекс Директ</span><span class="connector-chip">Telegram Ads</span><span class="connector-chip">VK Реклама</span><span class="connector-chip">Яндекс Метрика</span></div></article>
+          <article class="integ-card"><div class="integ-card__head"><span>КОНТУР БИЛЛИНГ</span><span>MRR / LTV</span></div><h3 class="integ-card__title">Платежи и продления</h3><p class="integ-card__desc">Учёт повторных оплат, апгрейдов тарифа, возвратов и реального оттока для расчёта честного LTV по когортам.</p><div class="connector-list"><span class="connector-chip">ЮKassa</span><span class="connector-chip">CloudPayments</span><span class="connector-chip">1С-УНФ</span><span class="connector-chip">Stripe API</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section section--light" id="pricing" aria-labelledby="pricingTitle">
+      <div class="container">
+        <div class="pricing-top" data-reveal>
+          <div><span class="kicker kicker--cobalt">Прозрачные тарифы и расчёт окупаемости</span><h2 class="section-title" id="pricingTitle">Тарифы без скрытых доплат за строки</h2></div>
+          <div class="billing-toggle" role="group" aria-label="Период оплаты">
+            <button type="button" class="billing-btn" data-billing="month" aria-pressed="true">Помесячно</button>
+            <button type="button" class="billing-btn" data-billing="year" aria-pressed="false">Годовой (-20%)</button>
+          </div>
+        </div>
+        <div class="pricing-grid" data-reveal>
+          <article class="plan-card"><h3 class="plan-card__name">Старт</h3><div class="plan-card__price"><span data-plan-price>18 900 &#8381;</span> <span class="plan-card__period">/ мес</span></div><ul class="plan-list"><li>До 100 000 событий в месяц</li><li>Интеграция 1 CRM и 4 рекламных систем</li><li>Отчёты ROMI и воронки выручки</li><li>Экспорт таблиц в CSV и XLSX</li></ul><a class="btn btn--outline-dark" href="#request" style="margin-top:auto;">Выбрать Старт</a></article>
+          <article class="plan-card plan-card--featured"><h3 class="plan-card__name">Рост</h3><div class="plan-card__price"><span data-plan-price>44 000 &#8381;</span> <span class="plan-card__period">/ мес</span></div><ul class="plan-list"><li>До 1 000 000 событий и 12 моделей атрибуции</li><li>Когорты удержания LTV и сверка биллинга</li><li>Безлимит рекламных аккаунтов и менеджеров</li><li>Алерты в Telegram при падении окупаемости</li></ul><a class="btn btn--primary" href="#request" style="margin-top:auto;">Подключить Рост</a></article>
+          <article class="plan-card"><h3 class="plan-card__name">Энтерпрайз</h3><div class="plan-card__price"><span data-plan-price>95 000 &#8381;</span> <span class="plan-card__period">/ мес</span></div><ul class="plan-list"><li>Выделенное хранилище ClickHouse и SLA 99.9%</li><li>Прямой SQL-доступ и коннектор к 1С и ERP</li><li>Персональный аналитик внедрения</li><li>Поддержка нескольких юрлиц и валют</li></ul><a class="btn btn--outline-dark" href="#request" style="margin-top:auto;">Запросить расчёт</a></article>
+        </div>
+        <div class="roi-box" data-reveal>
+          <div>
+            <span class="kicker kicker--cobalt">Интерактивный калькулятор</span>
+            <h3 style="margin:0 0 18px;font-size:24px;line-height:1.15;">Оценка окупаемости внедрения</h3>
+            <div class="range-group"><div class="range-head"><label for="roiBudget">Рекламный бюджет в месяц</label><span class="range-val" id="roiBudgetVal">1 200 000 &#8381;</span></div><input class="range-input" id="roiBudget" type="range" min="200000" max="5000000" step="100000" value="1200000"></div>
+            <div class="range-group"><div class="range-head"><label for="roiCurrent">Текущий ROMI каналов</label><span class="range-val" id="roiCurrentVal">240%</span></div><input class="range-input" id="roiCurrent" type="range" min="120" max="450" step="10" value="240"></div>
+            <div class="range-group" style="margin-bottom:0;"><div class="range-head"><label for="roiCheck">Средний чек сделки</label><span class="range-val" id="roiCheckVal">85 000 &#8381;</span></div><input class="range-input" id="roiCheck" type="range" min="25000" max="400000" step="5000" value="85000"></div>
+          </div>
+          <div class="roi-output" aria-live="polite">
+            <div class="roi-metric"><div class="roi-metric__k">Экономия на неэффективных связках</div><div class="roi-metric__v" id="roiOutSaved">168 000 &#8381; / мес</div></div>
+            <div class="roi-metric"><div class="roi-metric__k">Срок окупаемости тарифа «Рост»</div><div class="roi-metric__v" id="roiOutDays">9 дней</div></div>
+            <div class="roi-metric roi-metric--wide"><div class="roi-metric__k">Прогноз прироста выручки за квартал (при перераспределении 14% бюджета)</div><div class="roi-metric__v" id="roiOutExtra">+1 900 800 &#8381;</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="request" aria-labelledby="reqTitle">
+      <div class="container">
+        <div class="demo-form-grid" data-reveal>
+          <div><span class="kicker">Пилот на ваших данных</span><h2 class="section-title" id="reqTitle">Запросите тестовый контур на 14 дней</h2><p class="section-desc" style="margin-top:14px;">Или перейдите прямо сейчас в открытый интерактивный кабинет аналитика, чтобы протестировать фильтрацию сегментов, сортировку каналов и выгрузку CSV.</p><div style="margin-top:20px;"><a class="btn btn--emerald" href="workspace/">Открыть интерактивный кабинет</a></div></div>
+          <form class="dark-form" id="vektorDemoForm">
+            <div class="form-row"><div class="field"><label for="vComp">Компания</label><input id="vComp" name="company" type="text" required placeholder="ООО ТехноСфера"></div><div class="field"><label for="vMail">Рабочий email или Telegram</label><input id="vMail" name="contact" type="text" required placeholder="ceo@company.ru"></div></div>
+            <div class="field"><label for="vCrm">Текущая CRM</label><select id="vCrm" name="crm"><option>amoCRM</option><option>Битрикс24</option><option>HubSpot</option><option>Собственная ERP / 1С</option></select></div>
+            <button type="submit" class="btn btn--primary">Запросить пилот (демо)</button>
+            <p style="margin:10px 0 0;font-size:12px;color:#94A3B8;">Локальная демонстрационная форма. Данные не передаются на внешний сервер.</p>
+            <div class="form-status" id="vektorDemoStatus" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-row"><span>ВЕКТОР МЕТРИКА / Платформа сквозной выручки</span><div style="display:flex;gap:18px;flex-wrap:wrap;"><a href="workspace/" style="color:#6A90FF;">Демо-кабинет</a><a href="../../cases/vektor-metrika/">&larr; Вернуться в кейс ARTNIX</a></div></div></footer>
+  <script src="assets/js/vektor-app.js"></script>
+</body>
+</html>

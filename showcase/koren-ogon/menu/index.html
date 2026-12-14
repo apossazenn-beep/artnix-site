@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Полная гастрономическая карта / Корень и Огонь</title>
+  <meta name="description" content="Полное меню ресторана Корень и Огонь: закуски, блюда из дровяной печи, десерты, винный и ботанический пейринг с конструктором предзаказа.">
+  <link rel="stylesheet" href="../assets/css/koren.css">
+</head>
+<body>
+
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="/#scene-gallery">
+        <span aria-hidden="true">&larr;</span>
+        <span>Вернуться в кейс ARTNIX</span>
+      </a>
+      <span class="return-bar__meta">Демонстрационный сайт / Полная гастрономическая карта</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="../" aria-label="Корень и Огонь на главную">
+        <svg class="brand-lockup__mark" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+          <path d="M4 26V14C4 7.9 8.9 3 15 3C21.1 3 26 7.9 26 14V26H4Z" stroke="#F3EBE0" stroke-width="1.5"/>
+          <path d="M15 26V11" stroke="#D9622B" stroke-width="1.6"/>
+          <path d="M15 17C11.8 17 10 14.8 10 12.2C12.8 12.2 15 14 15 17Z" fill="#D9622B"/>
+          <path d="M15 14C17.8 14 19.6 11.8 19.6 9.4C17 9.4 15 11.2 15 14Z" fill="#F3EBE0"/>
+        </svg>
+        <span class="brand-lockup__text">КОРЕНЬ И ОГОНЬ</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link" href="../#philosophy">Философия печи</a>
+        <a class="site-nav__link" href="../#menu">Вечернее меню</a>
+        <a class="site-nav__link" href="./" aria-current="page">Полная карта</a>
+        <a class="site-nav__link" href="../#reserve">Схема зала</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--ember btn--sm btn--cta-desktop" href="../#reserve">Забронировать</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="../">Главная и схема зала</a>
+        <a class="mobile-drawer__link" href="./">Полная карта и предзаказ</a>
+        <a class="mobile-drawer__link" href="../#reserve">Забронировать стол</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container sub-hero__grid">
+        <div>
+          <span class="eyebrow">Сезонная карта / 12 позиций</span>
+          <h1 class="sub-hero__title">Полное меню и предзаказ ужина</h1>
+        </div>
+        <p class="section-desc">
+          Отфильтруйте блюда по курсам и особенностям питания, соберите вечерний порядок подач в локальном конструкторе и сверьте ориентировочный счёт до визита.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--parchment">
+      <div class="container">
+        <div class="menu-page-layout">
+          <div>
+            <div class="menu-filters-bar" aria-label="Фильтры гастрономической карты">
+              <div class="filter-group" role="group" aria-label="Курсы меню">
+                <span class="filter-label">Курс:</span>
+                <button type="button" class="chip-light is-active" data-course-filter="all" aria-pressed="true">Все курсы</button>
+                <button type="button" class="chip-light" data-course-filter="starters" aria-pressed="false">Закуски</button>
+                <button type="button" class="chip-light" data-course-filter="hearth" aria-pressed="false">Из печи</button>
+                <button type="button" class="chip-light" data-course-filter="desserts" aria-pressed="false">Десерты</button>
+                <button type="button" class="chip-light" data-course-filter="pairing" aria-pressed="false">Пейринг</button>
+              </div>
+
+              <div class="filter-group" style="justify-content:space-between;width:100%;">
+                <div class="filter-group" role="group" aria-label="Особенности питания">
+                  <span class="filter-label">Рацион:</span>
+                  <button type="button" class="chip-light is-active" data-diet-filter="all" aria-pressed="true">Любой</button>
+                  <button type="button" class="chip-light" data-diet-filter="gf" aria-pressed="false">Без глютена</button>
+                  <button type="button" class="chip-light" data-diet-filter="df" aria-pressed="false">Без молочного</button>
+                </div>
+                <span class="mono" id="menuFilterCount" style="font-size:12px;color:var(--ink-dark-dim);">Позиций в карте: 12 из 12</span>
+              </div>
+            </div>
+
+            <div class="card-menu-list" id="fullMenuList" aria-live="polite"></div>
+          </div>
+
+          <aside class="preorder-box" aria-label="Локальный конструктор предзаказа ужина">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+              <h2 style="margin:0;font-size:19px;font-weight:600;">Предзаказ ужина</h2>
+              <span class="mono" id="preorderCount" style="font-size:12px;color:var(--ember);">3 поз.</span>
+            </div>
+
+            <div class="preorder-list" id="preorderList" aria-live="polite"></div>
+
+            <div class="preorder-total">
+              <span style="font-size:13px;color:var(--ink-light-muted);">Итого по карте</span>
+              <span class="mono" id="preorderTotal" style="font-size:22px;font-weight:600;color:var(--ember);">6 580 &#8381;</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button type="button" class="btn btn--ember btn--full" id="preorderSubmitBtn">Сформировать карту ужина</button>
+              <button type="button" class="btn btn--ghost-light btn--sm btn--full" id="preorderClearBtn">Очистить список</button>
+              <a class="btn btn--ghost-light btn--sm btn--full" href="../#reserve">Перейти к выбору стола</a>
+            </div>
+
+            <div class="booking-confirm" id="preorderMessage" hidden aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>КОРЕНЬ И ОГОНЬ / Полная гастрономическая карта</span>
+        <a href="/#scene-gallery" style="color:var(--ember);">Вернуться в кейс ARTNIX</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/koren-core.js"></script>
+  <script src="../assets/js/koren-menu.js"></script>
+</body>
+</html>

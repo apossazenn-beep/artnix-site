@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, follow">
+  <title>Каталог 6 проектов / Среда Квартал</title>
+  <meta name="description" content="Каталог 6 модульных домов Среда Квартал с фильтрами по площади, этажности, числу спален и интерактивной схемой планировки.">
+  <link rel="stylesheet" href="../assets/css/sreda.css">
+</head>
+<body>
+
+  <div class="return-bar">
+    <div class="container return-bar__inner">
+      <a class="return-bar__link" href="/#scene-gallery">
+        <span aria-hidden="true">&larr;</span>
+        <span>Вернуться в кейс ARTNIX</span>
+      </a>
+      <span class="return-bar__meta">Демонстрационный сайт / Каталог 6 проектов</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-lockup" href="../" aria-label="Среда Квартал на главную">
+        <svg class="brand-lockup__mark" viewBox="0 0 34 28" fill="none" aria-hidden="true">
+          <rect x="1.5" y="9" width="10" height="17.5" stroke="#1C2A24" stroke-width="1.6"/>
+          <rect x="11.5" y="3" width="11" height="23.5" fill="#2E6649" fill-opacity="0.16" stroke="#1C2A24" stroke-width="1.6"/>
+          <rect x="22.5" y="13" width="10" height="13.5" stroke="#1C2A24" stroke-width="1.6"/>
+          <line x1="11.5" y1="3" x2="22.5" y2="7.5" stroke="#B58453" stroke-width="1.8"/>
+        </svg>
+        <span class="brand-lockup__text">СРЕДА КВАРТАЛ</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a class="site-nav__link" href="../#series">Серии домов</a>
+        <a class="site-nav__link" href="../#configurator">Конфигуратор</a>
+        <a class="site-nav__link" href="../#materials">Материалы</a>
+        <a class="site-nav__link" href="./" aria-current="page">Каталог (6)</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm btn--cta-desktop" href="../#configurator">Расчёт проекта</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Открыть меню">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer__links">
+        <a class="mobile-drawer__link" href="../">Главная и конфигуратор</a>
+        <a class="mobile-drawer__link" href="../#materials">Материалы</a>
+        <a class="mobile-drawer__link" href="./">Каталог 6 проектов</a>
+        <a class="mobile-drawer__link" href="../#configurator">Расчёт проекта</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container sub-hero__grid">
+        <div>
+          <span class="eyebrow">Каталог архитектуры / 6 типовых планов</span>
+          <h1 class="sub-hero__title">Модульные дома 128-238 м²</h1>
+        </div>
+        <p class="section-desc">
+          Отберите подходящий дом по площади, этажности и числу спален. Для каждого проекта открывается чертёж планировки с экспликацией помещений и переходом в живой расчёт сметы.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-panel" aria-label="Фильтры каталога проектов">
+          <div class="filter-row">
+            <div class="filter-group" role="group" aria-label="Площадь дома">
+              <span class="filter-group__label">Площадь:</span>
+              <button type="button" class="chip-btn is-active" data-filter-type="area" data-filter-val="all" aria-pressed="true">Все</button>
+              <button type="button" class="chip-btn" data-filter-type="area" data-filter-val="small" aria-pressed="false">до 160 м²</button>
+              <button type="button" class="chip-btn" data-filter-type="area" data-filter-val="medium" aria-pressed="false">160-200 м²</button>
+              <button type="button" class="chip-btn" data-filter-type="area" data-filter-val="large" aria-pressed="false">от 200 м²</button>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Этажность">
+              <span class="filter-group__label">Этажи:</span>
+              <button type="button" class="chip-btn is-active" data-filter-type="floors" data-filter-val="all" aria-pressed="true">Все</button>
+              <button type="button" class="chip-btn" data-filter-type="floors" data-filter-val="1" aria-pressed="false">1 этаж</button>
+              <button type="button" class="chip-btn" data-filter-type="floors" data-filter-val="2" aria-pressed="false">2 этажа</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-group" role="group" aria-label="Количество спален">
+              <span class="filter-group__label">Спальни:</span>
+              <button type="button" class="chip-btn is-active" data-filter-type="bedrooms" data-filter-val="all" aria-pressed="true">Все</button>
+              <button type="button" class="chip-btn" data-filter-type="bedrooms" data-filter-val="2" aria-pressed="false">2 спальни</button>
+              <button type="button" class="chip-btn" data-filter-type="bedrooms" data-filter-val="3" aria-pressed="false">3 спальни</button>
+              <button type="button" class="chip-btn" data-filter-type="bedrooms" data-filter-val="4" aria-pressed="false">4 спальни</button>
+            </div>
+
+            <span class="mono" id="catalogCount" style="font-size:12px;color:var(--ink-muted);">Показано проектов: 6 из 6</span>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SLIDE-OVER ARCHITECTURAL PLAN DIALOG -->
+  <dialog class="plan-dialog" id="planDialog" aria-labelledby="dialogTitle">
+    <div class="plan-dialog__head">
+      <div>
+        <div class="mono" id="dialogCode" style="font-size:11px;color:var(--pine);text-transform:uppercase;">SK-128 / 12.4 x 10.6 м</div>
+        <h2 id="dialogTitle" style="margin:4px 0 0;font-size:21px;font-weight:600;">Среда 128 Хвоя</h2>
+      </div>
+      <button type="button" class="plan-dialog__close" data-close-plan aria-label="Закрыть план дома">&times;</button>
+    </div>
+
+    <div class="plan-dialog__body">
+      <p id="dialogSummary" style="margin:0;font-size:14px;line-height:1.6;color:var(--ink-muted);"></p>
+
+      <div style="border:1px solid var(--line);background:#FCFBF8;padding:10px;" id="dialogPlanSvg"></div>
+
+      <div class="estimate-breakdown" id="dialogSpecs"></div>
+
+      <div>
+        <div class="config-block__label" style="margin-bottom:8px;">Экспликация помещений</div>
+        <table class="room-table">
+          <thead>
+            <tr>
+              <th>Помещение</th>
+              <th>Площадь</th>
+            </tr>
+          </thead>
+          <tbody id="dialogRooms"></tbody>
+        </table>
+      </div>
+
+      <a class="btn btn--pine btn--full" id="dialogConfigLink" href="../#configurator">Открыть в живом конфигураторе сметы</a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>СРЕДА КВАРТАЛ / Каталог модульных домов</span>
+        <a href="/#scene-gallery" style="color:#DFB78D;">Вернуться в кейс ARTNIX</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/sreda-core.js"></script>
+  <script src="../assets/js/sreda-catalog.js"></script>
+</body>
+</html>
