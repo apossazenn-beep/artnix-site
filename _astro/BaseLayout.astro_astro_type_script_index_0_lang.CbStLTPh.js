@@ -318,10 +318,10 @@ function initPage() {
     const getProg = () => { const r = stageTrack.getBoundingClientRect(); const sp = Math.max(1, r.height - window.innerHeight); return Math.max(0, Math.min(sp, -r.top)) / sp; };
     const step = () => {
       rafId = 0;
-      if (!isMobMode() && !isDragging) tgtPos = getProg() * (total - 1);
+      if (!isDragging) tgtPos = getProg() * (total - 1);
       const df = tgtPos - curPos;
       if (Math.abs(df) > 0.002) {
-        curPos += df * (isMobMode() ? 0.22 : 0.26);
+        curPos += df * (isMobMode() ? 0.24 : 0.26);
         render(curPos);
         rafId = requestAnimationFrame(step);
       } else {
@@ -332,12 +332,6 @@ function initPage() {
     const kick = () => { if (!rafId) rafId = requestAnimationFrame(step); };
     const goTo = (idx) => {
       const cl = Math.max(0, Math.min(total - 1, idx));
-      if (isMobMode()) {
-        tgtPos = cl;
-        setActive(cl);
-        kick();
-        return;
-      }
       const r = stageTrack.getBoundingClientRect(), top = window.scrollY + r.top, sp = Math.max(1, r.height - window.innerHeight);
       const dest = top + sp * (total > 1 ? cl / (total - 1) : 0);
       if (smoothScroller && !reducedMotion) smoothScroller.scrollToY(dest);
@@ -356,7 +350,7 @@ function initPage() {
         if (!isDragging || !isMobMode() || ev.touches.length !== 1) return;
         const dx = ev.touches[0].clientX - sx, dy = ev.touches[0].clientY - sy;
         if (!lockAxis) {
-          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) lockAxis = "x";
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) lockAxis = "x";
           else if (Math.abs(dy) > 8) { lockAxis = "y"; isDragging = false; return; }
           else return;
         }
@@ -376,8 +370,7 @@ function initPage() {
           let dest = Math.round(curPos);
           if (delta > 0.14) dest = Math.min(total - 1, Math.ceil(startPos + 0.01));
           else if (delta < -0.14) dest = Math.max(0, Math.floor(startPos - 0.01));
-          tgtPos = Math.max(0, Math.min(total - 1, dest));
-          kick();
+          goTo(Math.max(0, Math.min(total - 1, dest)));
         }
       };
       deck.addEventListener("touchstart", onTS, { passive: true });
@@ -392,8 +385,8 @@ function initPage() {
       });
     }
 
-    const onScrollStage = () => { if (!isMobMode()) kick(); };
-    const onResizeStage = () => render(curPos);
+    const onScrollStage = () => { kick(); };
+    const onResizeStage = () => { tgtPos = getProg() * (total - 1); curPos = tgtPos; render(curPos); };
     window.addEventListener("scroll", onScrollStage, { passive: true });
     window.addEventListener("resize", onResizeStage, { passive: true });
     cleanups.push(() => { window.removeEventListener("scroll", onScrollStage); window.removeEventListener("resize", onResizeStage); if (rafId) cancelAnimationFrame(rafId); });
@@ -401,7 +394,7 @@ function initPage() {
     if (prev) { const fn = () => goTo(Math.max(0, active - 1)); prev.addEventListener("click", fn); cleanups.push(() => prev.removeEventListener("click", fn)); }
     if (next) { const fn = () => goTo(Math.min(total - 1, active + 1)); next.addEventListener("click", fn); cleanups.push(() => next.removeEventListener("click", fn)); }
     if (hit) { const en = () => vp?.classList.add("is-hovering-center"), lv = () => vp?.classList.remove("is-hovering-center"); hit.addEventListener("pointerenter", en); hit.addEventListener("pointerleave", lv); cleanups.push(() => { hit.removeEventListener("pointerenter", en); hit.removeEventListener("pointerleave", lv); }); }
-    curPos = tgtPos = isMobMode() ? 0 : getProg() * (total - 1);
+    curPos = tgtPos = getProg() * (total - 1);
     render(curPos);
   }
 
