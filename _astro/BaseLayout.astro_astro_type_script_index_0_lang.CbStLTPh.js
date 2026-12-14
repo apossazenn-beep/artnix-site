@@ -154,6 +154,250 @@ function initScrollReveals(cleanups, reducedMotion) {
   cleanups.push(() => clearTimeout(fs));
 }
 
+
+// === ARTNIX V6 HERO MORPH + DECK INSPECTOR ===
+function initHeroMorph(cleanups, reducedMotion) {
+  const host = document.querySelector("[data-hero-morph]");
+  if (!host) return;
+  const layers = Array.from(host.querySelectorAll("[data-morph-layer]"));
+  const tabs = Array.from(host.querySelectorAll("[data-morph-tab]"));
+  if (!layers.length) return;
+  let cur = 0, timer = 0, paused = false;
+
+  const setMode = (idx) => {
+    cur = ((idx % layers.length) + layers.length) % layers.length;
+    host.dataset.heroMorph = String(cur);
+    layers.forEach((el, i) => el.classList.toggle("is-active", i === cur));
+    tabs.forEach((b, i) => {
+      const on = i === cur;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  };
+
+  tabs.forEach((btn, i) => {
+    const fn = (ev) => { ev.stopPropagation(); paused = true; setMode(i); restartLater(); };
+    btn.addEventListener("click", fn);
+    cleanups.push(() => btn.removeEventListener("click", fn));
+  });
+
+  const onClickStage = () => { paused = true; setMode(cur + 1); restartLater(); };
+  host.addEventListener("click", onClickStage);
+  cleanups.push(() => host.removeEventListener("click", onClickStage));
+
+  // Sync discipline hover on Home Hero (1->Web, 2->Web/Shop, 3->Brand/Deck, 4->Deck/System)
+  const mapIdx = [1, 1, 2, 3];
+  document.querySelectorAll("[data-hero-index]").forEach((link, idx) => {
+    const onE = () => { paused = true; setMode(mapIdx[idx] ?? 0); };
+    const onL = () => { paused = false; };
+    link.addEventListener("pointerenter", onE);
+    link.addEventListener("pointerleave", onL);
+    cleanups.push(() => { link.removeEventListener("pointerenter", onE); link.removeEventListener("pointerleave", onL); });
+  });
+
+  let resumeT = 0;
+  const restartLater = () => {
+    if (resumeT) clearTimeout(resumeT);
+    resumeT = setTimeout(() => { paused = false; }, 6500);
+  };
+  cleanups.push(() => { if (resumeT) clearTimeout(resumeT); });
+
+  if (!reducedMotion) {
+    timer = setInterval(() => { if (!paused && !document.hidden) setMode(cur + 1); }, 3600);
+    cleanups.push(() => clearInterval(timer));
+  }
+  setMode(0);
+}
+
+function initDeckInspector(cleanups) {
+  const wraps = Array.from(document.querySelectorAll("[data-deck-inspector]"));
+  if (!wraps.length) return;
+  const lb = document.getElementById("artnix-lightbox");
+  const lImg = lb?.querySelector("[data-lightbox-img]");
+  const lCap = lb?.querySelector("[data-lightbox-caption]");
+
+  wraps.forEach((wrap) => {
+    const dataEl = wrap.querySelector("[data-deck-json]");
+    if (!dataEl) return;
+    let slides = [];
+    try { slides = JSON.parse(dataEl.textContent || "[]"); } catch { return; }
+    if (!slides.length) return;
+
+    const frame = wrap.querySelector("[data-di-frame]");
+    const img = wrap.querySelector("[data-di-img]");
+    const overlay = wrap.querySelector("[data-di-overlay]");
+    const svg = wrap.querySelector("[data-di-svg]");
+    const counter = wrap.querySelector("[data-di-counter]");
+    const titleEl = wrap.querySelector("[data-di-title]");
+    const goalEl = wrap.querySelector("[data-di-goal]");
+    const pointsBox = wrap.querySelector("[data-di-points]");
+    const dotsBox = wrap.querySelector("[data-di-dots]");
+    const thumbsBox = wrap.querySelector("[data-di-thumbs]");
+    const prevBtn = wrap.querySelector("[data-di-prev]");
+    const nextBtn = wrap.querySelector("[data-di-next]");
+    const toggleBtn = wrap.querySelector("[data-di-toggle-pins]");
+
+    let cur = 0, activePin = 0;
+
+    const buildDotsAndThumbs = () => {
+      if (dotsBox) {
+        dotsBox.innerHTML = "";
+        slides.forEach((_, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "di-dot";
+          b.textContent = String(i + 1);
+          b.setAttribute("aria-label", `Слайд ${i + 1}`);
+          b.addEventListener("click", () => renderSlide(i));
+          dotsBox.appendChild(b);
+        });
+      }
+      if (thumbsBox) {
+        thumbsBox.innerHTML = "";
+        slides.forEach((sl, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "di-thumb";
+          b.setAttribute("aria-label", `Открыть слайд ${i + 1}: ${sl.title}`);
+          const im = document.createElement("img");
+          im.src = sl.src;
+          im.alt = sl.title;
+          im.loading = "lazy";
+          b.appendChild(im);
+          b.addEventListener("click", () => renderSlide(i));
+          thumbsBox.appendChild(b);
+        });
+      }
+    };
+
+    const setActivePin = (pIdx) => {
+      activePin = pIdx;
+      overlay?.querySelectorAll(".di-pin").forEach((el, i) => el.classList.toggle("is-active", i === pIdx));
+      svg?.querySelectorAll(".di-arrow-path").forEach((el, i) => el.classList.toggle("is-active", i === pIdx));
+      pointsBox?.querySelectorAll(".di-point").forEach((el, i) => el.classList.toggle("is-active", i === pIdx));
+    };
+
+    const renderSlide = (idx) => {
+      cur = Math.max(0, Math.min(slides.length - 1, idx));
+      const sl = slides[cur];
+      activePin = 0;
+
+      if (img) {
+        img.classList.add("is-switching");
+        setTimeout(() => {
+          img.src = sl.src;
+          img.alt = sl.title;
+          img.classList.remove("is-switching");
+        }, 90);
+      }
+      if (counter) counter.textContent = `${sl.unit || "Слайд"} ${cur + 1} из ${slides.length}`;
+      if (titleEl) titleEl.textContent = sl.title;
+      if (goalEl) goalEl.textContent = sl.goal;
+      if (prevBtn) prevBtn.disabled = cur <= 0;
+      if (nextBtn) nextBtn.disabled = cur >= slides.length - 1;
+
+      dotsBox?.querySelectorAll(".di-dot").forEach((b, i) => b.classList.toggle("is-active", i === cur));
+      thumbsBox?.querySelectorAll(".di-thumb").forEach((b, i) => b.classList.toggle("is-active", i === cur));
+
+      // Render minimalist SVG leader arrows + numbered pins
+      if (overlay && svg) {
+        overlay.querySelectorAll(".di-pin").forEach((n) => n.remove());
+        svg.innerHTML = `<defs><marker id="diHead-${cur}" markerWidth="4.5" markerHeight="4.5" refX="3.6" refY="2.2" orient="auto"><path d="M0,0.4 L4,2.2 L0,4 Z" fill="var(--case-accent, #2A5BFF)"/></marker></defs>`;
+        (sl.pins || []).forEach((pin, i) => {
+          const sx = pin.x, sy = pin.y;
+          const tx = pin.tx ?? sx, ty = pin.ty ?? sy;
+          if (Math.hypot(tx - sx, ty - sy) > 1.5) {
+            const mx = (sx + tx) / 2 + (pin.bend || 0);
+            const my = (sy + ty) / 2 - Math.abs(pin.bend || 0) * 0.4;
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", `M ${sx} ${sy} Q ${mx} ${my} ${tx} ${ty}`);
+            path.setAttribute("class", `di-arrow-path${i === 0 ? " is-active" : ""}`);
+            path.setAttribute("marker-end", `url(#diHead-${cur})`);
+            svg.appendChild(path);
+          }
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `di-pin${i === 0 ? " is-active" : ""}`;
+          btn.style.left = `${sx}%`;
+          btn.style.top = `${sy}%`;
+          btn.textContent = String(i + 1);
+          btn.setAttribute("aria-label", `${i + 1}. ${pin.head}`);
+          btn.addEventListener("mouseenter", () => setActivePin(i));
+          btn.addEventListener("click", (ev) => { ev.stopPropagation(); setActivePin(i); });
+          overlay.appendChild(btn);
+        });
+      }
+
+      // Render synced logic cards
+      if (pointsBox) {
+        pointsBox.innerHTML = "";
+        (sl.pins || []).forEach((pin, i) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `di-point${i === 0 ? " is-active" : ""}`;
+          card.innerHTML = `<span class="di-point__num">${i + 1}</span><span><strong class="di-point__head"></strong><span class="di-point__text"></span></span>`;
+          card.querySelector(".di-point__head").textContent = pin.head;
+          card.querySelector(".di-point__text").textContent = pin.text;
+          card.addEventListener("mouseenter", () => setActivePin(i));
+          card.addEventListener("click", () => setActivePin(i));
+          pointsBox.appendChild(card);
+        });
+      }
+    };
+
+    buildDotsAndThumbs();
+    renderSlide(0);
+
+    if (prevBtn) { const fn = () => renderSlide(cur - 1); prevBtn.addEventListener("click", fn); cleanups.push(() => prevBtn.removeEventListener("click", fn)); }
+    if (nextBtn) { const fn = () => renderSlide(cur + 1); nextBtn.addEventListener("click", fn); cleanups.push(() => nextBtn.removeEventListener("click", fn)); }
+    if (toggleBtn && frame) {
+      const fn = () => {
+        const hidden = frame.classList.toggle("is-pins-hidden");
+        toggleBtn.textContent = hidden ? "Показать стрелки" : "Скрыть стрелки";
+      };
+      toggleBtn.addEventListener("click", fn);
+      cleanups.push(() => toggleBtn.removeEventListener("click", fn));
+    }
+    if (img && lb && lImg) {
+      const fn = () => {
+        lImg.src = slides[cur].src;
+        lImg.alt = slides[cur].title;
+        if (lCap) { lCap.textContent = slides[cur].title; lCap.hidden = false; }
+        lb.showModal();
+      };
+      img.addEventListener("click", fn);
+      cleanups.push(() => img.removeEventListener("click", fn));
+    }
+
+    // Touch swipe on slide frame
+    if (frame) {
+      let sx = 0, sy = 0;
+      const ts = (ev) => { if (ev.touches.length === 1) { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; } };
+      const te = (ev) => {
+        if (!ev.changedTouches.length) return;
+        const dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+          if (dx < 0) renderSlide(cur + 1);
+          else renderSlide(cur - 1);
+        }
+      };
+      frame.addEventListener("touchstart", ts, { passive: true });
+      frame.addEventListener("touchend", te, { passive: true });
+      cleanups.push(() => { frame.removeEventListener("touchstart", ts); frame.removeEventListener("touchend", te); });
+    }
+
+    // Keyboard Left/Right navigation
+    const onKey = (ev) => {
+      if (document.querySelector("dialog[open]")) return;
+      if (ev.key === "ArrowRight") renderSlide(cur + 1);
+      else if (ev.key === "ArrowLeft") renderSlide(cur - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    cleanups.push(() => window.removeEventListener("keydown", onKey));
+  });
+}
+// === END ARTNIX V6 ===
+
 function initPage() {
   if (initializedBody === document.body && activeCleanup) return;
   if (activeCleanup) { activeCleanup(); activeCleanup = null; }
@@ -399,6 +643,8 @@ function initPage() {
   }
 
   initScrollReveals(cleanups, reducedMotion);
+  initHeroMorph(cleanups, reducedMotion);
+  initDeckInspector(cleanups);
 
   const autoVids = Array.from(document.querySelectorAll("video[data-auto-video]"));
   if (autoVids.length && typeof IntersectionObserver !== "undefined") {
