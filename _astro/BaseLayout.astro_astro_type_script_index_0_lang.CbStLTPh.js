@@ -160,7 +160,7 @@ function initHeroMorph(cleanups, reducedMotion) {
   const host = document.querySelector("[data-hero-morph]");
   if (!host) return;
   const layers = Array.from(host.querySelectorAll("[data-morph-layer]"));
-  const tabs = Array.from(host.querySelectorAll("[data-morph-tab]"));
+  const indexLinks = Array.from(document.querySelectorAll("[data-hero-index]"));
   if (!layers.length) return;
   let cur = 0, autoTimer = 0;
 
@@ -168,11 +168,7 @@ function initHeroMorph(cleanups, reducedMotion) {
     cur = ((idx % layers.length) + layers.length) % layers.length;
     host.dataset.heroMorph = String(cur);
     layers.forEach((el, i) => el.classList.toggle("is-active", i === cur));
-    tabs.forEach((b, i) => {
-      const on = i === cur;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
+    indexLinks.forEach((el, i) => el.classList.toggle("is-active", i === cur));
   };
 
   const scheduleNext = () => {
@@ -185,28 +181,15 @@ function initHeroMorph(cleanups, reducedMotion) {
   };
   cleanups.push(() => { if (autoTimer) clearTimeout(autoTimer); });
 
-  const holdThenResume = (idx) => {
-    setMode(idx);
-    scheduleNext();
-  };
-
-  tabs.forEach((btn, i) => {
-    const fn = (ev) => { ev.stopPropagation(); holdThenResume(i); };
-    btn.addEventListener("click", fn);
-    cleanups.push(() => btn.removeEventListener("click", fn));
-  });
-
-  const onClickStage = () => { holdThenResume(cur + 1); };
+  const onClickStage = () => { setMode(cur + 1); scheduleNext(); };
   host.addEventListener("click", onClickStage);
   cleanups.push(() => host.removeEventListener("click", onClickStage));
 
-  // 1-to-1 sync with Home Hero disciplines:
-  // 1. Сайты (0), 2. Магазины (1), 3. Брендинг и презентации (2, auto-cycles to КП=3), 4. Подряд для агентств (4)
-  const mapIdx = [0, 1, 2, 4];
-  document.querySelectorAll("[data-hero-index]").forEach((link, idx) => {
+  // Direct 1-to-1 sync with the 5 disciplines in .hero-index
+  indexLinks.forEach((link, idx) => {
     const onE = () => {
       if (autoTimer) { clearTimeout(autoTimer); autoTimer = 0; }
-      setMode(mapIdx[idx] ?? 0);
+      setMode(idx);
     };
     const onL = () => { scheduleNext(); };
     link.addEventListener("pointerenter", onE);
@@ -798,7 +781,7 @@ function initPage() {
   if (lb) {
     const lImg = lb.querySelector("[data-lightbox-img]"), lCap = lb.querySelector("[data-lightbox-caption]"), lCls = lb.querySelector("[data-close-lightbox]");
     const closeLb = () => { if (lb.open) lb.close(); };
-    document.querySelectorAll(".mobile-shot img, .rc-shot img").forEach((img) => {
+    document.querySelectorAll(".mobile-shot img, .rc-shot img, .deck-spread img").forEach((img) => {
       const onZ = () => { if (!lImg) return; lImg.src = img.currentSrc || img.src; lImg.alt = img.alt || ""; const cap = img.closest("figure")?.querySelector("figcaption")?.textContent?.trim() || img.alt || ""; if (lCap) { lCap.textContent = cap; lCap.hidden = !cap; } lb.showModal(); };
       img.addEventListener("click", onZ); cleanups.push(() => img.removeEventListener("click", onZ));
     });
