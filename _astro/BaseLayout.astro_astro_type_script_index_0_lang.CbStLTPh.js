@@ -519,7 +519,7 @@ function initPage() {
     const cnt = stageTrack.querySelector("[data-stage-counter]");
     const prog = stageTrack.querySelector("[data-stage-progress]");
     const total = cards.length;
-    let active = -1, curPos = 0, tgtPos = 0, rafId = 0, isDragging = false;
+    let active = -1, curPos = 0, tgtPos = 0, rafId = 0, isDragging = false, vidTimer = 0;
     const isMobMode = () => window.innerWidth <= 900;
 
     const setActive = (idx) => {
@@ -536,9 +536,18 @@ function initPage() {
       cards.forEach((el, i) => {
         el.classList.toggle("is-center", i === idx);
         el.setAttribute("aria-hidden", i === idx ? "false" : "true");
-        const v = el.querySelector("video");
-        if (v) { if (i === idx && !reducedMotion) v.play().catch(() => {}); else v.pause(); }
+        if (i !== idx) {
+          const v = el.querySelector("video");
+          if (v && !v.paused) v.pause();
+        }
       });
+      if (vidTimer) clearTimeout(vidTimer);
+      if (!reducedMotion) {
+        vidTimer = setTimeout(() => {
+          const v = cards[idx]?.querySelector("video");
+          if (v && active === idx) v.play().catch(() => {});
+        }, 260);
+      }
     };
 
     const render = (pos) => {
@@ -633,7 +642,7 @@ function initPage() {
     const onResizeStage = () => { tgtPos = getProg() * (total - 1); curPos = tgtPos; render(curPos); };
     window.addEventListener("scroll", onScrollStage, { passive: true });
     window.addEventListener("resize", onResizeStage, { passive: true });
-    cleanups.push(() => { window.removeEventListener("scroll", onScrollStage); window.removeEventListener("resize", onResizeStage); if (rafId) cancelAnimationFrame(rafId); });
+    cleanups.push(() => { window.removeEventListener("scroll", onScrollStage); window.removeEventListener("resize", onResizeStage); if (rafId) cancelAnimationFrame(rafId); if (vidTimer) clearTimeout(vidTimer); });
     nums.forEach((b, i) => { const fn = () => goTo(i); b.addEventListener("click", fn); cleanups.push(() => b.removeEventListener("click", fn)); });
     if (prev) { const fn = () => goTo(Math.max(0, active - 1)); prev.addEventListener("click", fn); cleanups.push(() => prev.removeEventListener("click", fn)); }
     if (next) { const fn = () => goTo(Math.min(total - 1, active + 1)); next.addEventListener("click", fn); cleanups.push(() => next.removeEventListener("click", fn)); }

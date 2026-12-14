@@ -686,3 +686,78 @@ hr { display: none !important; }
   .di-pin { width: 26px; height: 26px; font-size: 12px; }
   .di-controls { justify-content: center; }
 }
+
+/* === ARTNIX V6.1 POLISH === */
+/* Fix clipped Cyrillic descenders ("р", "у", "д", "ц") in hero display headline */
+.hero-display {
+  line-height: 0.96 !important;
+}
+.hero-display__line {
+  overflow: visible !important;
+  padding-bottom: 0.12em !important;
+  margin-bottom: -0.04em !important;
+}
+
+/* Butter-smooth zero-lag GPU 3D stage cards */
+.stage3d-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  contain: layout style paint;
+  transition: border-color .22s ease !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56) !important;
+}
+.stage3d-card.is-center {
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(42, 91, 255, 0.38) !important;
+}
+
+/* High-visibility luminous "Все 11 проектов ->" CTA in 3D showcase */
+.v5-btn--stage-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(42, 91, 255, 0.24), rgba(42, 91, 255, 0.12));
+  border: 1px solid rgba(142, 175, 255, 0.58);
+  color: #F4F6FA;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 0 28px rgba(42, 91, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.v5-btn--stage-all .v5-btn__arrow {
+  display: inline-block;
+  color: #8EAFFF;
+  transition: transform .2s ease;
+}
+.v5-btn--stage-all:hover {
+  background: var(--accent-cobalt);
+  border-color: #8EAFFF;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 32px rgba(42, 91, 255, 0.48);
+}
+.v5-btn--stage-all:hover .v5-btn__arrow {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+[data-theme=light] .v5-btn--stage-all {
+  background: rgba(15, 60, 224, 0.10);
+  border-color: rgba(15, 60, 224, 0.45);
+  color: #0B1224;
+  box-shadow: 0 4px 18px rgba(15, 60, 224, 0.12);
+}
+[data-theme=light] .v5-btn--stage-all:hover {
+  background: #0F3CE0;
+  color: #FFFFFF;
+}
+
+/* Remove 3 indicator pills under 3D crystal */
+.optical-flow-dots {
+  display: none !important;
+}
