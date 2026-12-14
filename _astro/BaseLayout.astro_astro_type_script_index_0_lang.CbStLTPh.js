@@ -15,9 +15,97 @@ function applyTheme(mode, aperture, optical) {
   optical?.setTheme(mode === "light");
 }
 
+function initSmoothScroll(cleanups, reducedMotion, coarsePointer) {
+  if (reducedMotion || coarsePointer) return null;
+  let current = window.scrollY;
+  let target = window.scrollY;
+  let rafId = 0;
+  let active = false;
+
+  const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+  const isNestedScrollable = (el) => {
+    let cur = el;
+    while (cur && cur !== document.body && cur !== document.documentElement) {
+      if (cur.tagName === "DIALOG" || cur.tagName === "TEXTAREA" || cur.tagName === "SELECT") return true;
+      const st = getComputedStyle(cur);
+      if ((st.overflowY === "auto" || st.overflowY === "scroll") && cur.scrollHeight > cur.clientHeight + 2) return true;
+      cur = cur.parentElement;
+    }
+    return false;
+  };
+
+  const tick = () => {
+    rafId = 0;
+    const diff = target - current;
+    if (Math.abs(diff) < 0.35) {
+      current = target;
+      window.scrollTo(0, Math.round(current));
+      active = false;
+      return;
+    }
+    current += diff * 0.115;
+    window.scrollTo(0, current);
+    rafId = requestAnimationFrame(tick);
+  };
+
+  const onWheel = (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.defaultPrevented) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (isNestedScrollable(ev.target)) return;
+    ev.preventDefault();
+    let dy = ev.deltaY;
+    if (ev.deltaMode === 1) dy *= 34;
+    else if (ev.deltaMode === 2) dy *= window.innerHeight;
+    if (!active) {
+      current = window.scrollY;
+      target = current;
+      active = true;
+    }
+    target = Math.max(0, Math.min(maxScroll(), target + dy * 1.04));
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  };
+
+  const syncFromNative = () => {
+    if (!active) {
+      current = window.scrollY;
+      target = current;
+    }
+  };
+
+  const stop = () => {
+    active = false;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    current = window.scrollY;
+    target = current;
+  };
+
+  const scrollToY = (y) => {
+    const dest = Math.max(0, Math.min(maxScroll(), y));
+    current = window.scrollY;
+    target = dest;
+    active = true;
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  };
+
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("scroll", syncFromNative, { passive: true });
+  window.addEventListener("mousedown", stop, { passive: true });
+  window.addEventListener("keydown", stop, { passive: true });
+  window.addEventListener("resize", stop, { passive: true });
+  cleanups.push(() => {
+    stop();
+    window.removeEventListener("wheel", onWheel);
+    window.removeEventListener("scroll", syncFromNative);
+    window.removeEventListener("mousedown", stop);
+    window.removeEventListener("keydown", stop);
+    window.removeEventListener("resize", stop);
+  });
+  return { scrollToY, stop };
+}
+
 function initScrollReveals(cleanups, reducedMotion) {
   const sel = ["[data-reveal-card]","[data-video-reveal]",".mobile-work-item",".svc-art-card",".case-grid-card",".principle-row",".rc-highlight-card",".rc-chapter-card",".rc-shot",".mobile-shot",".svc-summary-box",".svc-stage-card",".svc-fit-card",".contact-card",".contact-form-panel",".closing-inner"];
-  if (window.innerWidth <= 900) sel.push(".optical-stage");
   const targets = Array.from(document.querySelectorAll(sel.join(",")));
   if (!targets.length) return;
   if (reducedMotion || typeof IntersectionObserver === "undefined") {
@@ -75,8 +163,10 @@ function initPage() {
   const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
   const isDesktop = window.innerWidth > 900 && !coarsePointer;
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-  const allowWebGL = isDesktop && !reducedMotion && !saveData;
+  const allowWebGL = !reducedMotion && !saveData;
   let aperture = null, optical = null;
+
+  const smoothScroller = initSmoothScroll(cleanups, reducedMotion, coarsePointer);
 
   const apertureWrap = document.getElementById("obsidian-aperture-wrap");
   if (apertureWrap && allowWebGL) {
@@ -101,7 +191,6 @@ function initPage() {
     const stages = Array.from(opticalTrack.querySelectorAll("[data-optical-stage]"));
     const dots = Array.from(opticalTrack.querySelectorAll("[data-optical-dot]"));
     const syncOptical = () => {
-      if (window.innerWidth <= 900) return;
       const r = opticalTrack.getBoundingClientRect();
       const span = Math.max(1, r.height - window.innerHeight);
       const pVal = Math.max(0, Math.min(1, -r.top / span));
@@ -120,8 +209,10 @@ function initPage() {
         syncOptical();
       }).catch(() => {});
     }
-    syncOptical(); window.addEventListener("scroll", syncOptical, { passive: true });
-    cleanups.push(() => window.removeEventListener("scroll", syncOptical));
+    syncOptical();
+    window.addEventListener("scroll", syncOptical, { passive: true });
+    window.addEventListener("resize", syncOptical, { passive: true });
+    cleanups.push(() => { window.removeEventListener("scroll", syncOptical); window.removeEventListener("resize", syncOptical); });
   }
 
   let theme = "dark";
@@ -145,12 +236,23 @@ function initPage() {
   }
 
   const emblem = document.querySelector("[data-hero-emblem]");
-  if (emblem && isDesktop && !reducedMotion) {
-    let tf = 0, tx = 0, ty = 0;
-    const app = () => { tf = 0; emblem.style.transform = `rotateY(${(tx * 10).toFixed(2)}deg) rotateX(${(-ty * 7).toFixed(2)}deg)`; };
-    const onM = (ev) => { tx = (ev.clientX / Math.max(1, window.innerWidth) - 0.5) * 2; ty = (ev.clientY / Math.max(1, window.innerHeight) - 0.5) * 2; if (!tf) tf = requestAnimationFrame(app); };
-    window.addEventListener("pointermove", onM, { passive: true });
-    cleanups.push(() => { window.removeEventListener("pointermove", onM); if (tf) cancelAnimationFrame(tf); });
+  if (emblem && !reducedMotion) {
+    if (isDesktop) {
+      let tf = 0, tx = 0, ty = 0;
+      const app = () => { tf = 0; emblem.style.transform = `rotateY(${(tx * 10).toFixed(2)}deg) rotateX(${(-ty * 7).toFixed(2)}deg)`; };
+      const onM = (ev) => { tx = (ev.clientX / Math.max(1, window.innerWidth) - 0.5) * 2; ty = (ev.clientY / Math.max(1, window.innerHeight) - 0.5) * 2; if (!tf) tf = requestAnimationFrame(app); };
+      window.addEventListener("pointermove", onM, { passive: true });
+      cleanups.push(() => { window.removeEventListener("pointermove", onM); if (tf) cancelAnimationFrame(tf); });
+    } else {
+      const hero = document.getElementById("scene-hero");
+      const onMobScroll = () => {
+        const p = Math.max(0, Math.min(1, window.scrollY / Math.max(260, hero?.offsetHeight || 540)));
+        emblem.style.transform = `translate3d(0, ${(p * -18).toFixed(1)}px, 0) rotateY(${(p * 18).toFixed(1)}deg) scale(${(1 - p * 0.06).toFixed(3)})`;
+      };
+      onMobScroll();
+      window.addEventListener("scroll", onMobScroll, { passive: true });
+      cleanups.push(() => window.removeEventListener("scroll", onMobScroll));
+    }
   }
 
   document.querySelectorAll("[data-hero-index]").forEach((link, idx) => {
@@ -163,6 +265,7 @@ function initPage() {
   const stageTrack = document.querySelector("[data-stage-track]");
   if (stageTrack) {
     const vp = stageTrack.querySelector(".stage3d-viewport");
+    const deck = stageTrack.querySelector("[data-stage-deck]");
     const cards = Array.from(stageTrack.querySelectorAll("[data-stage-card]"));
     const copies = Array.from(stageTrack.querySelectorAll("[data-stage-copy]"));
     const nums = Array.from(stageTrack.querySelectorAll("[data-stage-num]"));
@@ -172,7 +275,9 @@ function initPage() {
     const cnt = stageTrack.querySelector("[data-stage-counter]");
     const prog = stageTrack.querySelector("[data-stage-progress]");
     const total = cards.length;
-    let active = -1, curPos = 0, tgtPos = 0, rafId = 0;
+    let active = -1, curPos = 0, tgtPos = 0, rafId = 0, isDragging = false;
+    const isMobMode = () => window.innerWidth <= 900;
+
     const setActive = (idx) => {
       if (idx === active) return;
       active = idx;
@@ -188,45 +293,116 @@ function initPage() {
         el.classList.toggle("is-center", i === idx);
         el.setAttribute("aria-hidden", i === idx ? "false" : "true");
         const v = el.querySelector("video");
-        if (v) { if (i === idx && !reducedMotion && window.innerWidth > 900) v.play().catch(() => {}); else v.pause(); }
+        if (v) { if (i === idx && !reducedMotion) v.play().catch(() => {}); else v.pause(); }
       });
     };
+
     const render = (pos) => {
       const cl = Math.max(0, Math.min(total - 1, pos));
+      const mob = isMobMode();
       if (prog) prog.style.width = `${Math.max(8, total > 1 ? (cl / (total - 1)) * 100 : 100)}%`;
       cards.forEach((card, i) => {
         const d = i - cl, a = Math.abs(d);
-        const tx = d * 78, tz = -Math.min(a, 2.3) * 260, ry = Math.max(-38, Math.min(38, -d * 30));
-        const sc = Math.max(0.58, 1 - Math.min(a, 1.8) * 0.22), op = a > 2.1 ? 0 : Math.max(0, 1 - Math.max(0, a - 0.1) * 0.52);
+        const tx = d * (mob ? 86 : 78);
+        const tz = -Math.min(a, 2.3) * (mob ? 190 : 260);
+        const ry = Math.max(-38, Math.min(38, -d * (mob ? 26 : 30)));
+        const sc = Math.max(mob ? 0.68 : 0.58, 1 - Math.min(a, 1.8) * (mob ? 0.16 : 0.22));
+        const op = a > (mob ? 1.8 : 2.1) ? 0 : Math.max(0, 1 - Math.max(0, a - 0.1) * (mob ? 0.58 : 0.52));
         card.style.transform = `translate3d(${tx.toFixed(2)}%, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
         card.style.opacity = op.toFixed(3);
         card.style.zIndex = String(Math.max(1, Math.round(25 - a * 7)));
       });
       setActive(Math.round(cl));
     };
+
     const getProg = () => { const r = stageTrack.getBoundingClientRect(); const sp = Math.max(1, r.height - window.innerHeight); return Math.max(0, Math.min(sp, -r.top)) / sp; };
     const step = () => {
-      rafId = 0; if (window.innerWidth <= 900) return;
-      tgtPos = getProg() * (total - 1); const df = tgtPos - curPos;
-      if (Math.abs(df) > 0.002) { curPos += df * 0.28; render(curPos); rafId = requestAnimationFrame(step); }
-      else { curPos = tgtPos; render(curPos); }
+      rafId = 0;
+      if (!isMobMode() && !isDragging) tgtPos = getProg() * (total - 1);
+      const df = tgtPos - curPos;
+      if (Math.abs(df) > 0.002) {
+        curPos += df * (isMobMode() ? 0.22 : 0.26);
+        render(curPos);
+        rafId = requestAnimationFrame(step);
+      } else {
+        curPos = tgtPos;
+        render(curPos);
+      }
     };
-    const kick = () => { if (window.innerWidth > 900 && !rafId) rafId = requestAnimationFrame(step); };
+    const kick = () => { if (!rafId) rafId = requestAnimationFrame(step); };
     const goTo = (idx) => {
       const cl = Math.max(0, Math.min(total - 1, idx));
-      if (window.innerWidth <= 900) { render(cl); return; }
+      if (isMobMode()) {
+        tgtPos = cl;
+        setActive(cl);
+        kick();
+        return;
+      }
       const r = stageTrack.getBoundingClientRect(), top = window.scrollY + r.top, sp = Math.max(1, r.height - window.innerHeight);
-      window.scrollTo({ top: top + sp * (total > 1 ? cl / (total - 1) : 0), behavior: reducedMotion ? "auto" : "smooth" });
+      const dest = top + sp * (total > 1 ? cl / (total - 1) : 0);
+      if (smoothScroller && !reducedMotion) smoothScroller.scrollToY(dest);
+      else window.scrollTo({ top: dest, behavior: reducedMotion ? "auto" : "smooth" });
       tgtPos = cl; setActive(cl); kick();
     };
-    window.addEventListener("scroll", kick, { passive: true });
-    window.addEventListener("resize", kick, { passive: true });
-    cleanups.push(() => { window.removeEventListener("scroll", kick); window.removeEventListener("resize", kick); if (rafId) cancelAnimationFrame(rafId); });
+
+    if (deck) {
+      let sx = 0, sy = 0, startPos = 0, lockAxis = "";
+      const onTS = (ev) => {
+        if (!isMobMode() || ev.touches.length !== 1) return;
+        sx = ev.touches[0].clientX; sy = ev.touches[0].clientY;
+        startPos = curPos; lockAxis = ""; isDragging = true;
+      };
+      const onTM = (ev) => {
+        if (!isDragging || !isMobMode() || ev.touches.length !== 1) return;
+        const dx = ev.touches[0].clientX - sx, dy = ev.touches[0].clientY - sy;
+        if (!lockAxis) {
+          if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) lockAxis = "x";
+          else if (Math.abs(dy) > 8) { lockAxis = "y"; isDragging = false; return; }
+          else return;
+        }
+        if (lockAxis === "x") {
+          ev.preventDefault();
+          const w = Math.max(240, window.innerWidth * 0.72);
+          tgtPos = Math.max(-0.25, Math.min(total - 0.75, startPos - dx / w));
+          curPos = tgtPos;
+          render(curPos);
+        }
+      };
+      const onTE = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (lockAxis === "x") {
+          const delta = curPos - startPos;
+          let dest = Math.round(curPos);
+          if (delta > 0.14) dest = Math.min(total - 1, Math.ceil(startPos + 0.01));
+          else if (delta < -0.14) dest = Math.max(0, Math.floor(startPos - 0.01));
+          tgtPos = Math.max(0, Math.min(total - 1, dest));
+          kick();
+        }
+      };
+      deck.addEventListener("touchstart", onTS, { passive: true });
+      deck.addEventListener("touchmove", onTM, { passive: false });
+      deck.addEventListener("touchend", onTE, { passive: true });
+      deck.addEventListener("touchcancel", onTE, { passive: true });
+      cleanups.push(() => {
+        deck.removeEventListener("touchstart", onTS);
+        deck.removeEventListener("touchmove", onTM);
+        deck.removeEventListener("touchend", onTE);
+        deck.removeEventListener("touchcancel", onTE);
+      });
+    }
+
+    const onScrollStage = () => { if (!isMobMode()) kick(); };
+    const onResizeStage = () => render(curPos);
+    window.addEventListener("scroll", onScrollStage, { passive: true });
+    window.addEventListener("resize", onResizeStage, { passive: true });
+    cleanups.push(() => { window.removeEventListener("scroll", onScrollStage); window.removeEventListener("resize", onResizeStage); if (rafId) cancelAnimationFrame(rafId); });
     nums.forEach((b, i) => { const fn = () => goTo(i); b.addEventListener("click", fn); cleanups.push(() => b.removeEventListener("click", fn)); });
     if (prev) { const fn = () => goTo(Math.max(0, active - 1)); prev.addEventListener("click", fn); cleanups.push(() => prev.removeEventListener("click", fn)); }
     if (next) { const fn = () => goTo(Math.min(total - 1, active + 1)); next.addEventListener("click", fn); cleanups.push(() => next.removeEventListener("click", fn)); }
     if (hit) { const en = () => vp?.classList.add("is-hovering-center"), lv = () => vp?.classList.remove("is-hovering-center"); hit.addEventListener("pointerenter", en); hit.addEventListener("pointerleave", lv); cleanups.push(() => { hit.removeEventListener("pointerenter", en); hit.removeEventListener("pointerleave", lv); }); }
-    if (window.innerWidth > 900) { curPos = tgtPos = getProg() * (total - 1); render(curPos); }
+    curPos = tgtPos = isMobMode() ? 0 : getProg() * (total - 1);
+    render(curPos);
   }
 
   initScrollReveals(cleanups, reducedMotion);
@@ -373,7 +549,11 @@ function initPage() {
       const hash = h.startsWith("/#") ? h.slice(1) : h;
       if (!hash || hash === "#") return;
       const tgt = document.querySelector(hash);
-      if (tgt) { ev.preventDefault(); tgt.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" }); }
+      if (tgt) {
+        ev.preventDefault();
+        if (smoothScroller && !reducedMotion) smoothScroller.scrollToY(window.scrollY + tgt.getBoundingClientRect().top);
+        else tgt.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      }
     };
     link.addEventListener("click", onA); cleanups.push(() => link.removeEventListener("click", onA));
   });
@@ -385,4 +565,3 @@ document.addEventListener("astro:before-swap", () => { if (activeCleanup) { acti
 document.addEventListener("astro:page-load", initPage);
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initPage, { once: true });
 else initPage();
-

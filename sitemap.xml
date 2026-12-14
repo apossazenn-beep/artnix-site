@@ -21,4 +21,6 @@
   <url><loc>https://artnix-design.ru/contact/</loc></url>
   <url><loc>https://artnix-design.ru/privacy/</loc></url>
   <url><loc>https://artnix-design.ru/consent/</loc></url>
+  <url><loc>https://artnix-design.ru/cases/hisstory-deck/</loc><priority>0.8</priority></url>
+  <url><loc>https://artnix-design.ru/cases/hisstory-brief/</loc><priority>0.8</priority></url>
 </urlset>
