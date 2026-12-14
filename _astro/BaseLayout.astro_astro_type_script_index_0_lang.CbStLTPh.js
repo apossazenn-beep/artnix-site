@@ -398,6 +398,67 @@ function initDeckInspector(cleanups) {
 }
 // === END ARTNIX V6 ===
 
+
+function initMinDeck(cleanups) {
+  const hosts = Array.from(document.querySelectorAll("[data-min-deck]"));
+  if (!hosts.length) return;
+  const lb = document.getElementById("artnix-lightbox");
+  const lImg = lb?.querySelector("[data-lightbox-img]");
+  const lCap = lb?.querySelector("[data-lightbox-caption]");
+  hosts.forEach((host) => {
+    const dataEl = host.querySelector("[data-md-json]");
+    if (!dataEl) return;
+    let slides = [];
+    try { slides = JSON.parse(dataEl.textContent || "[]"); } catch { return; }
+    if (!slides.length) return;
+    const stage = host.querySelector("[data-md-stage]");
+    const img = host.querySelector("[data-md-img]");
+    const cap = host.querySelector("[data-md-cap]");
+    const prev = host.querySelector("[data-md-prev]");
+    const next = host.querySelector("[data-md-next]");
+    const nums = Array.from(host.querySelectorAll("[data-md-idx]"));
+    let cur = 0;
+    const go = (idx) => {
+      cur = Math.max(0, Math.min(slides.length - 1, idx));
+      const sl = slides[cur];
+      if (img) {
+        img.classList.add("is-fade");
+        setTimeout(() => { img.src = sl.src; img.alt = sl.caption; img.classList.remove("is-fade"); }, 85);
+      }
+      if (cap) cap.textContent = sl.caption;
+      if (prev) prev.disabled = cur <= 0;
+      if (next) next.disabled = cur >= slides.length - 1;
+      nums.forEach((b, i) => b.classList.toggle("is-active", i === cur));
+    };
+    if (prev) { const fn = () => go(cur - 1); prev.addEventListener("click", fn); cleanups.push(() => prev.removeEventListener("click", fn)); }
+    if (next) { const fn = () => go(cur + 1); next.addEventListener("click", fn); cleanups.push(() => next.removeEventListener("click", fn)); }
+    nums.forEach((b, i) => { const fn = () => go(i); b.addEventListener("click", fn); cleanups.push(() => b.removeEventListener("click", fn)); });
+    if (img && lb && lImg) {
+      const fn = () => { lImg.src = slides[cur].src; lImg.alt = slides[cur].caption; if (lCap) { lCap.textContent = slides[cur].caption; lCap.hidden = false; } lb.showModal(); };
+      img.addEventListener("click", fn); cleanups.push(() => img.removeEventListener("click", fn));
+    }
+    if (stage) {
+      let sx = 0, sy = 0;
+      const ts = (ev) => { if (ev.touches.length === 1) { sx = ev.touches[0].clientX; sy = ev.touches[0].clientY; } };
+      const te = (ev) => {
+        if (!ev.changedTouches.length) return;
+        const dx = ev.changedTouches[0].clientX - sx, dy = ev.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { if (dx < 0) go(cur + 1); else go(cur - 1); }
+      };
+      stage.addEventListener("touchstart", ts, { passive: true });
+      stage.addEventListener("touchend", te, { passive: true });
+      cleanups.push(() => { stage.removeEventListener("touchstart", ts); stage.removeEventListener("touchend", te); });
+    }
+    const onK = (ev) => {
+      if (document.querySelector("dialog[open]")) return;
+      if (ev.key === "ArrowRight") go(cur + 1);
+      else if (ev.key === "ArrowLeft") go(cur - 1);
+    };
+    window.addEventListener("keydown", onK);
+    cleanups.push(() => window.removeEventListener("keydown", onK));
+  });
+}
+
 function initPage() {
   if (initializedBody === document.body && activeCleanup) return;
   if (activeCleanup) { activeCleanup(); activeCleanup = null; }
@@ -654,6 +715,7 @@ function initPage() {
   initScrollReveals(cleanups, reducedMotion);
   initHeroMorph(cleanups, reducedMotion);
   initDeckInspector(cleanups);
+  initMinDeck(cleanups);
 
   const autoVids = Array.from(document.querySelectorAll("video[data-auto-video]"));
   if (autoVids.length && typeof IntersectionObserver !== "undefined") {
