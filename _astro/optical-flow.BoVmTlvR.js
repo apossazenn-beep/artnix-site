@@ -4293,4 +4293,260 @@ void main() {
   float a = core * along * uIntensity * shimmer;
   gl_FragColor = vec4(uColor, clamp(a, 0.0, 0.95));
 }
-`;function ef(i){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return null;let e;try{e=new Zd({antialias:!0,alpha:!0,powerPreference:"low-power"})}catch{return null}e.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth<=900?1.35:1.75)),e.setClearColor(0,0),i.innerHTML="",i.appendChild(e.domElement);const t=new Da,n=new kt(42,16/9,.05,85);n.position.set(0,.12,8.4);const r=new Sn;t.add(r);const s=document.documentElement.getAttribute("data-theme")==="light",a={value:0},o={value:0},c={value:s?1:0},l=new Sn;r.add(l);const h=new Ar(1.58,1.58,2.55,3,1),_=new nn({vertexShader:$d,fragmentShader:Jd,uniforms:{uTime:a,uProgress:o,uLight:c},transparent:!0,depthWrite:!1,side:2}),d=new Wt(h,_);l.add(d);const m=new Xa(h,12),x=new Vs({color:s?998624:9351167,transparent:!0,opacity:.88}),E=new ka(m,x);E.scale.setScalar(1.005),l.add(E);const f=new Rr(.62,0),u=new gr({color:4158207,wireframe:!0,transparent:!0,opacity:.55}),S=new Wt(f,u);l.add(S);const f2=new Rr(1.18,1),u2=new gr({color:9351167,wireframe:!0,transparent:!0,opacity:.18}),S2=new Wt(f2,u2);l.add(S2);const b=new Sn;r.add(b);const T=[],R=(_e,ye,Ye,Je)=>{const ht=new jn(_e,ye),$e=new nn({vertexShader:Qd,fragmentShader:jd,uniforms:{uColor:{value:new We(Ye)},uIntensity:{value:.55},uTime:a,uSide:{value:Je}},transparent:!0,depthWrite:!1,blending:2,side:2});return T.push($e),{mesh:new Wt(ht,$e),mat:$e}},A=R(6.4,.42,14477567,0);A.mesh.position.set(-3.2,.28,-.2),A.mesh.rotation.z=-.11,b.add(A.mesh);const p=[{hex:15134975,angle:.26,y:.92,h:.46},{hex:8566015,angle:.13,y:.46,h:.62},{hex:2776063,angle:0,y:0,h:.78},{hex:1652937,angle:-.13,y:-.46,h:.60},{hex:6044415,angle:-.26,y:-.92,h:.42}],M=[];for(const _e of p){const ye=R(7.2,_e.h,_e.hex,1);ye.mesh.position.set(3.35,_e.y,-.35),ye.mesh.rotation.z=_e.angle,b.add(ye.mesh),M.push({mesh:ye.mesh,mat:ye.mat,baseAngle:_e.angle,baseY:_e.y})}const D=[{r:2.35,tube:.014,col:2776063,op:.78,rx:1.24,ry:.22,z:0},{r:3.05,tube:.011,col:9351167,op:.52,rx:1.05,ry:-.38,z:-1.1},{r:3.75,tube:.009,col:4945919,op:.40,rx:1.42,ry:.52,z:-2.4},{r:2.15,tube:.010,col:11326975,op:.46,rx:.15,ry:.08,z:-3.6},{r:2.75,tube:.009,col:2776063,op:.38,rx:-.12,ry:.18,z:-5.2}],C=[],N=[];for(const _e of D){const ye=new wr(_e.r,_e.tube,10,96),Ye=new gr({color:_e.col,transparent:!0,opacity:_e.op}),Je=new Wt(ye,Ye);Je.rotation.set(_e.rx,_e.ry,0),Je.position.z=_e.z,r.add(Je),C.push(Je),N.push(Ye)}const U=960,k=new Float32Array(U*3);let P=77122026;const V=()=>(P=P*1664525+1013904223>>>0,P/4294967296);for(let _e=0;_e<U;_e++){const ye=1.3+V()*6.2,Ye=V()*Math.PI*2,Je=(V()-.5)*6.0;k[_e*3]=Math.cos(Ye)*ye,k[_e*3+1]=Je,k[_e*3+2]=(V()-.72)*16.0}const q=new Pt;q.setAttribute("position",new fn(k,3));const H=new ks({color:s?1785768:10074367,size:.042,transparent:!0,opacity:.78,depthWrite:!1}),ee=new Wa(q,H);r.add(ee);let W=0,Z=0,j=0,Se=0,Pe=0,Y=0,de=!1,xe=0,be=performance.now(),lastFov=42;const sm=(a0,b0,v)=>{const tt=Math.max(0,Math.min(1,(v-a0)/(b0-a0)));return tt*tt*(3-2*tt)};const he=_e=>{c.value=_e?1:0,x.color.setHex(_e?998624:9351167),H.color.setHex(_e?1785768:10074367),T.forEach(ye=>{ye.blending=_e?1:2,ye.needsUpdate=!0})};he(s);const De=()=>{const _e=Math.max(320,i.clientWidth||window.innerWidth),ye=Math.max(320,i.clientHeight||window.innerHeight);e.setSize(_e,ye,!1),n.aspect=_e/ye,n.updateProjectionMatrix()};De(),window.addEventListener("resize",De,{passive:!0});const st=_e=>{j=(_e.clientX/Math.max(1,window.innerWidth)-.5)*2,Se=-(_e.clientY/Math.max(1,window.innerHeight)-.5)*2};window.addEventListener("pointermove",st,{passive:!0});const qe=_e=>{if(!de||document.hidden){xe=0;return}const ye=Math.min(.05,(_e-be)/1e3);be=_e,a.value+=ye,Z+=(W-Z)*.10,o.value=Z,Pe+=(j-Pe)*.06,Y+=(Se-Y)*.06;const Ye=a.value,inDive=sm(.04,.74,Z),insideCore=sm(.30,.82,Z),exitFade=1-sm(.78,1.0,Z)*.76;l.rotation.y=Ye*.22+Z*Math.PI*2.2+Pe*.32,l.rotation.x=.22+Z*.48+Y*.20,l.rotation.z=Math.sin(Ye*.28)*.08-Z*.32;const prismScale=.92+Math.pow(Z,1.25)*4.65;l.scale.setScalar(prismScale),d.scale.setScalar(1+insideCore*.65),E.scale.setScalar(1.006+insideCore*.78),x.opacity=(.88-insideCore*.22)*exitFade,S.rotation.y=-Ye*.65-Z*3.4,S.rotation.x=Ye*.42+Z*1.6,S.scale.setScalar(.85+insideCore*1.65),u.opacity=(.55+insideCore*.32)*exitFade,S2.rotation.y=Ye*.35+Z*2.2,S2.rotation.z=-Ye*.28-Z*1.4,S2.scale.setScalar(.75+insideCore*1.95),u2.opacity=(.14+insideCore*.38)*exitFade;const ht=c.value>.5;A.mat.uniforms.uIntensity.value=(ht?.28:.72)*(.42+inDive*.85)*exitFade,A.mesh.position.x=-3.2-insideCore*1.8;const $e=.28+inDive*1.45+insideCore*.85;M.forEach((ct,nt)=>{ct.mesh.rotation.z=ct.baseAngle*$e,ct.mesh.position.y=ct.baseY*$e,ct.mesh.position.x=3.35+insideCore*1.4;const At=nt===2?.76:.48;ct.mat.uniforms.uIntensity.value=(ht?At*.38:At)*(.28+inDive*1.05)*exitFade}),C.forEach((ct,nt)=>{const ringBoost=1+Math.pow(Z,1.15)*(1.35+nt*.55);ct.rotation.z=Ye*(.16-nt*.032)+Z*(1.9+nt*.55),ct.rotation.x=D[nt].rx*(1-insideCore*.62)+Y*.12,ct.scale.setScalar(.86*ringBoost),ct.position.z=D[nt].z+Z*6.2,N[nt].opacity=D[nt].op*(.65+insideCore*.55)*exitFade}),ee.rotation.y=Ye*.04+Z*.85,ee.rotation.z=Z*.35,ee.position.z=Z*7.4,ee.scale.z=1+Z*1.8,H.opacity=(.75+insideCore*.2)*exitFade;const camZ=8.4-Math.pow(Z,.92)*11.2,camFov=42+inDive*26;if(Math.abs(camFov-lastFov)>.08){lastFov=camFov,n.fov=camFov,n.updateProjectionMatrix()}n.position.set(Pe*(.32-insideCore*.12),.12+Y*.18,camZ),n.lookAt(Pe*.15,Y*.08,camZ-6.0),e.render(t,n),xe=requestAnimationFrame(qe)},syncLoop=()=>{if(de&&!document.hidden&&!xe){be=performance.now(),e.render(t,n),xe=requestAnimationFrame(qe)}else if((!de||document.hidden)&&xe){cancelAnimationFrame(xe),xe=0}};const we=new IntersectionObserver(_e=>{de=_e.some(ye=>ye.isIntersecting),syncLoop()},{threshold:.01});we.observe(i);document.addEventListener("visibilitychange",syncLoop);return{setTheme(_e){he(_e),e.render(t,n)},setProgress(_e){W=Math.max(0,Math.min(1,_e))},destroy(){xe&&cancelAnimationFrame(xe),xe=0,document.removeEventListener("visibilitychange",syncLoop),we.disconnect(),window.removeEventListener("resize",De),window.removeEventListener("pointermove",st),h.dispose(),_.dispose(),m.dispose(),x.dispose(),f.dispose(),u.dispose(),f2.dispose(),u2.dispose(),q.dispose(),H.dispose(),T.forEach(_e=>_e.dispose()),N.forEach(_e=>_e.dispose()),e.dispose(),e.domElement.parentElement===i&&i.removeChild(e.domElement)}}}export{ef as mountOpticalFlow};
+`;function ef(i){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return null;
+  let e;
+  try{e=new Zd({antialias:!0,alpha:!0,powerPreference:"low-power"})}catch{return null}
+  const isMob=window.innerWidth<=900;
+  e.setPixelRatio(Math.min(window.devicePixelRatio||1,isMob?1.35:1.75));
+  e.setClearColor(0,0);
+  i.innerHTML="";
+  i.appendChild(e.domElement);
+
+  const t=new Da;
+  const n=new kt(46,16/9,.05,90);
+  n.position.set(0,0,7.2);
+  const root=new Sn;
+  t.add(root);
+
+  let isLight=document.documentElement.getAttribute("data-theme")==="light";
+  const disposables=[];
+  const trackGeo=g=>(disposables.push(g),g);
+  const trackMat=m=>(disposables.push(m),m);
+
+  // Helper: build crisp architectural 16:10 viewport portal frame with open clean center (ZERO glare over text!)
+  function makePortalFrame(w,h,tickLen){
+    const hw=w/2, hh=h/2, tl=tickLen;
+    const pts=[];
+    const seg=(x1,y1,z1,x2,y2,z2)=>pts.push(x1,y1,z1,x2,y2,z2);
+    // Outer frame perimeter
+    seg(-hw,-hh,0, hw,-hh,0); seg(hw,-hh,0, hw,hh,0);
+    seg(hw,hh,0, -hw,hh,0); seg(-hw,hh,0, -hw,-hh,0);
+    // Subtle outer hairline bracket corners (architectural drafting reticles)
+    const pad=0.22;
+    for(const sx of [-1,1]){
+      for(const sy of [-1,1]){
+        const cx=sx*(hw+pad), cy=sy*(hh+pad);
+        seg(cx,cy,0, cx-sx*tl,cy,0);
+        seg(cx,cy,0, cx,cy-sy*tl,0);
+      }
+    }
+    // Peripheral modular column guide ticks (top & bottom edges only — center stays 100% open & clean!)
+    const cols=4;
+    for(let k=1;k<cols;k++){
+      const gx=-hw+(w*k)/cols;
+      seg(gx,hh,0, gx,hh-0.22,0);
+      seg(gx,-hh,0, gx,-hh+0.22,0);
+    }
+    // Side horizontal header/footer wireframe layout ticks
+    const hy=hh-0.55;
+    seg(-hw,hy,0, -hw+0.42,hy,0);
+    seg(hw,hy,0, hw-0.42,hy,0);
+    const geo=trackGeo(new Pt);
+    geo.setAttribute("position",new fn(new Float32Array(pts),3));
+    return geo;
+  }
+
+  // Build 9 deep concentric architectural portal frames along Z corridor
+  const FRAMES=9;
+  const frameGroups=[];
+  const frameMats=[];
+  const accentMats=[];
+  const baseW=isMob?4.8:6.8;
+  const baseH=isMob?5.6:4.2;
+
+  for(let k=0;k<FRAMES;k++){
+    const g=new Sn;
+    const scaleStep=1+k*0.035;
+    const geo=makePortalFrame(baseW*scaleStep, baseH*scaleStep, 0.36);
+    const mat=trackMat(new Vs({color:isLight?998624:4684799,transparent:!0,opacity:0.42}));
+    const lines=new ka(geo,mat);
+    g.add(lines);
+
+    // Subtle glowing corner accent ticks (cobalt highlight on inner corners)
+    const hw=(baseW*scaleStep)/2, hh=(baseH*scaleStep)/2, cl=0.45;
+    const cpts=[];
+    const s2=(x1,y1,x2,y2)=>cpts.push(x1,y1,0.01,x2,y2,0.01);
+    for(const sx of [-1,1]){
+      for(const sy of [-1,1]){
+        s2(sx*hw, sy*hh, sx*(hw-cl), sy*hh);
+        s2(sx*hw, sy*hh, sx*hw, sy*(hh-cl));
+      }
+    }
+    const cGeo=trackGeo(new Pt);
+    cGeo.setAttribute("position",new fn(new Float32Array(cpts),3));
+    const cMat=trackMat(new Vs({color:isLight?1002976:9351167,transparent:!0,opacity:0.85}));
+    g.add(new ka(cGeo,cMat));
+
+    const zBase=1.8-k*2.65;
+    g.position.set(0,0,zBase);
+    // Act 1 organic offset -> snaps cleanly to 0 as user scrolls into Act 2 & Act 3!
+    const seedAngle=(k%2===0?1:-1)*(0.06+k*0.014);
+    const seedX=((k*37)%5-2)*0.22;
+    const seedY=((k*19)%3-1)*0.16;
+    root.add(g);
+    frameGroups.push({group:g,zBase,seedAngle,seedX,seedY,idx:k});
+    frameMats.push(mat);
+    accentMats.push(cMat);
+  }
+
+  // Architectural perspective floor & ceiling blueprint grid planes (receding cleanly into corridor depth)
+  const gridPts=[];
+  const gridY=baseH*0.56;
+  const gridW=14, zStart=6, zEnd=-24;
+  for(const ySign of [-1,1]){
+    const y=ySign*gridY;
+    // Longitudinal depth rails
+    for(let x=-gridW;x<=gridW;x+=2.0){
+      gridPts.push(x,y,zStart, x,y,zEnd);
+    }
+    // Cross modular lines
+    for(let z=zStart;z>=zEnd;z-=2.65){
+      gridPts.push(-gridW,y,z, gridW,y,z);
+    }
+  }
+  const gridGeo=trackGeo(new Pt);
+  gridGeo.setAttribute("position",new fn(new Float32Array(gridPts),3));
+  const gridMat=trackMat(new Vs({color:isLight?2376944:3828479,transparent:!0,opacity:isLight?0.13:0.16}));
+  const gridLines=new ka(gridGeo,gridMat);
+  root.add(gridLines);
+
+  // Subtle architectural star/node field around periphery (clear dark channel down the center!)
+  const N_PTS=560;
+  const pChaos=new Float32Array(N_PTS*3);
+  const pOrder=new Float32Array(N_PTS*3);
+  const pLive=new Float32Array(N_PTS*3);
+  let seed=421987;
+  const rnd=()=>(seed=(seed*1664525+1013904223)>>>0,seed/4294967296);
+  for(let k=0;k<N_PTS;k++){
+    const ang=rnd()*Math.PI*2;
+    const rad=2.8+rnd()*5.8; // keep center radius >= 2.8 clear for ultra-legible text!
+    const zPos=5.5-rnd()*27.0;
+    // Chaos positions (Act 1)
+    pChaos[k*3]=Math.cos(ang)*rad+(rnd()-0.5)*1.4;
+    pChaos[k*3+1]=Math.sin(ang)*rad*0.72+(rnd()-0.5)*1.2;
+    pChaos[k*3+2]=zPos;
+    // Ordered grid-snapped coordinates (Act 2 & 3)
+    const snapX=Math.round((Math.cos(ang)*rad)/2.0)*2.0;
+    const snapY=(Math.sin(ang)>=0?1:-1)*(gridY+(rnd()*0.8));
+    const snapZ=Math.round(zPos/2.65)*2.65;
+    pOrder[k*3]=Math.abs(snapX)<2.0?(snapX>=0?2.0:-2.0):snapX;
+    pOrder[k*3+1]=snapY;
+    pOrder[k*3+2]=snapZ;
+    pLive[k*3]=pChaos[k*3];
+    pLive[k*3+1]=pChaos[k*3+1];
+    pLive[k*3+2]=pChaos[k*3+2];
+  }
+  const ptGeo=trackGeo(new Pt);
+  const ptAttr=new fn(pLive,3);
+  ptGeo.setAttribute("position",ptAttr);
+  const ptMat=trackMat(new ks({color:isLight?1785768:10074367,size:0.048,transparent:!0,opacity:0.74,depthWrite:!1}));
+  const points=new Wa(ptGeo,ptMat);
+  root.add(points);
+
+  let W=0, Z=0, mx=0, my=0, sx=0, sy=0, visible=!1, rafId=0, lastT=performance.now(), lastFov=46, tSec=0;
+  const sm=(a0,b0,v)=>{const u=Math.max(0,Math.min(1,(v-a0)/(b0-a0)));return u*u*(3-2*u)};
+
+  const applyTheme=light=>{
+    isLight=light;
+    frameMats.forEach(m=>m.color.setHex(light?998624:4684799));
+    accentMats.forEach(m=>m.color.setHex(light?1002976:9351167));
+    gridMat.color.setHex(light?2376944:3828479);
+    ptMat.color.setHex(light?1785768:10074367);
+  };
+  applyTheme(isLight);
+
+  const onResize=()=>{
+    const w=Math.max(320,i.clientWidth||window.innerWidth);
+    const h=Math.max(320,i.clientHeight||window.innerHeight);
+    e.setSize(w,h,!1);
+    n.aspect=w/h;
+    n.updateProjectionMatrix();
+  };
+  onResize();
+  window.addEventListener("resize",onResize,{passive:!0});
+
+  const onMove=ev=>{
+    mx=(ev.clientX/Math.max(1,window.innerWidth)-0.5)*2;
+    my=-(ev.clientY/Math.max(1,window.innerHeight)-0.5)*2;
+  };
+  window.addEventListener("pointermove",onMove,{passive:!0});
+
+  const renderFrame=now=>{
+    if(!visible||document.hidden){rafId=0;return}
+    const dt=Math.min(0.05,(now-lastT)/1000);
+    lastT=now;
+    tSec+=dt;
+    Z+=(W-Z)*0.11;
+    sx+=(mx-sx)*0.06;
+    sy+=(my-sy)*0.06;
+
+    // 3-act choreography:
+    // align (0 -> 1): frames & particles snap from slight chaos into laser-aligned architectural precision
+    const align=sm(0.04,0.44,Z);
+    const chaos=1-align;
+    const exitSoft=1-sm(0.84,1.0,Z)*0.55;
+
+    // Camera glides steadily forward THROUGH the 9 architectural viewport portals!
+    const camZ=7.2-Z*16.2;
+    const fov=46+sm(0.10,0.75,Z)*14;
+    if(Math.abs(fov-lastFov)>0.06){lastFov=fov;n.fov=fov;n.updateProjectionMatrix()}
+
+    n.position.set(sx*0.42, sy*0.26, camZ);
+    n.lookAt(sx*0.12, sy*0.08, camZ-9.0);
+
+    // Update each architectural portal frame (depth fade + chaos->order alignment + subtle breathing)
+    for(let k=0;k<FRAMES;k++){
+      const f=frameGroups[k];
+      const dz=camZ-f.group.position.z; // positive = in front of camera
+      f.group.rotation.z=f.seedAngle*chaos + Math.sin(tSec*0.55+k*0.6)*0.008*chaos;
+      f.group.position.x=f.seedX*chaos;
+      f.group.position.y=f.seedY*chaos;
+
+      // Smooth fade when far away OR right as frame sweeps past camera lens
+      const nearFade=sm(0.25,2.4,dz);
+      const farFade=1-sm(10.5,21.0,dz);
+      const pulse=0.88+0.12*Math.sin(tSec*1.8-k*0.7);
+      const op=Math.max(0,nearFade*farFade)*exitSoft;
+      frameMats[k].opacity=(isLight?0.34:0.46)*op*pulse;
+      accentMats[k].opacity=(isLight?0.78:0.92)*op;
+    }
+
+    // Perspective blueprint floor & ceiling intensify cleanly once architecture locks in
+    gridMat.opacity=(isLight?0.10:0.13)*(0.45+align*0.95)*exitSoft;
+
+    // Morph particles from scattered chaos -> snapped blueprint intersections
+    const arr=ptAttr.array;
+    for(let k=0;k<N_PTS*3;k++){
+      arr[k]=pChaos[k]+(pOrder[k]-pChaos[k])*align;
+    }
+    ptAttr.needsUpdate=!0;
+    ptMat.opacity=(isLight?0.55:0.72)*exitSoft;
+
+    e.render(t,n);
+    rafId=requestAnimationFrame(renderFrame);
+  };
+
+  const syncLoop=()=>{
+    if(visible&&!document.hidden&&!rafId){lastT=performance.now();e.render(t,n);rafId=requestAnimationFrame(renderFrame)}
+    else if((!visible||document.hidden)&&rafId){cancelAnimationFrame(rafId);rafId=0}
+  };
+  const io=new IntersectionObserver(es=>{visible=es.some(x=>x.isIntersecting);syncLoop()},{threshold:0.01});
+  io.observe(i);
+  document.addEventListener("visibilitychange",syncLoop);
+
+  return{
+    setTheme(light){applyTheme(light);e.render(t,n)},
+    setProgress(v){W=Math.max(0,Math.min(1,v))},
+    destroy(){
+      if(rafId){cancelAnimationFrame(rafId);rafId=0}
+      document.removeEventListener("visibilitychange",syncLoop);
+      io.disconnect();
+      window.removeEventListener("resize",onResize);
+      window.removeEventListener("pointermove",onMove);
+      disposables.forEach(d=>d.dispose());
+      e.dispose();
+      if(e.domElement.parentElement===i)i.removeChild(e.domElement);
+    }
+  };
+}export{ef as mountOpticalFlow};
