@@ -157,7 +157,7 @@ dialog.v5-mobile-menu::backdrop{background:rgba(4,6,12,.72)}
 
   /* Live 3D Perspective Stage Carousel on mobile with touch-swipe + glowing aura */
   .stage3d-track{height:auto!important;min-height:0!important}
-  .stage3d-viewport,.stage3d-sticky{position:relative!important;height:auto!important;min-height:74svh!important;padding-top:34px!important;padding-bottom:44px!important;overflow:clip!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:18px}
+  .stage3d-viewport,.stage3d-sticky{position:relative!important;height:auto!important;min-height:74svh!important;padding-top:calc(var(--header-h) + 22px)!important;padding-bottom:44px!important;overflow:clip!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:18px}
   .stage3d-deck{display:flex!important;min-height:clamp(220px,52vw,310px)!important;width:100%!important;perspective:1100px!important;touch-action:pan-y;margin-block:6px!important}
   .stage3d-card{width:min(82vw,420px)!important;height:auto!important;max-width:none!important;aspect-ratio:16 / 10!important;border-radius:16px!important}
   .stage3d-side-hit{width:14vw!important}
