@@ -929,17 +929,51 @@ hr { display: none !important; }
 .deck-spread figcaption {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--case-muted, #B8B2AA);
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.5vw, 23px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--case-ink, #F5F2EE);
 }
 .deck-spread__num {
   font-family: var(--font-display);
-  font-size: 13px;
+  font-size: clamp(18px, 1.5vw, 22px);
   font-weight: 700;
   color: var(--case-accent, #DD441B);
-  min-width: 16px;
+  min-width: 22px;
+}
+/* Global LUCH.ARCH editorial typography scale across ALL case pages */
+.rich-case-world .rc-h2 {
+  font-size: clamp(36px, 4.4vw, 66px) !important;
+  line-height: 1.0 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--case-ink, #F4F6FA) !important;
+}
+.rich-case-world .rc-lead {
+  font-size: clamp(18px, 1.38vw, 21px) !important;
+  line-height: 1.5 !important;
+  color: var(--case-ink, #E6ECF7) !important;
+  opacity: 0.88;
+}
+.rich-case-world .rc-shot figcaption,
+.rich-case-world .mobile-shot figcaption {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.45vw, 22px) !important;
+  font-weight: 600 !important;
+  color: var(--case-ink, #F4F6FA) !important;
+  margin-top: 14px;
+}
+.rich-case-world .rc-highlight-card h3 {
+  font-size: clamp(22px, 1.8vw, 28px) !important;
+  color: var(--case-ink, #F4F6FA) !important;
+}
+.rich-case-world .rc-highlight-card p {
+  font-size: clamp(16.5px, 1.2vw, 18.5px) !important;
+  line-height: 1.5 !important;
+  color: var(--case-ink, #DCE4F2) !important;
+  opacity: 0.84;
 }
 .deck-spread__grid {
   display: grid;
