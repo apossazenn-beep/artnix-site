@@ -989,3 +989,203 @@ hr { display: none !important; }
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* === ARTNIX V6.7 FULL-SCREEN FINALE & SEAMLESS 3D PORTAL EXIT === */
+.optical-flow-sticky::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(120px, 20vh, 210px);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 8, 13, 0) 0%, rgba(6, 8, 13, 0.72) 64%, #06080d 100%);
+}
+[data-theme=light] .optical-flow-sticky::after {
+  background: linear-gradient(180deg, rgba(245, 247, 251, 0) 0%, rgba(245, 247, 251, 0.76) 64%, #f5f7fb 100%);
+}
+
+.scene-closing--home {
+  position: relative;
+  z-index: 4;
+  margin-top: -112px;
+  padding: 112px 0 0 !important;
+  min-height: calc(100svh + 112px);
+  overflow: clip;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 13, 0) 0%,
+    rgba(6, 8, 13, 0.84) 11%,
+    #06080d 24%,
+    #06080d 100%
+  ) !important;
+}
+[data-theme=light] .scene-closing--home {
+  background: linear-gradient(
+    180deg,
+    rgba(245, 247, 251, 0) 0%,
+    rgba(245, 247, 251, 0.86) 11%,
+    #f5f7fb 24%,
+    #f5f7fb 100%
+  ) !important;
+}
+
+/* Obsidian Aperture optical cobalt glow centered behind CTA headline & primary button */
+.scene-closing--home::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  bottom: auto !important;
+  width: min(1320px, 128vw);
+  height: min(600px, 70vh);
+  transform: translate(-50%, -46%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 40% 46% at 68% 49%, rgba(42, 91, 255, 0.28) 0%, rgba(42, 91, 255, 0.08) 50%, transparent 76%),
+    radial-gradient(ellipse 54% 52% at 42% 52%, rgba(42, 91, 255, 0.22) 0%, rgba(42, 91, 255, 0.06) 52%, transparent 76%) !important;
+  pointer-events: none;
+  z-index: 0;
+}
+[data-theme=light] .scene-closing--home::before {
+  background:
+    radial-gradient(ellipse 44% 48% at 64% 50%, rgba(15, 60, 224, 0.12) 0%, rgba(15, 60, 224, 0.035) 52%, transparent 78%),
+    radial-gradient(ellipse 56% 52% at 42% 52%, rgba(15, 60, 224, 0.09) 0%, rgba(15, 60, 224, 0.02) 54%, transparent 76%) !important;
+}
+
+.closing-stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.closing-stage__center {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h, 66px) + clamp(32px, 5vh, 64px));
+  padding-bottom: clamp(24px, 4.5vh, 52px);
+}
+
+/* Preserve exact .container horizontal alignment with header & footer */
+.closing-home-wrap {
+  box-sizing: border-box;
+}
+
+.scene-closing--home .closing-inner {
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+  gap: clamp(32px, 5vw, 84px);
+  align-items: end;
+}
+
+.scene-closing--home .closing-title {
+  margin: 0 0 clamp(22px, 2.8vh, 32px);
+  font-size: clamp(54px, 7.2vw, 118px);
+  line-height: 0.90;
+  letter-spacing: -0.045em;
+}
+
+.scene-closing--home .closing-lead {
+  font-size: clamp(17px, 1.3vw, 21px);
+  line-height: 1.5;
+  max-width: 45ch;
+}
+
+.scene-closing--home .closing-side {
+  gap: 14px;
+}
+
+/* Studio facts strip: pure architectural typography, zero boxes, zero borders, zero mid-dots */
+.closing-facts {
+  list-style: none;
+  margin: clamp(46px, 6.8vh, 78px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px 32px;
+}
+
+.closing-fact {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.04vw, 16px);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+  color: rgba(244, 246, 250, 0.64);
+  white-space: nowrap;
+}
+
+[data-theme=light] .closing-fact {
+  color: rgba(7, 10, 16, 0.62);
+}
+
+.v5-footer--docked {
+  flex-shrink: 0;
+  background-color: transparent !important;
+  padding-block: 22px 28px !important;
+}
+
+@media (max-width: 900px) {
+  .scene-closing--home {
+    margin-top: -72px;
+    padding-top: 72px !important;
+    min-height: calc(100svh + 72px);
+  }
+  .closing-stage__center {
+    padding-top: calc(var(--header-h, 66px) + 22px);
+    padding-bottom: 18px;
+  }
+  .scene-closing--home .closing-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .scene-closing--home .closing-title {
+    font-size: clamp(36px, 9.8vw, 48px);
+    line-height: 0.94;
+    margin-bottom: 12px;
+  }
+  .scene-closing--home .closing-lead {
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+  .scene-closing--home .closing-side {
+    gap: 10px;
+  }
+  .scene-closing--home .closing-direct {
+    margin-top: 4px;
+    font-size: 13.5px;
+  }
+  .closing-facts {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 16px;
+  }
+  .closing-fact {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .v5-footer--docked {
+    padding-block: 14px 20px !important;
+  }
+  .v5-footer--docked .v5-footer__inner {
+    gap: 10px;
+  }
+  .v5-footer--docked .v5-footer__brand {
+    font-size: 13px;
+  }
+  .v5-footer--docked .v5-footer__links {
+    gap: 2px 14px;
+    font-size: 13px;
+  }
+  .v5-footer--docked .v5-footer__links a {
+    min-height: 28px;
+  }
+}

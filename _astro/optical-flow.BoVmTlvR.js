@@ -4444,7 +4444,7 @@ void main() {
   const points=new Wa(ptGeo,ptMat);
   root.add(points);
 
-  let W=0, Z=0, mx=0, my=0, sx=0, sy=0, visible=!1, rafId=0, lastT=performance.now(), lastFov=46, tSec=0, flowZ=0;
+  let W=0, Z=0, exitT=0, exitC=0, mx=0, my=0, sx=0, sy=0, visible=!1, rafId=0, lastT=performance.now(), lastFov=46, tSec=0, flowZ=0;
   const STEP=2.65, SPAN=FRAMES*STEP;
   const sm=(a0,b0,v)=>{const u=Math.max(0,Math.min(1,(v-a0)/(b0-a0)));return u*u*(3-2*u)};
 
@@ -4479,15 +4479,19 @@ void main() {
     lastT=now;
     tSec+=dt;
     Z+=(W-Z)*0.11;
+    exitC+=(exitT-exitC)*0.16;
     sx+=(mx-sx)*0.06;
     sy+=(my-sy)*0.06;
 
-    // 3-act choreography + infinite forward glide into depth!
-    // align (0 -> 1): frames & particles snap from slight chaos into laser-aligned architectural precision
+    // 3-act choreography + infinite forward glide + seamless dissolve into closing finale
     const align=sm(0.04,0.44,Z);
     const chaos=1-align;
-    // Continuous forward drift accelerates subtly once scrolled deep into the portal
-    flowZ+=dt*(1.15+Z*1.45);
+    const tailCalm=1-sm(0.86,1.0,Z)*0.24;
+    const exitFade=1-sm(0.0,0.82,exitC);
+    const portalAlpha=Math.max(0,tailCalm*exitFade);
+    const settleScale=1-(1-exitFade)*0.12;
+    // Continuous forward drift calms smoothly as portal dissolves into finale
+    flowZ+=dt*(1.05+Z*1.25)*(0.25+0.75*exitFade);
     const travel=Z*15.5+flowZ;
 
     // Fixed reference camera while infinite corridor seamlessly streams past forever!
@@ -4513,14 +4517,15 @@ void main() {
       const nearFade=sm(0.22,2.6,dz);
       const farFade=1-sm(12.5,SPAN-0.6,dz);
       const pulse=0.88+0.12*Math.sin(tSec*1.8-k*0.7);
-      const op=Math.max(0,nearFade*farFade);
+      f.group.scale.setScalar(settleScale);
+      const op=Math.max(0,nearFade*farFade)*portalAlpha;
       frameMats[k].opacity=(isLight?0.34:0.48)*op*pulse;
       accentMats[k].opacity=(isLight?0.78:0.94)*op;
     }
 
     // Infinite perspective blueprint floor & ceiling scroll smoothly in sync with corridor!
     gridLines.position.z=travel%STEP;
-    gridMat.opacity=(isLight?0.10:0.14)*(0.48+align*0.92);
+    gridMat.opacity=(isLight?0.10:0.14)*(0.48+align*0.92)*portalAlpha;
 
     // Morph particles from scattered chaos -> snapped blueprint intersections, wrapping infinitely in Z!
     const arr=ptAttr.array;
@@ -4534,7 +4539,7 @@ void main() {
       arr[i3+2]=wPz;
     }
     ptAttr.needsUpdate=!0;
-    ptMat.opacity=isLight?0.55:0.74;
+    ptMat.opacity=(isLight?0.55:0.74)*portalAlpha;
 
     e.render(t,n);
     rafId=requestAnimationFrame(renderFrame);
@@ -4550,7 +4555,7 @@ void main() {
 
   return{
     setTheme(light){applyTheme(light);e.render(t,n)},
-    setProgress(v){W=Math.max(0,Math.min(1,v))},
+    setProgress(v){W=Math.max(0,Math.min(1,v))},setExit(v){exitT=Math.max(0,Math.min(1,v))},
     destroy(){
       if(rafId){cancelAnimationFrame(rafId);rafId=0}
       document.removeEventListener("visibilitychange",syncLoop);

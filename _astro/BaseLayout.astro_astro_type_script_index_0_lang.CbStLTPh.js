@@ -491,7 +491,9 @@ function initPage() {
       const r = opticalTrack.getBoundingClientRect();
       const span = Math.max(1, r.height - window.innerHeight);
       const pVal = Math.max(0, Math.min(1, -r.top / span));
+      const exitVal = Math.max(0, Math.min(1, (window.innerHeight - r.bottom) / Math.max(1, window.innerHeight * 0.52)));
       optical?.setProgress(pVal);
+      optical?.setExit?.(exitVal);
       const idx = pVal < 0.34 ? 0 : pVal < 0.68 ? 1 : 2;
       stages.forEach((el, i) => el.classList.toggle("is-active", i === idx));
       dots.forEach((el, i) => el.classList.toggle("is-active", i === idx));
