@@ -1189,3 +1189,92 @@ hr { display: none !important; }
     min-height: 28px;
   }
 }
+
+/* === ARTNIX STAGE3D SHOWCASE SCALE & DENSITY UPGRADE (DESKTOP + TABLET + MOBILE) === */
+.stage3d-sticky {
+  padding-top: calc(var(--header-h) + 8px) !important;
+  padding-bottom: clamp(14px, 2vh, 24px) !important;
+  gap: clamp(6px, 1vh, 12px) !important;
+}
+.stage3d-deck {
+  perspective: 1650px !important;
+  margin-block: 0 !important;
+}
+.stage3d-card {
+  height: min(63vh, 660px) !important;
+  width: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  max-width: min(76vw, 1174px) !important;
+  border-radius: 22px !important;
+}
+.stage3d-center-hit {
+  height: min(63vh, 660px) !important;
+  width: min(76vw, 1174px) !important;
+  max-width: calc(min(63vh, 660px) * 16 / 9) !important;
+  border-radius: 22px !important;
+}
+.stage3d-side-hit {
+  height: min(56vh, 600px) !important;
+  width: 14vw !important;
+}
+.stage3d-nums-center {
+  padding-block: 2px 4px !important;
+  gap: 16px !important;
+}
+.stage3d-foot--clean .stage3d-copy-wrap {
+  min-height: 70px !important;
+}
+.stage3d-title {
+  font-size: clamp(32px, 3.8vw, 56px) !important;
+}
+@media (max-width: 900px) {
+  .stage3d-viewport,
+  .stage3d-sticky {
+    padding-top: calc(var(--header-h) + 18px) !important;
+    padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    justify-content: center !important;
+    gap: clamp(18px, 3vh, 28px) !important;
+  }
+  .stage3d-top {
+    padding-inline: 16px !important;
+    margin-bottom: 2px !important;
+    box-sizing: border-box !important;
+  }
+  .stage3d-deck {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: clamp(214px, 56vw, 400px) !important;
+    perspective: 1200px !important;
+    margin-block: 0 !important;
+  }
+  .stage3d-card {
+    width: min(94vw, 680px) !important;
+    height: auto !important;
+    max-width: 94vw !important;
+    max-height: 52svh !important;
+    aspect-ratio: 16 / 9 !important;
+    border-radius: 18px !important;
+  }
+  .stage3d-center-hit {
+    width: min(94vw, 680px) !important;
+    height: auto !important;
+    max-width: 94vw !important;
+    max-height: 52svh !important;
+    aspect-ratio: 16 / 9 !important;
+    border-radius: 18px !important;
+  }
+  .stage3d-side-hit {
+    width: 6vw !important;
+    height: clamp(190px, 52vw, 370px) !important;
+  }
+  .stage3d-nums-center {
+    padding: 2px 8px !important;
+    gap: 8px !important;
+  }
+  .stage3d-copy-wrap {
+    min-height: 70px !important;
+  }
+  .stage3d-title {
+    font-size: clamp(30px, 8.2vw, 44px) !important;
+  }
+}
