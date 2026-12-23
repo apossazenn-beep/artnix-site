@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Разбор тестового: Encore Construction (SEO, GEO, 50 городов и ход работы) — Артём Поссаженников</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --subtle: #f7f9fb;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #e5e7eb;
+      --blue: #124e87;
+      --rust: #c83e1d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar strong { font-size: 14px; }
+    .btn-proto {
+      background: var(--rust);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 8px 14px;
+      border-radius: 7px;
+    }
+    .btn-proto:hover { background: #a83216; }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+    .toc {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 22px 0 34px;
+      font-size: 14px;
+    }
+    .toc strong { display: block; margin-bottom: 8px; }
+    .toc a { color: var(--blue); text-decoration: none; margin-right: 16px; display: inline-block; padding: 2px 0; }
+    .toc a:hover { text-decoration: underline; }
+    h1 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 22px; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); letter-spacing: -0.015em; }
+    h3 { font-size: 17px; margin: 24px 0 10px; color: #0f2438; }
+    p { margin: 0 0 14px; color: #1f2937; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #0f2438;
+    }
+    pre {
+      background: #0f1c2e;
+      color: #e2e8f0;
+      padding: 18px 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.8px;
+      line-height: 1.55;
+      margin: 14px 0 22px;
+    }
+    .callout {
+      background: #f4f8fc;
+      border-left: 4px solid var(--blue);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin: 16px 0 20px;
+      font-size: 14.5px;
+    }
+    .callout.warn { background: #fdf3f0; border-left-color: var(--rust); }
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--border); border-radius: 9px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.8px; }
+    th { text-align: left; background: #0f2438; color: #fff; padding: 11px 14px; font-weight: 600; }
+    td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .meta { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>Рабочий документ: Encore Construction (encorerestore.com) · Артём Поссаженников</strong>
+      <a class="btn-proto" href="./index.html">← Открыть интерактивный прототип Everett, WA</a>
+    </div>
+  </div>
+
+  <main>
+    <h1>Редизайн, SEO/GEO-архитектура и система на 50 городов для Encore Construction</h1>
+    <div class="meta">
+      Клиент: <code>encorerestore.com</code> (Western Washington, США) · Целевая страница: <code>water damage restoration Everett WA</code> · Формат: честный рабочий документ без воды и презентаций
+    </div>
+
+    <div class="toc">
+      <strong>Оглавление</strong>
+      <a href="#process">1. Как я делал работу и что раскопал</a>
+      <a href="#competitors">2. Разбор 7 конкурентов в Everett</a>
+      <a href="#structure">3. Полная структура сайта (SEO + GEO)</a>
+      <a href="#scale50">4. Система масштабирования на 50 городов</a>
+      <a href="#questions">5. Что уточнить у клиента перед продом</a>
+    </div>
+
+    <section id="process">
+      <h2>1. Как я делал работу на самом деле (живой ход работы, без ИИ-воды)</h2>
+      <p>Я не стал сразу просить ИИ «сделай лендинг про затопления в Эверетте». В аварийных услугах США (когда в 2 часа ночи течёт потолок или в подвал пошла канализация) не продают красивые градиенты. Человеку нужно за 5 секунд убедиться в трёх вещах: <strong>приедут реально быстро, не дадут дому заплесневеть и помогут не получить отказ по страховке</strong>.</p>
+
+      <h3>Сравнение: что сейчас сломано на <code>encorerestore.com</code> и что я изменил в прототипе</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Элемент</th>
+              <th>Как сейчас на <code>encorerestore.com/service-areas/everett/water-damage-restoration/</code></th>
+              <th>Что сделал в прототипе и зачем</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Главное фото (OG) и локальность</strong></td>
+              <td>В <code>primaryImageOfPage</code> стоит фото из другого города (<code>bellingham-water-heater-hallway.jpeg</code>), 0 районов и 0 ZIP-кодов Эверетта</td>
+              <td>Привязал реальные фото бригады/кейсов Encore, вынес все <strong>19 районов по 4 ZIP (98201–98208)</strong>, CSO North Everett 1890–1963 и рекордный паводок Snohomish River 11.12.2025 (34.15 ft)</td>
+            </tr>
+            <tr>
+              <td><strong>Главный оффер «30 мин»</strong></td>
+              <td>Просто строка текста — выглядит как обычное рекламное обещание</td>
+              <td>Физически доказал SVG-схемой коридора <strong>I-5</strong>: Everett зажат между Arlington HQ (~18 миль с севера) и Mountlake Terrace (~16 миль с юга)</td>
+            </tr>
+            <tr>
+              <td><strong>Первый шаг клиента</strong></td>
+              <td>Форма на 8 полей спрятана в самом низу после 2 000 слов текста</td>
+              <td>Поставил <strong>2-шаговый Emergency Triage</strong> прямо в первый экран (проблема + ZIP → категория воды, инструкция на 3 мин, прогноз по страховке, ETA и быстрый звонок)</td>
+            </tr>
+            <tr>
+              <td><strong>Реальные проекты в Everett</strong></td>
+              <td>Из 3 готовых кейсов в 98201 прилинкован только коммерческий бар; жилой кейс <code>everett-post-leak-reconstruction</code> вообще не показан</td>
+              <td>Вывел все <strong>3 реальных кейса Everett 98201</strong> (жилая реконструкция на 1-м месте!) с именами ответственных менеджеров (Mark Datskiy, Matt Burger)</td>
+            </tr>
+            <tr>
+              <td><strong>Доверие, лицензия и страховка</strong></td>
+              <td>0 звёзд, 0 Xactimate, сухие отзывы в 3-м лице; противоречие <code>$0 Out-of-Pocket</code> в футере vs оговорки в тексте</td>
+              <td>Вынес подтверждённые <code>5.0★ (88 Google Arlington)</code>, <code>4.9★ (42 Bellingham)</code>, <code>5.0★ (50 Thumbtack)</code>, <code>A+ BBB</code>, лицензию <code>#ENCORCL857K6</code>, Hailey Schivo + Xactimate, права <code>WAC 284-30-380</code> и 12 страховых WA</td>
+            </tr>
+            <tr>
+              <td><strong>SEO / GEO техника</strong></td>
+              <td><code>areaServed</code> в JSON-LD на 5 округов оптом, в хлебных крошках пропущен <code>/service-areas/everett/</code>, битые ссылки в футере</td>
+              <td>Чистый <code>JSON-LD @graph</code> (<code>EmergencyService</code> + <code>Service</code> с 4 ZIP Everett + <code>BreadcrumbList</code> + <code>FAQPage</code>) + блок <strong>Key Takeaways</strong> под Google AI Overviews и Perplexity</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Как шёл по шагам (источники и проверки)</h3>
+      <p>Сначала я открыл <code>robots.txt</code>, <code>sitemap-0.xml</code> (166 страниц), реестр лицензий <strong>Washington State L&amp;I</strong>, Google Business Profile (Arlington и Bellingham), Thumbtack, BBB и саму страницу Everett. Использовал ИИ как ускоритель для выгрузки sitemap, проверки 7 конкурентов и сбора данных мэрии Эверетта, но все ключевые выводы и решения по структуре и конверсии отбирал руками, отсекая общую воду:</p>
+      <ol>
+        <li><strong>На странице Everett стоит чужое фото из Bellingham!</strong> В качестве <code>primaryImageOfPage</code> подгружается <code>bellingham-water-heater-hallway.jpeg</code>. В тексте страницы <strong>0 районов Эверетта, 0 ZIP-кодов (98201, 98203, 98204, 98208)</strong> и 0 локальных причин затоплений. Для Google это сигнал шаблонной подстановки города.</li>
+        <li><strong>У компании уже есть 3 реальных кейса именно в Everett (98201), но главный жилой кейс не прилинкован:</strong> на сайте есть <code>/projects/everett-post-leak-reconstruction/</code> (ноябрь–декабрь 2026, многоквартирный дом 98201, руководитель реконструкции <strong>Mark Datskiy</strong>) и <code>/projects/everett-contents-removal/</code>, но на денежной странице Everett прилинкован только коммерческий бар (<code>everett-bar-sewage-cleanup</code>).</li>
+        <li><strong>Спрятан главный физический козырь — «тиски по I-5» вокруг Everett:</strong> главный офис и склад Encore находятся в <strong>Arlington</strong> (<code>20611 67th Ave NE C</code>, ~18 миль на север по I-5), а второй офис — в <strong>Mountlake Terrace</strong> (<code>6405 218th St SW Unit 100-A</code>, ~16 миль на юг по I-5). Everett буквально зажат между двумя базами. Именно поэтому их <strong>30-minute arrival guarantee</strong> — не пустой лозунг, а доказуемый факт (у конкурентов 60 минут), но на странице Everett это никак не показано.</li>
+        <li><strong>Скрыта реальная репутация, лицензия и живые люди:</strong> у компании подтверждены <code>5.0 ★</code> (88 отзывов Google Arlington), <code>4.9 ★</code> (42 отзыва Google Bellingham), <code>5.0 ★</code> (50 отзывов Thumbtack), рейтинг <strong>BBB A+</strong> (11 лет работы, семейная не-франшизная компания с 26.05.2015), активная лицензия генподрядчика WA <code>ENCORCL857K6</code> (UBI <code>603507820</code>, до 12/26/2027) и штатный специалист по страховому биллингу <strong>Hailey Schivo</strong> (работает в <strong>Verisk Xactimate</strong>). На текущей странице Everett: 0 звёзд, 0 Xactimate, 0 живых имён, а отзывы на главной переписаны сухим третьим лицом вместо прямых цитат.</li>
+        <li><strong>Юридическое противоречие про страховку:</strong> в футере и контактах написано <code>Direct Insurance Billing ($0 Out-of-Pocket)</code>, а на сервисных страницах честно указано, что покрытие и deductible зависят от полиса. Это нужно синхронизировать, чтобы не терять доверие и не ловить претензии.</li>
+        <li><strong>Технические SEO/GEO-дыры:</strong> сайт уже на <strong>Astro</strong> (идеально под быстрый pSEO!), в <code>robots.txt</code> разрешены <code>GPTBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, <code>OAI-SearchBot</code>, <code>Google-Extended</code>. Но <code>/sitemap.xml</code> отдаёт 404, в футере ссылки Services и About ведут на главную <code>/</code>, в <code>JSON-LD</code> на странице Everett <code>areaServed</code> указывает 5 округов вместо <code>Everett + 98201–98208</code>, а в <code>BreadcrumbList</code> пропущен <code>/service-areas/everett/</code>.</li>
+        <li><strong>Рваное покрытие 56 городов:</strong> компания подтверждает работу в <strong>56 сообществах 5 округов</strong>, но сейчас только <strong>19 городов</strong> имеют <code>/water-damage-restoration/</code>. Причём у <strong>9 городов</strong> (Edmonds, Maple Valley, Snoqualmie, North Bend, Renton, Auburn, Duvall, Anacortes, Sedro-Woolley, Lynden) уже есть реальные фото-кейсы на сайте, но нет посадочной страницы по воде! А у Island County нет даже окружного хаба.</li>
+      </ol>
+
+      <h3>Этап 2. Гипер-локальная фактура Everett, WA (официальные источники)</h3>
+      <ul>
+        <li><strong>Мэрия Эверетта (<code>everettwa.gov/592</code> и 2024 Sewer Plan):</strong> около <strong>6 400 акров North Everett</strong> (Bayside, Delta, Port Gardner, Riverside, Lowell — 98201) сидят на старой <strong>Combined Sewer System 1890–1963 гг.</strong> с 13 точками сброса CSO -> в сильные ливни риск <strong>Category 3 sewage backup</strong> в подвалах. В Южном и Западном Эверетте канализация раздельная -> там доминируют гидростатическое подтопление склонов (98203 Boulevard Bluffs), многоквартирные протечки (98204) и сырость crawlspace/бойлеры (98208 Silver Lake).</li>
+        <li><strong>Все 19 официальных районов (<code>everettwa.gov/2255</code>)</strong> разнесены по 4 ZIP-зонам <code>98201, 98203, 98204, 98208</code> прямо в интерактивных табах и JSON-LD.</li>
+        <li><strong>Snohomish County GIS + NOAA NWS (<code>SNAW1</code>):</strong> 19 федерально объявленных наводнений с 1962 по 2025, включая <strong>исторический рекорд реки Snohomish 11 декабря 2025 года — 34.15 ft</strong> (затоплено 36 000 акров).</li>
+        <li><strong>EPA + право WA (<code>WAC 284-30-380</code>):</strong> плесень начинает расти через 24–48 часов; по закону Вашингтона хозяин имеет право сам выбрать подрядчика, а не навязанную страховой франшизу.</li>
+      </ul>
+
+      <h3>Этап 3. Ключевые UX/CRO-решения в прототипе</h3>
+      <div class="callout">
+        <strong>Почему в Hero стоит 2-шаговый Emergency Water Triage, а не «калькулятор цены» и не форма на 8 полей:</strong><br/>
+        В 2 часа ночи при потопе человек не хочет заполнять 8 полей внизу страницы. Ему нужно за 5 секунд понять: 1) какая категория воды (Cat 1/2/3), 2) что выключить прямо сейчас, 3) покроет ли это страховка и 4) откуда и за сколько минут приедет машина. Триаж закрывает все 4 вопроса в два клика и сразу переводит в звонок <code>(425) 548-4877</code> или быстрый обратный звонок.
+      </div>
+      <ul>
+        <li><strong>GEO/AEO-блок «Key Takeaways» сразу под H1:</strong> сжатые проверяемые факты (30 мин, ZIP-коды, Xactimate, 24–48ч EPA) — формат, который Google AI Overviews, ChatGPT и Perplexity цитируют лучше всего.</li>
+        <li><strong>Чистый светлый инженерный стиль (цвета бренда Encore — Navy <code>#0B1F33</code>, Cobalt <code>#124E87</code>, Emergency Rust <code>#C83E1D</code>):</strong> максимум читаемости в стрессе и мгновенная загрузка без тяжёлых скриптов. На мобилке <code>390px</code> закреплена нижняя панель звонка под большой палец.</li>
+      </ul>
+    </section>
+
+    <section id="competitors">
+      <h2>2. Живой разбор 7 конкурентов Google SERP по Everett, WA</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Конкурент</th>
+              <th>Сильные ходы (что забираем/улучшаем)</th>
+              <th>Слабости (чем Encore их бьёт)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SERVPRO of Everett</strong></td>
+              <td>Звёзды и бейдж IICRC сразу в Hero (4.4★, 109 отзывов)</td>
+              <td>Франшиза, ниже рейтинг (4.4 vs 5.0), нет 30-мин ETA (жалобы на 2.5ч), код (360), нет кейсов Everett</td>
+            </tr>
+            <tr>
+              <td><strong>Cleaner Guys</strong></td>
+              <td>Сильнейший локальный текст про North Everett CSO (1897–1963) + быстрая форма в Hero</td>
+              <td>База в Mount Vernon (360), нет 30-мин ETA, нет реальных фото-кейсов Everett, нет полного ремонта</td>
+            </tr>
+            <tr>
+              <td><strong>Absolute Water Damage</strong></td>
+              <td>Интерактивные чипсы «What's happening?» + честная вилка цен <code>$1,500–$6,000</code></td>
+              <td>60-мин ETA (Encore в 2 раза быстрее), нет склада хранения и лицензированной реконструкции</td>
+            </tr>
+            <tr>
+              <td><strong>Green State Restoration</strong></td>
+              <td>Стена из 20 страховых (включая локальные WA: PEMCO, Mutual of Enumclaw, Safeco, Grange)</td>
+              <td>60-мин среднее прибытие, поверхностная локальность, нет датированных кейсов</td>
+            </tr>
+            <tr>
+              <td><strong>Roto-Rooter Everett</strong></td>
+              <td>Блок «Key Takeaways» под H1 (магнит для Google AI Overviews)</td>
+              <td>Сантехнический бренд, нет своего склада и полной GC-реконструкции</td>
+            </tr>
+            <tr>
+              <td><strong>PuroClean / ServiceMaster</strong></td>
+              <td>Местный код (425) у PuroClean, узнаваемость бренда</td>
+              <td>Шаблонные франшизные тексты, нулевая глубина по районам и рискам Эверетта</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="structure">
+      <h2>3. Предлагаемая полная структура сайта <code>encorerestore.com</code> (SEO + GEO + CRO)</h2>
+      <p>Убираем хаос, чиним битые ссылки футера, разделяем интенты (общий хаб города vs конкретная услуга в городе) и вводим <strong>Tier-систему</strong>, чтобы не плодить 200 пустых страниц на мелкие посёлки:</p>
+<pre>/                                         — Главная (Western WA, 5 баз, 30-мин гарантия, Mitigation → Rebuild)
+│
+├── /services/                            — Хаб услуг (чинит битую ссылку футера!)
+│   ├── /water-damage-restoration/        — Главный коммерческий хаб по воде
+│   │   ├── /water-extraction/            — Экстренная откачка воды
+│   │   ├── /structural-drying/           — LGR-осушение и влагометрия
+│   │   ├── /sewage-backup-cleanup/       — Cat 3 / CSO канализационные аварии (высокий чек!)
+│   │   ├── /burst-pipe-water-damage/     — Прорыв труб и зимние заморозки
+│   │   ├── /basement-crawlspace-flooding/— Подвалы и crawlspace (боль PNW)
+│   │   └── /storm-flood-damage/          — Штормы и паводки
+│   ├── /fire-smoke-damage-restoration/
+│   ├── /mold-remediation/ (+ /mold-inspection/)
+│   ├── /reconstruction-repairs/          — Лицензированный генподряд #ENCORCL857K6
+│   ├── /packout-contents-restoration/    — Вывоз и склад в Arlington
+│   └── /commercial-restoration/          — B2B, рестораны, HOA, управляющие компании
+│
+├── /service-areas/                       — Карта 5 округов и 5 офисов
+│   ├── /snohomish-county/                — Окружной хаб
+│   │   ├── /everett/                     — Городской хаб Everett (общий запрос + 3 кейса)
+│   │   │   ├── /water-damage-restoration/ ★ ЦЕЛЕВАЯ ДЕНЕЖНАЯ СТРАНИЦА (в прототипе!)
+│   │   │   ├── /sewage-cleanup/
+│   │   │   ├── /mold-remediation/
+│   │   │   └── /fire-damage-restoration/
+│   │   └── /edmonds/, /lake-stevens/, /mill-creek/, /mukilteo/, /lynnwood/, /marysville/, /arlington/...
+│   ├── /king-county/                     — Seattle, Bellevue, Kirkland, Redmond, Bothell, Shoreline, Renton, Maple Valley, Snoqualmie, North Bend...
+│   ├── /skagit-county/                   — Mount Vernon, Anacortes, Burlington, Sedro-Woolley...
+│   ├── /whatcom-county/                  — Bellingham, Ferndale, Lynden, Sumas...
+│   └── /island-county/                   ★ НОВЫЙ ХАБ (сейчас отсутствует!): Oak Harbor, Camano Island, Whidbey Island
+│
+├── /projects/                            — Реальные кейсы (теги: city + county + service → автовывод в города!)
+├── /insurance-claims/                    ★ GEO/AEO-кластер: Xactimate, вилки цен WA, WAC 284-30-380, Covered vs Flood
+├── /guides/                              — Информационные гайды (First 30 Min, EPA 24-48h Mold, North Everett CSO)
+└── /about/ (вернуть в sitemap!) · /team/ · /reviews/ · /contacts/ · /llms.txt</pre>
+      <p><strong>Правило Tier 1 / Tier 2:</strong> для <strong>25–30 крупных городов</strong> (включая 9 городов, где у Encore уже есть реальные кейсы) делаем городской хаб + отдельные посадочные под ключевые услуги; для <strong>20–25 малых городов</strong> (Gold Bar, Index, Darrington, La Conner) — 1 сильную объединённую городскую страницу, чтобы не размывать краулинговый бюджет и не ловить фильтр за тонкий контент.</p>
+    </section>
+
+    <section id="scale50">
+      <h2>4. Как масштабировать это на 50 городов (без Doorway Penalty)</h2>
+      <p>Так как сайт уже на <strong>Astro</strong>, мы не копируем 50 HTML-файлов с заменой слова «Everett». Мы строим <strong>1 компонентную дизайн-систему (60% общего каркаса) + жёстко типизированный локальный слой данных <code>src/content/cities/&lt;slug&gt;.json</code> (40% уникальной проверяемой фактуры)</strong>.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Блок страницы</th>
+              <th>Повторяем (общий компонент)</th>
+              <th>Уникализируем на каждый из 50 городов</th>
+              <th>Откуда реальные данные</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Dispatch Bar + I-5/Highway Map</strong></td>
+              <td>Верстка, <code>(425) 548-4877</code>, логика сравнения</td>
+              <td>Ближайшая 1–2 базы из 5 офисов Encore, реальные мили, трасса (<code>I-5</code>, <code>I-405</code>, <code>SR-20</code>, <code>US-2</code>) и честное время доезда</td>
+              <td>Координаты 5 офисов Encore + расчёт маршрутов по дорогам WA</td>
+            </tr>
+            <tr>
+              <td><strong>2. Hero + GEO Takeaways + Triage</strong></td>
+              <td>2-шаговый Triage-виджет, бейджи <code>ENCORCL857K6</code>, <code>5.0★</code>, <code>A+ BBB</code></td>
+              <td>H1 под ключ города, <strong>список реальных районов и ZIP-кодов внутри select-а Triage</strong>, локальное 1-е фото (строго из города/округа!)</td>
+              <td>Официальные карты районов городов WA + база ZIP USPS + фото из <code>/projects/</code></td>
+            </tr>
+            <tr>
+              <td><strong>3. Локальные риски по ZIP</strong></td>
+              <td>Модуль табов и карточек</td>
+              <td>100% уникальная гидрология и жилфонд: в Everett — CSO 1890–1963 и Snohomish River; в Mount Vernon — пойма Skagit River; в Bellevue/Kirkland — таунхаусы и HOA; на Camano/Whidbey — штормовые нагоны и паромная логистика</td>
+              <td>Госданные округов (Everett Sewer Plan, Snohomish/King GIS, NOAA NWS, FEMA)</td>
+            </tr>
+            <tr>
+              <td><strong>4. Реальные проекты</strong></td>
+              <td>Карточки кейсов</td>
+              <td>Автоподтяжка по тегу <code>city</code> из <code>/projects/</code>. Если в малом городе пока 0 кейсов — честный fallback на 2–3 ближайших кейса округа с дистанцией (<em>«7 miles away in Everett»</em>)</td>
+              <td><code>/projects/</code> + обезличенная выгрузка CRM (район, тип воды, дни сушки)</td>
+            </tr>
+            <tr>
+              <td><strong>5. Отзывы и Страховки</strong></td>
+              <td>Стена страховых WA, Xactimate, <code>WAC 284-30-380</code></td>
+              <td>Привязка рейтинга к ближайшему филиалу (Arlington 88×5.0★ vs Bellingham 42×4.9★) + локальные предупреждения про Flood Zone и ссылки на Building Dept города для пермитов</td>
+              <td>Google Business Profile + Thumbtack + городские справочники пермитов</td>
+            </tr>
+            <tr>
+              <td><strong>6. Процесс 4 шага</strong></td>
+              <td><strong>Повторяется на 100%</strong> (стандарт IICRC S500 единый)</td>
+              <td>Ссылка на склад хранения (Arlington Warehouse) и менеджер округа</td>
+              <td>Единый компонент <code>&lt;RestorationProcess /&gt;</code></td>
+            </tr>
+            <tr>
+              <td><strong>7. Локальный FAQ + JSON-LD</strong></td>
+              <td>3 общих вопроса (плесень 24–48ч, выбор подрядчика, один подрядчик)</td>
+              <td>3–4 строго городских вопроса + автогенерация валидного JSON-LD (<code>areaServed</code> с точным <code>City</code> и массивом <code>postalCode</code> + корректный <code>BreadcrumbList</code>)</td>
+              <td>Сборка из <code>cities/&lt;slug&gt;.json</code> на этапе <code>astro build</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warn">
+        <strong>Технический Publish Gate (защита от мусора в индексе):</strong> в Astro (<code>content.config.ts</code> через <code>zod</code>) ставим правило — страница города не может сбилдиться, если в её JSON меньше 4 реальных районов/ZIP, меньше 2 локальных факторов риска, нет расстояния до ближайшей базы Encore, меньше 2 локальных/окружных кейсов и меньше 2 уникальных FAQ.
+      </div>
+    </section>
+
+    <section id="questions">
+      <h2>5. Что уточнить у клиента перед запуском в прод</h2>
+      <ul>
+        <li><strong>Действующий статус сертификата IICRC (WRT/ASD/AMRT):</strong> упоминается на старой странице <code>/about-us</code> и в каталогах, но убран с нового Astro-сайта. Перед выводом значка в Hero нужно подтвердить актуальный номер сертификата компании.</li>
+        <li><strong>Политика фразы <code>$0 Out-of-Pocket</code>:</strong> убрать противоречие между футером/контактами и сервисными страницами.</li>
+        <li><strong>Реальные фото со стройплощадок:</strong> в прототипе я честно обозначил слоты для реальных фото из 3 кейсов Everett (вместо выдуманных стоков) — в продакшне подтягиваем настоящие фото бригады, фургонов и объектов.</li>
+        <li><strong>Приоритет запуска 50 городов:</strong> начинать с апгрейда 19 существующих water-страниц (Everett — эталон) + 9 городов, где у Encore уже есть готовые фото-кейсы (Edmonds, Renton, Anacortes, Lynden, Sedro-Woolley, Maple Valley, Snoqualmie, North Bend, Auburn) + создание отсутствующего хаба Island County.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
