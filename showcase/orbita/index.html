@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="deals">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070B14">
+  <title>ОРБИТА: платформа управления B2B-продажами и CRM-потоками</title>
+  <meta name="description" content="Платформа аналитики и CRM-потоков для B2B-команд. Единая картина сделок, точный прогноз выручки и ранний контроль рисков.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/",
+      "gsap": "https://esm.sh/gsap@3.12.5",
+      "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+      "lenis": "https://unpkg.com/lenis@1.1.0/dist/lenis.mjs"
+    }
+  }
+  </script>
+</head>
+<body data-mode="deals" data-scene="system">
+  <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
+
+  <canvas id="orbita-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-veil" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-lockup" href="#system" aria-label="ОРБИТА, наверх">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <ellipse cx="10" cy="10" rx="8.2" ry="3.8" transform="rotate(-28 10 10)" stroke="currentColor" stroke-width="1.35"/>
+          <ellipse cx="10" cy="10" rx="8.2" ry="3.8" transform="rotate(34 10 10)" stroke="currentColor" stroke-opacity="0.48" stroke-width="1.2"/>
+          <circle cx="10" cy="10" r="2.2" fill="var(--accent-primary)"/>
+        </svg>
+        <span class="brand-name">ОРБИТА</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Навигация по разделам">
+        <a class="nav-link is-active" href="#system" data-nav-scene="system">
+          <span class="nav-diamond" aria-hidden="true"></span>
+          <span>Система</span>
+        </a>
+        <a class="nav-link" href="#contours" data-nav-scene="contours">
+          <span class="nav-diamond" aria-hidden="true"></span>
+          <span>Контуры</span>
+        </a>
+        <a class="nav-link" href="#analytics" data-nav-scene="analytics">
+          <span class="nav-diamond" aria-hidden="true"></span>
+          <span>Аналитика</span>
+        </a>
+        <a class="nav-link" href="#pilot" data-nav-scene="pilot">
+          <span class="nav-diamond" aria-hidden="true"></span>
+          <span>Пилот</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-outline header-cta" href="#pilot">Запустить пилот</a>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Открыть меню навигации"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg class="menu-icon menu-icon-open" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 6.5H17M3 13.5H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="menu-icon menu-icon-close" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4.5 4.5L15.5 15.5M15.5 4.5L4.5 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a class="mobile-nav-link is-active" href="#system" data-nav-scene="system">Система</a>
+        <a class="mobile-nav-link" href="#contours" data-nav-scene="contours">Контуры</a>
+        <a class="mobile-nav-link" href="#analytics" data-nav-scene="analytics">Аналитика</a>
+        <a class="mobile-nav-link" href="#pilot" data-nav-scene="pilot">Пилот</a>
+        <a class="btn-primary mobile-drawer-cta" href="#pilot">Запустить пилот</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Сцена: Hero (Кинетическое ядро) -->
+    <section class="scene scene-hero" id="system" data-scene-id="system" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-primary">Управляемый ритм</span>
+            <span class="title-secondary">сложных продаж</span>
+          </h1>
+          <p class="hero-lead">
+            Платформа аналитики и CRM-потоков для B2B-команд. Единая картина сделок, точный прогноз выручки и ранний контроль рисков.
+          </p>
+
+          <div class="mode-block">
+            <span class="control-label" id="hero-mode-label">Режим орбиты</span>
+            <div class="segmented-control" role="tablist" aria-labelledby="hero-mode-label" data-mode-group="hero">
+              <button
+                class="seg-btn is-active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                tabindex="0"
+                data-mode-trigger="deals"
+              >
+                <span class="seg-dot" aria-hidden="true"></span>
+                <span>Поток сделок</span>
+              </button>
+              <button
+                class="seg-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-mode-trigger="forecast"
+              >
+                <span class="seg-dot" aria-hidden="true"></span>
+                <span>Прогноз выручки</span>
+              </button>
+              <button
+                class="seg-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                tabindex="-1"
+                data-mode-trigger="risks"
+              >
+                <span class="seg-dot" aria-hidden="true"></span>
+                <span>Контроль рисков</span>
+              </button>
+            </div>
+            <p class="mode-caption" id="hero-mode-caption" aria-live="polite">
+              Холодный сапфир: все входящие обращения, этапы переговоров и скорость прохождения воронки в реальном времени.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#pilot">Запустить пилот</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сцена: Движок данных (Три контура) -->
+    <section class="scene scene-contours" id="contours" data-scene-id="contours" aria-labelledby="contours-title">
+      <div class="container contours-grid">
+        <div class="contours-stage-spacer" aria-hidden="true"></div>
+        <div class="contours-panel">
+          <div class="section-head">
+            <h2 class="section-title" id="contours-title">Три связанных контура данных</h2>
+            <p class="section-lead">
+              Вместо разрозненных таблиц и ручных отчётов каждая сделка проходит единый маршрут от первого касания до поступления средств.
+            </p>
+          </div>
+
+          <div class="contour-tabs" role="tablist" aria-label="Контуры данных" aria-orientation="vertical">
+            <button
+              class="contour-tab is-active"
+              type="button"
+              role="tab"
+              id="tab-capture"
+              aria-selected="true"
+              aria-controls="contour-detail"
+              tabindex="0"
+              data-layer-trigger="capture"
+            >
+              <span class="contour-tab-bar" aria-hidden="true"></span>
+              <span class="contour-tab-name">Захват лидов</span>
+              <span class="contour-tab-diamond" aria-hidden="true"></span>
+            </button>
+            <button
+              class="contour-tab"
+              type="button"
+              role="tab"
+              id="tab-scoring"
+              aria-selected="false"
+              aria-controls="contour-detail"
+              tabindex="-1"
+              data-layer-trigger="scoring"
+            >
+              <span class="contour-tab-bar" aria-hidden="true"></span>
+              <span class="contour-tab-name">Скоринг и маршрутизация</span>
+              <span class="contour-tab-diamond" aria-hidden="true"></span>
+            </button>
+            <button
+              class="contour-tab"
+              type="button"
+              role="tab"
+              id="tab-finance"
+              aria-selected="false"
+              aria-controls="contour-detail"
+              tabindex="-1"
+              data-layer-trigger="finance"
+            >
+              <span class="contour-tab-bar" aria-hidden="true"></span>
+              <span class="contour-tab-name">Финансовый контроль</span>
+              <span class="contour-tab-diamond" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div
+            class="contour-detail"
+            id="contour-detail"
+            role="tabpanel"
+            aria-labelledby="tab-capture"
+            aria-live="polite"
+          >
+            <h3 class="contour-detail-title" id="contour-detail-title">Мгновенная фиксация всех каналов</h3>
+            <p class="contour-detail-desc" id="contour-detail-desc">
+              Заявки с сайта, почты, мессенджеров и партнёрских порталов очищаются от дублей, обогащаются реквизитами компании и попадают в контур за секунды.
+            </p>
+            <dl class="contour-metrics" id="contour-metrics">
+              <div class="contour-metric">
+                <dt>Реакция на лид</dt>
+                <dd class="tnum">до 40 сек</dd>
+              </div>
+              <div class="contour-metric">
+                <dt>Дедупликация</dt>
+                <dd class="tnum">автоматически</dd>
+              </div>
+              <div class="contour-metric">
+                <dt>Потери обращений</dt>
+                <dd class="tnum">0%</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сцена: Живой контур CRM -->
+    <section class="scene scene-analytics" id="analytics" data-scene-id="analytics" aria-labelledby="analytics-title">
+      <div class="container analytics-wrap">
+        <div class="analytics-header">
+          <div class="analytics-head-copy">
+            <h2 class="section-title" id="analytics-title">Живой срез коммерческого контура</h2>
+            <p class="section-lead">
+              Переключайте режим анализа: цифры обновляются мгновенно, а фоновая 3D-архитектура перестраивает потоки данных.
+            </p>
+          </div>
+
+          <div class="segmented-control analytics-switcher" role="tablist" aria-label="Режим анализа CRM" data-mode-group="crm">
+            <button
+              class="seg-btn is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              tabindex="0"
+              data-mode-trigger="deals"
+            >
+              <span class="seg-dot" aria-hidden="true"></span>
+              <span>Поток сделок</span>
+            </button>
+            <button
+              class="seg-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-mode-trigger="forecast"
+            >
+              <span class="seg-dot" aria-hidden="true"></span>
+              <span>Прогноз выручки</span>
+            </button>
+            <button
+              class="seg-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-mode-trigger="risks"
+            >
+              <span class="seg-dot" aria-hidden="true"></span>
+              <span>Контроль рисков</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="crm-surface" id="crm-surface" aria-live="polite">
+          <div class="crm-kpi-grid" id="crm-kpi-grid">
+            <div class="crm-kpi crm-kpi-lead">
+              <span class="crm-kpi-label">
+                <span class="crm-accent-dot" aria-hidden="true"></span>
+                <span>Активная воронка</span>
+              </span>
+              <span class="crm-kpi-value tnum">148,4 млн ₽</span>
+            </div>
+            <div class="crm-kpi">
+              <span class="crm-kpi-label">Сделок в работе</span>
+              <span class="crm-kpi-value tnum">64</span>
+            </div>
+            <div class="crm-kpi">
+              <span class="crm-kpi-label">Средний цикл</span>
+              <span class="crm-kpi-value tnum">38 дней</span>
+            </div>
+          </div>
+
+          <div class="crm-table-wrap">
+            <div class="crm-table-head" id="crm-table-head" aria-hidden="true">
+              <span>Компания</span>
+              <span>Этап</span>
+              <span class="crm-col-num">Сумма</span>
+              <span>Статус</span>
+            </div>
+            <ul class="crm-rows" id="crm-rows">
+              <li class="crm-row">
+                <div class="crm-cell crm-cell-company" data-label="Компания">Нордкомпонент</div>
+                <div class="crm-cell crm-cell-secondary" data-label="Этап">Согласование договора</div>
+                <div class="crm-cell crm-cell-amount tnum" data-label="Сумма">18,5 млн ₽</div>
+                <div class="crm-cell crm-cell-status" data-label="Статус">
+                  <span class="crm-status-dot" aria-hidden="true"></span>
+                  <span>В графике</span>
+                </div>
+              </li>
+              <li class="crm-row">
+                <div class="crm-cell crm-cell-company" data-label="Компания">Балтприбор</div>
+                <div class="crm-cell crm-cell-secondary" data-label="Этап">Технический пилот</div>
+                <div class="crm-cell crm-cell-amount tnum" data-label="Сумма">12,2 млн ₽</div>
+                <div class="crm-cell crm-cell-status" data-label="Статус">
+                  <span class="crm-status-dot" aria-hidden="true"></span>
+                  <span>Активный шаг сегодня</span>
+                </div>
+              </li>
+              <li class="crm-row">
+                <div class="crm-cell crm-cell-company" data-label="Компания">Терра Автоматика</div>
+                <div class="crm-cell crm-cell-secondary" data-label="Этап">Защита КП у ЛПР</div>
+                <div class="crm-cell crm-cell-amount tnum" data-label="Сумма">9,8 млн ₽</div>
+                <div class="crm-cell crm-cell-status" data-label="Статус">
+                  <span class="crm-status-dot" aria-hidden="true"></span>
+                  <span>Подтверждён бюджет</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сцена: Запуск пилота -->
+    <section class="scene scene-pilot" id="pilot" data-scene-id="pilot" aria-labelledby="pilot-title">
+      <div class="container pilot-grid">
+        <div class="pilot-column">
+          <div class="section-head">
+            <h2 class="section-title" id="pilot-title">Пилотное внедрение за 14 дней</h2>
+            <p class="section-lead">
+              Подключим тестовый контур на ваших воронках, настроим скоринг и соберём прозрачный прогноз выручки для команды продаж.
+            </p>
+          </div>
+
+          <form class="pilot-form" id="pilot-form" novalidate>
+            <div class="field-group">
+              <label class="field-label" for="pilot-name">Имя и роль</label>
+              <input
+                class="field-input"
+                id="pilot-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Дмитрий Волков, коммерческий директор"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="pilot-contact">Рабочий контакт</label>
+              <input
+                class="field-input"
+                id="pilot-contact"
+                name="contact"
+                type="text"
+                autocomplete="email"
+                placeholder="Telegram или корпоративная почта"
+                required
+              >
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="team-size-label">Размер коммерческой команды</span>
+              <div class="size-selector" role="radiogroup" aria-labelledby="team-size-label">
+                <button
+                  class="size-option is-selected"
+                  type="button"
+                  role="radio"
+                  aria-checked="true"
+                  data-team-size="15-40 менеджеров"
+                >15-40 менеджеров</button>
+                <button
+                  class="size-option"
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-team-size="40-120 менеджеров"
+                >40-120 менеджеров</button>
+                <button
+                  class="size-option"
+                  type="button"
+                  role="radio"
+                  aria-checked="false"
+                  data-team-size="Более 120 менеджеров"
+                >Более 120 менеджеров</button>
+              </div>
+              <input type="hidden" id="pilot-team-size" name="teamSize" value="15-40 менеджеров">
+            </div>
+
+            <p class="form-error" id="pilot-error" role="alert" hidden>
+              Заполните имя и рабочий контакт, чтобы мы подготовили план пилотного подключения.
+            </p>
+
+            <button class="btn-primary form-submit" type="submit">Запросить пилот</button>
+
+            <div class="form-confirmation" id="pilot-confirmation" role="status" aria-live="polite" hidden>
+              <span class="confirm-diamond" aria-hidden="true"></span>
+              <p>Заявка на пилот сохранена в демонстрационном режиме. В боевой версии данные сразу создают карточку внедрения в контуре ОРБИТА.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">ОРБИТА</span>
+      <p class="footer-note">Платформа B2B-продаж и аналитики. Демонстрационный проект.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

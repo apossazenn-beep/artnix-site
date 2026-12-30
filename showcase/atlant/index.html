@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru" data-light="morning">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АТЛАНТ: клубная резиденция на природном склоне</title>
+  <meta name="description" content="Клубная резиденция на природном склоне. Тёплый травертин, консольные террасы и панорамный обзор на три стороны света. Демонстрационный архитектурный проект.">
+  <meta name="theme-color" content="#E9EEF2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Wix+Madefor+Text:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/",
+        "gsap": "https://esm.sh/gsap@3.12.5",
+        "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+        "lenis": "https://unpkg.com/lenis@1.1.0/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body data-time="morning" data-scene="hero">
+  <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere-scrim" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-wordmark" data-scroll-to="#hero" aria-label="АТЛАНТ, к началу страницы">АТЛАНТ</a>
+
+      <nav class="site-nav" aria-label="Разделы проекта">
+        <a href="#hero" class="nav-link is-active" data-nav-target="hero" data-scroll-to="#hero">Свет</a>
+        <a href="#tiers" class="nav-link" data-nav-target="tiers" data-scroll-to="#tiers">Уровни</a>
+        <a href="#panorama" class="nav-link" data-nav-target="panorama" data-scroll-to="#panorama">Панорама</a>
+        <a href="#show" class="nav-link" data-nav-target="show" data-scroll-to="#show">Показ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-sun-toggle" id="header-sun-toggle" aria-label="Переключить время освещения фасада">
+          <span class="sun-dot" aria-hidden="true"></span>
+          <span class="header-sun-label" id="header-sun-label">Утро 08:00</span>
+        </button>
+        <a href="#show" class="header-mobile-cta" data-scroll-to="#show">Показ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="scenes-flow" id="main-content">
+    <!-- Сцена 1: Hero (Свет и форма) -->
+    <section class="scene scene-hero" id="hero" data-scene-id="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-column">
+          <h1 class="hero-title" id="hero-title">Архитектура света и тишины</h1>
+          <p class="hero-lead">Клубная резиденция на природном склоне. Тёплый травертин, консольные террасы и панорамный обзор на три стороны света.</p>
+
+          <div class="sun-control-block">
+            <span class="control-label" id="sun-switcher-label">Освещение фасада</span>
+            <div class="sun-switcher" role="radiogroup" aria-labelledby="sun-switcher-label">
+              <button type="button" class="sun-btn is-active" role="radio" aria-checked="true" data-light-mode="morning" tabindex="0">Утро 08:00</button>
+              <button type="button" class="sun-btn" role="radio" aria-checked="false" data-light-mode="day" tabindex="-1">День 13:00</button>
+              <button type="button" class="sun-btn" role="radio" aria-checked="false" data-light-mode="sunset" tabindex="-1">Закат 19:00</button>
+            </div>
+            <p class="sun-caption" id="sun-caption" aria-live="polite">Низкий восточный свет мягко проявляет рельеф травертина и глубокие ниши террас.</p>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#show" class="btn-primary" data-scroll-to="#show">Записаться на показ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сцена 2: Поэтажное раскрытие (Архитектура уровней) -->
+    <section class="scene scene-tiers" id="tiers" data-scene-id="tiers" aria-labelledby="tiers-title">
+      <div class="container tiers-layout">
+        <div class="tiers-column">
+          <h2 class="section-title" id="tiers-title">Четыре уровня приватности</h2>
+          <p class="section-lead">Каждый функциональный ярус разведён по высоте, чтобы потоки гостей, жителей и сервисных служб не пересекались.</p>
+
+          <div class="tiers-tabs" role="tablist" aria-label="Архитектурные уровни резиденции" aria-orientation="vertical">
+            <button type="button" class="tier-tab is-active" role="tab" id="tab-penthouse" aria-selected="true" aria-controls="tier-panel" data-tier="penthouse" tabindex="0">Пентхаус</button>
+            <button type="button" class="tier-tab" role="tab" id="tab-residences" aria-selected="false" aria-controls="tier-panel" data-tier="residences" tabindex="-1">Жилые резиденции</button>
+            <button type="button" class="tier-tab" role="tab" id="tab-lobby" aria-selected="false" aria-controls="tier-panel" data-tier="lobby" tabindex="-1">Приватное лобби</button>
+            <button type="button" class="tier-tab" role="tab" id="tab-parking" aria-selected="false" aria-controls="tier-panel" data-tier="parking" tabindex="-1">Подземный паркинг</button>
+          </div>
+
+          <article class="tier-panel" id="tier-panel" role="tabpanel" aria-labelledby="tab-penthouse" aria-live="polite">
+            <h3 class="tier-panel-title" id="tier-panel-title">Верхний ярус с круговой террасой</h3>
+            <p class="tier-panel-desc" id="tier-panel-desc">Две видовые резиденции на верхнем этаже с потолками 4,2 метра, каминным каналом и открытой террасой по всему периметру.</p>
+            <dl class="tier-metrics" id="tier-metrics">
+              <div class="tier-metric-item">
+                <dt class="tier-metric-label">Высота потолков</dt>
+                <dd class="tier-metric-value">4,2 м</dd>
+              </div>
+              <div class="tier-metric-item">
+                <dt class="tier-metric-label">Площадь</dt>
+                <dd class="tier-metric-value">310-380 м²</dd>
+              </div>
+              <div class="tier-metric-item">
+                <dt class="tier-metric-label">Терраса</dt>
+                <dd class="tier-metric-value">120 м²</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сцена 3: Свет и приватность (Видовая панорама) -->
+    <section class="scene scene-panorama" id="panorama" data-scene-id="panorama" aria-labelledby="panorama-title">
+      <div class="container panorama-layout">
+        <div class="panorama-head">
+          <h2 class="section-title" id="panorama-title">Вид меняется с каждым этажом</h2>
+          <p class="section-lead">Выберите отметку высоты, чтобы увидеть угол обзора консольных террас и глубину горизонта.</p>
+        </div>
+
+        <div class="panorama-console">
+          <div class="floor-controller">
+            <div class="floor-header">
+              <label for="floor-slider" class="control-label">Отметка этажа</label>
+              <div class="floor-readout" aria-live="polite">
+                <span class="floor-number" id="floor-number">Этаж 8 из 14</span>
+                <span class="floor-elevation" id="floor-elevation">Отметка +28 м</span>
+              </div>
+            </div>
+
+            <div class="slider-track-wrap">
+              <input type="range" id="floor-slider" class="floor-slider" min="2" max="14" step="1" value="8" aria-label="Выбор этажа от 2 до 14" aria-valuemin="2" aria-valuemax="14" aria-valuenow="8">
+              <div class="slider-scale" aria-hidden="true">
+                <span>2 этаж</span>
+                <span>8 этаж</span>
+                <span>14 этаж</span>
+              </div>
+            </div>
+
+            <p class="floor-caption" id="floor-caption" aria-live="polite">Средний горизонт: открытая линия ландшафта и глубокое дневное освещение гостиных.</p>
+          </div>
+
+          <div class="engineering-grid" aria-label="Инженерные характеристики">
+            <div class="eng-item">
+              <span class="eng-value">44 дБ</span>
+              <span class="eng-label">Акустика стен и стёкол</span>
+              <p class="eng-note">трёхкамерный архитектурный стеклопакет с триплексом</p>
+            </div>
+            <div class="eng-item">
+              <span class="eng-value">HEPA H13</span>
+              <span class="eng-label">Приточная вентиляция</span>
+              <p class="eng-note">индивидуальная очистка и увлажнение воздуха в каждой резиденции</p>
+            </div>
+            <div class="eng-item">
+              <span class="eng-value">до 9 часов</span>
+              <span class="eng-label">Инсоляция гостиных</span>
+              <p class="eng-note">угловая ориентация консолей на восток, юг и запад</p>
+            </div>
+            <div class="eng-item">
+              <span class="eng-value">Травертин</span>
+              <span class="eng-label">Фасадный материал</span>
+              <p class="eng-note">натуральный камень тёплого тона на скрытой алюминиевой подсистеме</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Сцена 4: Закрытый показ (Форма и футер) -->
+    <section class="scene scene-show" id="show" data-scene-id="show" aria-labelledby="show-title">
+      <div class="container show-layout">
+        <div class="show-card-wrap">
+          <div class="show-card">
+            <h2 class="section-title" id="show-title">Приватная презентация проекта</h2>
+            <p class="show-lead">Оставьте контакты, чтобы получить архитектурный альбом и согласовать время личного знакомства с макетом и планировками.</p>
+
+            <form class="show-form" id="show-form" novalidate>
+              <div class="field-group">
+                <label for="visitor-name" class="field-label">Ваше имя</label>
+                <input type="text" id="visitor-name" name="name" class="field-input" placeholder="Александр Соколов" autocomplete="name" required>
+              </div>
+
+              <div class="field-group">
+                <label for="visitor-contact" class="field-label">Телефон или Telegram</label>
+                <input type="text" id="visitor-contact" name="contact" class="field-input" placeholder="+7 (900) 000-00-00 или @username" autocomplete="tel" required>
+              </div>
+
+              <fieldset class="field-group interest-fieldset">
+                <legend class="field-label">Формат интереса</legend>
+                <div class="interest-options" role="radiogroup" aria-label="Формат интереса">
+                  <button type="button" class="interest-btn is-active" role="radio" aria-checked="true" data-interest="Жилые резиденции">Жилые резиденции</button>
+                  <button type="button" class="interest-btn" role="radio" aria-checked="false" data-interest="Пентхаус">Пентхаус</button>
+                  <button type="button" class="interest-btn" role="radio" aria-checked="false" data-interest="Архитектурный альбом">Архитектурный альбом</button>
+                </div>
+              </fieldset>
+
+              <button type="submit" class="btn-primary btn-submit" id="show-submit">Запросить приватный показ</button>
+
+              <p class="form-feedback form-error" id="form-error" role="alert" hidden></p>
+              <p class="form-feedback form-success" id="form-success" role="status" hidden></p>
+            </form>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span class="footer-brand">АТЛАНТ</span>
+          <span class="footer-note">Клубная архитектура. Демонстрационный проект.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
