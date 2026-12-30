@@ -6,6 +6,7 @@
   <title>КВАРЦ: архитектурный свет из литого оптического стекла и анодированного алюминия</title>
   <meta name="description" content="Российское ателье фасадного и интерьерного света. Светильники с IP67, CRI 97 и управлением 2700K, 3500K, 4800K для архитектурных бюро и девелоперов.">
   <meta name="theme-color" content="#090A0D">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Forum&family=Onest:wght@400;500&display=swap" rel="stylesheet">
@@ -97,11 +98,10 @@
             </a>
 
             <div class="hero-spectrum" role="group" aria-label="Быстрый выбор цветовой температуры">
-              <span class="filament-indicator" aria-hidden="true"></span>
               <div class="spectrum-track" data-kelvin-group="hero">
-                <button type="button" class="spectrum-btn mono" data-kelvin-set="2700" aria-pressed="false">2700K</button>
-                <button type="button" class="spectrum-btn mono is-active" data-kelvin-set="3500" aria-pressed="true">3500K</button>
-                <button type="button" class="spectrum-btn mono" data-kelvin-set="4800" aria-pressed="false">4800K</button>
+                <button type="button" class="spectrum-btn tnum" data-kelvin-set="2700" aria-pressed="false">2700K</button>
+                <button type="button" class="spectrum-btn tnum is-active" data-kelvin-set="3500" aria-pressed="true">3500K</button>
+                <button type="button" class="spectrum-btn tnum" data-kelvin-set="4800" aria-pressed="false">4800K</button>
               </div>
             </div>
           </div>
@@ -111,8 +111,10 @@
 
         <div class="hero-footer-cue reveal-hero">
           <a href="#anatomy" class="scroll-cue" data-scroll-to="#anatomy">
-            <span class="scroll-cue-line" aria-hidden="true"></span>
             <span>Конструкция и свет</span>
+            <svg class="scroll-cue-arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3.25V12.25M8 12.25L4.25 8.5M8 12.25L11.75 8.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
           </a>
         </div>
       </div>
@@ -289,7 +291,6 @@
                 aria-controls="anatomy-panel"
                 data-node="lens"
               >
-                <span class="node-tab-index mono">01</span>
                 <span class="node-tab-name">Оптическая линза</span>
               </button>
               <button
@@ -301,7 +302,6 @@
                 aria-controls="anatomy-panel"
                 data-node="heatsink"
               >
-                <span class="node-tab-index mono">02</span>
                 <span class="node-tab-name">Радиатор</span>
               </button>
               <button
@@ -313,7 +313,6 @@
                 aria-controls="anatomy-panel"
                 data-node="driver"
               >
-                <span class="node-tab-index mono">03</span>
                 <span class="node-tab-name">Драйвер</span>
               </button>
               <button
@@ -325,7 +324,6 @@
                 aria-controls="anatomy-panel"
                 data-node="mount"
               >
-                <span class="node-tab-index mono">04</span>
                 <span class="node-tab-name">Крепление</span>
               </button>
             </div>
@@ -345,19 +343,19 @@
               <dl class="node-specs" id="node-specs">
                 <div class="spec-row">
                   <dt>Материал</dt>
-                  <dd class="mono">Боросиликатное стекло 18 мм</dd>
+                  <dd class="tnum">Боросиликатное стекло 18 мм</dd>
                 </div>
                 <div class="spec-row">
                   <dt>Светопропускание</dt>
-                  <dd class="mono">94%</dd>
+                  <dd class="tnum">94%</dd>
                 </div>
                 <div class="spec-row">
                   <dt>Угол раскрытия</dt>
-                  <dd class="mono">12° / 24° / 40°</dd>
+                  <dd class="tnum">12° / 24° / 40°</dd>
                 </div>
                 <div class="spec-row">
                   <dt>Цветопередача</dt>
-                  <dd class="mono">CRI 97</dd>
+                  <dd class="tnum">CRI 97</dd>
                 </div>
               </dl>
             </div>
@@ -390,15 +388,15 @@
             <div class="kelvin-segmented" role="radiogroup" aria-label="Цветовая температура">
               <div class="kelvin-thumb" id="kelvin-thumb" aria-hidden="true"></div>
               <button type="button" class="kelvin-option" role="radio" aria-checked="false" data-kelvin-set="2700">
-                <span class="kelvin-val mono">2700K</span>
+                <span class="kelvin-val tnum">2700K</span>
                 <span class="kelvin-caption">Тёплый камерный</span>
               </button>
               <button type="button" class="kelvin-option is-active" role="radio" aria-checked="true" data-kelvin-set="3500">
-                <span class="kelvin-val mono">3500K</span>
+                <span class="kelvin-val tnum">3500K</span>
                 <span class="kelvin-caption">Нейтральный архитектурный</span>
               </button>
               <button type="button" class="kelvin-option" role="radio" aria-checked="false" data-kelvin-set="4800">
-                <span class="kelvin-val mono">4800K</span>
+                <span class="kelvin-val tnum">4800K</span>
                 <span class="kelvin-caption">Холодный экспозиционный</span>
               </button>
             </div>
@@ -412,7 +410,7 @@
           <div class="control-block">
             <div class="control-header">
               <label class="control-label" for="intensity-slider">Интенсивность потока</label>
-              <output class="intensity-output mono" id="intensity-output" for="intensity-slider">75%</output>
+              <output class="intensity-output tnum" id="intensity-output" for="intensity-slider">75%</output>
             </div>
 
             <div class="slider-wrap">
@@ -426,7 +424,7 @@
                 value="75"
                 aria-label="Интенсивность светового потока в процентах"
               >
-              <div class="slider-scale mono" aria-hidden="true">
+              <div class="slider-scale tnum" aria-hidden="true">
                 <span>10%</span>
                 <span>50%</span>
                 <span>100%</span>
@@ -439,24 +437,24 @@
             <dl class="telemetry-grid">
               <div class="telemetry-item">
                 <dt>Цветовая температура</dt>
-                <dd class="mono" id="metric-kelvin">3500K</dd>
+                <dd class="tnum" id="metric-kelvin">3500K</dd>
               </div>
               <div class="telemetry-item">
                 <dt>Световой поток</dt>
-                <dd class="mono" id="metric-lumens">1 800 лм</dd>
+                <dd class="tnum" id="metric-lumens">1 800 лм</dd>
               </div>
               <div class="telemetry-item">
                 <dt>Индекс цветопередачи</dt>
-                <dd class="mono">CRI 97 (R9 &gt; 90)</dd>
+                <dd class="tnum">CRI 97 (R9 &gt; 90)</dd>
               </div>
               <div class="telemetry-item">
                 <dt>Показатель преломления</dt>
-                <dd class="mono">IOR 1.52, боросиликат</dd>
+                <dd class="tnum">IOR 1.52, боросиликат</dd>
               </div>
             </dl>
 
             <div class="polar-box" aria-label="Полярная кривая силы света КСС">
-              <div class="polar-title mono">КСС 360°</div>
+              <div class="polar-title tnum">КСС 360°</div>
               <svg class="polar-svg" viewBox="0 0 180 160" aria-hidden="true">
                 <g stroke="#252A35" stroke-width="0.85" fill="none">
                   <circle cx="90" cy="24" r="32"/>
@@ -520,11 +518,10 @@
             aria-pressed="true"
           >
             <div class="scenario-col-title">
-              <span class="scenario-num mono">01</span>
               <h3 class="scenario-name">Фасады</h3>
             </div>
             <div class="scenario-col-body">
-              <div class="scenario-specs mono">
+              <div class="scenario-specs tnum">
                 <span>IP67</span>
                 <span>IK09</span>
                 <span>от -40 °C до +50 °C</span>
@@ -534,7 +531,7 @@
                 Узколучевая оптика 12° скользит по кладке и рельефу без засветки окон. Герметичный корпус выдерживает перепады температур и зимние реагенты.
               </p>
             </div>
-            <div class="scenario-col-action mono" aria-hidden="true">
+            <div class="scenario-col-action tnum" aria-hidden="true">
               <span>Спектр 3500K</span>
               <svg class="icon-18" viewBox="0 0 24 24" fill="none">
                 <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -551,11 +548,10 @@
             aria-pressed="false"
           >
             <div class="scenario-col-title">
-              <span class="scenario-num mono">02</span>
               <h3 class="scenario-name">Галереи</h3>
             </div>
             <div class="scenario-col-body">
-              <div class="scenario-specs mono">
+              <div class="scenario-specs tnum">
                 <span>CRI 97</span>
                 <span>пульсация &lt; 0,5%</span>
                 <span>DALI-2</span>
@@ -565,7 +561,7 @@
                 Точная цветопередача без провала в красном спектре и без лишних бликов на стекле экспонатов. Плавное переключение сцен под каждую выставку.
               </p>
             </div>
-            <div class="scenario-col-action mono" aria-hidden="true">
+            <div class="scenario-col-action tnum" aria-hidden="true">
               <span>Спектр 4800K</span>
               <svg class="icon-18" viewBox="0 0 24 24" fill="none">
                 <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -582,11 +578,10 @@
             aria-pressed="false"
           >
             <div class="scenario-col-title">
-              <span class="scenario-num mono">03</span>
               <h3 class="scenario-name">Резиденции</h3>
             </div>
             <div class="scenario-col-body">
-              <div class="scenario-specs mono">
+              <div class="scenario-specs tnum">
                 <span>CRI 97</span>
                 <span>диммирование 0,1%</span>
                 <span>пассивный отвод тепла</span>
@@ -596,7 +591,7 @@
                 Толстое литое стекло убирает прямой слепящий источник, оставляя ровный отражённый свет на стенах и дереве. Бесшумная работа в жилых зонах.
               </p>
             </div>
-            <div class="scenario-col-action mono" aria-hidden="true">
+            <div class="scenario-col-action tnum" aria-hidden="true">
               <span>Спектр 2700K</span>
               <svg class="icon-18" viewBox="0 0 24 24" fill="none">
                 <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -621,15 +616,15 @@
           <dl class="spec-terms">
             <div class="term-item">
               <dt>Бюджет проектов</dt>
-              <dd class="mono">2-15 млн ₽</dd>
+              <dd class="tnum">2-15 млн ₽</dd>
             </div>
             <div class="term-item">
               <dt>Файлы архитектору</dt>
-              <dd class="mono">IES, LDT, DWG</dd>
+              <dd class="tnum">IES, LDT, DWG</dd>
             </div>
             <div class="term-item">
               <dt>Управление</dt>
-              <dd class="mono">DALI-2, DMX512, 0-10V</dd>
+              <dd class="tnum">DALI-2, DMX512, 0-10V</dd>
             </div>
           </dl>
 

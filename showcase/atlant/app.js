@@ -372,33 +372,66 @@ async function initApp() {
   // =========================================================================
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lenis = new Lenis({
-    duration: prefersReduced ? 0.01 : 1.15,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    lerp: prefersReduced ? 1 : 0.08,
     orientation: 'vertical',
-    smoothWheel: !prefersReduced
+    smoothWheel: !prefersReduced,
+    wheelMultiplier: 0.9,
+    syncTouch: false
   });
 
-  function computeScrollProgressFromWindow() {
+  function getSectionScrollAnchors() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    return clamp01(window.scrollY / maxScroll);
+    const tiersEl = document.getElementById('tiers');
+    const panoEl = document.getElementById('panorama');
+    const showEl = document.getElementById('show');
+    const tiersP = tiersEl
+      ? clamp01((tiersEl.offsetTop + Math.max(0, (tiersEl.offsetHeight - window.innerHeight) * 0.5)) / maxScroll)
+      : 0.36;
+    const panoP = panoEl ? clamp01(panoEl.offsetTop / maxScroll) : 0.70;
+    const showP = showEl ? clamp01(showEl.offsetTop / maxScroll) : 1.0;
+    return { heroP: 0.0, tiersP, panoP, showP };
+  }
+
+  let sectionAnchors = getSectionScrollAnchors();
+
+  function computeScrollProgressFromWindow(explicitScrollY = null) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const y =
+      typeof explicitScrollY === 'number'
+        ? explicitScrollY
+        : typeof lenis.scroll === 'number'
+          ? lenis.scroll
+          : window.scrollY;
+    return clamp01(y / maxScroll);
   }
 
   function updateSceneByProgress(p) {
-    if (p < 0.22) setActiveScene('hero');
-    else if (p < 0.56) setActiveScene('tiers');
-    else if (p < 0.84) setActiveScene('panorama');
+    const a = sectionAnchors;
+    const m12 = (a.heroP + a.tiersP) * 0.5;
+    const m23 = (a.tiersP + a.panoP) * 0.5;
+    const m34 = (a.panoP + a.showP) * 0.5;
+    if (p < m12) setActiveScene('hero');
+    else if (p < m23) setActiveScene('tiers');
+    else if (p < m34) setActiveScene('panorama');
     else setActiveScene('show');
   }
 
-  lenis.on('scroll', () => {
+  function syncLiveScroll(explicitScrollY = null) {
+    if (appState.rafPaused) return;
+    const p = computeScrollProgressFromWindow(explicitScrollY);
+    appState.scrollProgress = p;
+    scene3d.setScrollProgress(p, false);
+    updateSceneByProgress(p);
+  }
+
+  lenis.on('scroll', (e) => {
     ScrollTrigger.update();
-    if (!appState.rafPaused) {
-      const p = computeScrollProgressFromWindow();
-      appState.scrollProgress = p;
-      scene3d.setScrollProgress(p, false);
-      updateSceneByProgress(p);
-    }
+    syncLiveScroll(typeof e?.scroll === 'number' ? e.scroll : null);
   });
+
+  window.addEventListener('scroll', () => {
+    if (prefersReduced) syncLiveScroll(window.scrollY);
+  }, { passive: true });
 
   // Anchor navigation via Lenis
   document.querySelectorAll('[data-scroll-to]').forEach((anchor) => {
@@ -511,8 +544,10 @@ async function initApp() {
 
   // Resize handler
   window.addEventListener('resize', () => {
+    sectionAnchors = getSectionScrollAnchors();
     scene3d.resize();
     ScrollTrigger.refresh();
+    syncLiveScroll();
   });
 
   // Cleanup WebGL on unload
@@ -532,10 +567,12 @@ async function initApp() {
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
     lenis.raf(now);
+    syncLiveScroll(typeof lenis.scroll === 'number' ? lenis.scroll : null);
     scene3d.step(dt);
     rafId = window.requestAnimationFrame(tick);
   }
 
+  syncLiveScroll(window.scrollY);
   rafId = window.requestAnimationFrame(tick);
 
   // =========================================================================
@@ -572,26 +609,14 @@ async function initApp() {
     }
   }
 
-  function getSectionScrollAnchors() {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const tiersEl = document.getElementById('tiers');
-    const panoEl = document.getElementById('panorama');
-    const showEl = document.getElementById('show');
-    const tiersP = tiersEl
-      ? clamp01((tiersEl.offsetTop + Math.max(0, (tiersEl.offsetHeight - window.innerHeight) * 0.5)) / maxScroll)
-      : 0.36;
-    const panoP = panoEl ? clamp01(panoEl.offsetTop / maxScroll) : 0.70;
-    const showP = showEl ? clamp01(showEl.offsetTop / maxScroll) : 1.0;
-    return { heroP: 0.0, tiersP, panoP, showP };
-  }
-
   // Deterministic 11.0s storyboard matching CLIENT_DESIGN.md Section 7
   function runDemoTimeline(timeSec) {
     const t = Math.max(0, Math.min(DURATION_SEC, Number(timeSec) || 0));
     appState.captureTimelineActive = true;
     htmlEl.classList.add('is-capture-mode');
 
-    const { tiersP, panoP, showP } = getSectionScrollAnchors();
+    sectionAnchors = getSectionScrollAnchors();
+    const { tiersP, panoP, showP } = sectionAnchors;
 
     // 1. Scroll progress curve calibrated to exact section offsets (0.0 .. 11.0s)
     // Every state change is synced with a visible cursor click or drag in video capture!

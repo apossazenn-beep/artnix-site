@@ -147,11 +147,14 @@ function initEmbedMode(embedMode) {
 }
 
 async function initFullApp() {
-  const [{ default: gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([
+  const [gsapMod, stMod, lenisMod] = await Promise.all([
     import('gsap'),
     import('gsap/ScrollTrigger'),
     import('lenis')
   ]);
+  const gsap = gsapMod.default || gsapMod;
+  const ScrollTrigger = stMod.ScrollTrigger || stMod.default;
+  const Lenis = lenisMod.default || lenisMod;
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -658,30 +661,41 @@ if (pilotForm) {
 }
 
 /* Lenis + ScrollTrigger синхронизация */
-const lenis = new Lenis({
-  lerp: isReducedMotion ? 1 : 0.08,
-  smoothWheel: !isReducedMotion,
-  wheelMultiplier: 0.95
-});
+const lenis = !isReducedMotion
+  ? new Lenis({
+      lerp: 0.075,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      syncTouch: false
+    })
+  : null;
 
-function syncScrollFromDom() {
+function syncScrollFromDom(explicitScrollY = null) {
   const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const progress = clamp(window.scrollY / maxScroll, 0, 1);
+  const currentScroll =
+    typeof explicitScrollY === 'number'
+      ? explicitScrollY
+      : lenis && typeof lenis.scroll === 'number'
+        ? lenis.scroll
+        : window.scrollY;
+  const progress = clamp(currentScroll / maxScroll, 0, 1);
   state.scrollProgress = progress;
   scene3d.setScrollProgress(progress);
   setActiveNavScene(resolveSceneByProgress(progress));
 }
 
-lenis.on('scroll', () => {
-  if (!state.rafPaused) {
-    ScrollTrigger.update();
-    syncScrollFromDom();
-  }
-});
+if (lenis) {
+  lenis.on('scroll', (e) => {
+    if (!state.rafPaused) {
+      ScrollTrigger.update();
+      syncScrollFromDom(typeof e?.scroll === 'number' ? e.scroll : lenis.scroll);
+    }
+  });
+}
 
 window.addEventListener('scroll', () => {
-  if (!state.rafPaused) {
-    syncScrollFromDom();
+  if (!state.rafPaused && (!lenis || isReducedMotion)) {
+    syncScrollFromDom(window.scrollY);
   }
 }, { passive: true });
 
@@ -694,9 +708,9 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     if (!target) return;
     event.preventDefault();
     setMobileMenu(false);
-    if (state.rafPaused || isReducedMotion) {
+    if (state.rafPaused || isReducedMotion || !lenis) {
       target.scrollIntoView({ behavior: 'auto' });
-      syncScrollFromDom();
+      syncScrollFromDom(window.scrollY);
       if (state.rafPaused) scene3d.snapToTargets();
     } else {
       lenis.scrollTo(target, { offset: 0, duration: 1.05 });
@@ -737,7 +751,7 @@ reducedMotionQuery.addEventListener('change', (event) => {
 
 window.addEventListener('beforeunload', () => {
   if (state.rafId) cancelAnimationFrame(state.rafId);
-  lenis.destroy();
+  if (lenis) lenis.destroy();
   scene3d.dispose();
 });
 
@@ -849,7 +863,7 @@ window.__FLAGSHIP_CAPTURE__ = {
       cancelAnimationFrame(state.rafId);
       state.rafId = null;
     }
-    lenis.stop();
+    if (lenis) lenis.stop();
   },
 
   resumeRaf() {
@@ -858,7 +872,7 @@ window.__FLAGSHIP_CAPTURE__ = {
     state.lastDemoTime = null;
     state.demoJustRendered = false;
     state.lastFrameTs = performance.now();
-    lenis.start();
+    if (lenis) lenis.start();
     startRafLoop();
   },
 
@@ -950,7 +964,10 @@ function tick(now) {
   state.lastFrameTs = now;
   const dt = clamp(rawDt, 0.001, 0.05);
 
-  lenis.raf(now);
+  if (lenis && !isReducedMotion) {
+    lenis.raf(now);
+    syncScrollFromDom(lenis.scroll);
+  }
   scene3d.renderStep(dt);
 
   state.rafId = requestAnimationFrame(tick);

@@ -96,18 +96,36 @@ function fallbackCopy(text, onSuccess) {
 }
 
 // ============================================================================
-// Strict GPU Budget Dispatcher (Hero 3D vs 60fps Video vs Lab 3D)
+// Strict GPU Budget Dispatcher (Hero Video Loop vs 60fps Video vs Lazy Lab 3D)
 // Ensures at most 1 heavy GPU consumer runs at any moment (8 GB RAM / GTX 1650)
 // ============================================================================
 function createGpuDispatcher(cleanups, reducedMotion) {
+  const heroVideo = document.querySelector(".case-hero__video");
   const heroFrame = document.querySelector("iframe[data-live3d-hero]");
   const labFrame = document.querySelector("iframe[data-live3d-lab]");
-  const heroSection = heroFrame ? heroFrame.closest(".case-hero") : null;
+  const heroSection = (heroVideo && heroVideo.closest(".case-hero")) || (heroFrame && heroFrame.closest(".case-hero")) || null;
   const labSection = labFrame ? (labFrame.closest("#case-lab") || labFrame.closest(".case-mini-lab")) : null;
   const autoVideo = document.querySelector("video[data-auto-video]");
 
   if (autoVideo) {
     autoVideo.preload = "auto";
+  }
+
+  if (heroVideo) {
+    const revealHeroVideo = () => heroVideo.classList.add("is-ready");
+    if (heroVideo.readyState >= 2) {
+      revealHeroVideo();
+    } else {
+      heroVideo.addEventListener("loadeddata", revealHeroVideo, { once: true });
+      heroVideo.addEventListener("playing", revealHeroVideo, { once: true });
+      cleanups.push(() => {
+        heroVideo.removeEventListener("loadeddata", revealHeroVideo);
+        heroVideo.removeEventListener("playing", revealHeroVideo);
+      });
+    }
+    if (reducedMotion) {
+      heroVideo.pause();
+    }
   }
 
   const state = {
@@ -131,7 +149,17 @@ function createGpuDispatcher(cleanups, reducedMotion) {
     labFrame.setAttribute("src", dataSrc);
   }
 
+  function setHeroVideoPlaying(shouldPlay) {
+    if (!heroVideo) return;
+    if (!shouldPlay || reducedMotion) {
+      if (!heroVideo.paused) heroVideo.pause();
+    } else if (heroVideo.paused) {
+      heroVideo.play().catch(() => {});
+    }
+  }
+
   function setHeroPaused(paused) {
+    setHeroVideoPlaying(!paused);
     if (!heroFrame || !state.heroReady) return;
     if (state.heroPaused === paused) return;
     state.heroPaused = paused;
@@ -149,6 +177,7 @@ function createGpuDispatcher(cleanups, reducedMotion) {
     if (document.hidden) {
       setHeroPaused(true);
       setLabPaused(true);
+      if (autoVideo && !autoVideo.paused) autoVideo.pause();
       return;
     }
 
@@ -160,6 +189,10 @@ function createGpuDispatcher(cleanups, reducedMotion) {
         autoVideo.play().catch(() => {});
       }
       return;
+    }
+
+    if (autoVideo && !autoVideo.paused) {
+      autoVideo.pause();
     }
 
     if (state.labVisible) {
@@ -250,7 +283,7 @@ function createGpuDispatcher(cleanups, reducedMotion) {
           state.videoVisible = entries.some((e) => e.isIntersecting);
           syncBudget();
         },
-        { threshold: 0.25 }
+        { threshold: 0.15 }
       );
       vidObs.observe(vidTarget);
       cleanups.push(() => vidObs.disconnect());
@@ -264,7 +297,7 @@ function createGpuDispatcher(cleanups, reducedMotion) {
             labMountObs.disconnect();
           }
         },
-        { rootMargin: "360px 0px", threshold: 0.01 }
+        { rootMargin: "250px 0px", threshold: 0.01 }
       );
       labMountObs.observe(labSection);
       cleanups.push(() => labMountObs.disconnect());
@@ -645,6 +678,64 @@ function initAtlantLab(root, dispatcher, cleanups) {
 }
 
 // ============================================================================
+// 4. HOME PAGE 3D STAGE CAROUSEL VIDEO GUARD (1 active decoder max)
+// ============================================================================
+function initStageDeckVideoGuard(cleanups, reducedMotion) {
+  const deck = document.querySelector(".stage3d-deck");
+  if (!deck) return;
+
+  const track = deck.closest("[data-stage-track]") || deck;
+  const cards = Array.from(deck.querySelectorAll(".stage3d-card"));
+  const mobileList = document.querySelector(".gallery-mobile-list");
+  let trackVisible = true;
+
+  function syncDeckVideos() {
+    const canPlay = trackVisible && !document.hidden && !reducedMotion;
+    cards.forEach((card) => {
+      const v = card.querySelector("video");
+      if (!v) return;
+      if (canPlay && card.classList.contains("is-center")) {
+        if (v.preload === "none") v.preload = "metadata";
+        if (v.paused) v.play().catch(() => {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+
+    if (mobileList && window.getComputedStyle(mobileList).display === "none") {
+      mobileList.querySelectorAll("video").forEach((v) => {
+        if (!v.paused) v.pause();
+      });
+    }
+  }
+
+  if (typeof MutationObserver !== "undefined") {
+    const mo = new MutationObserver(syncDeckVideos);
+    cards.forEach((card) => {
+      mo.observe(card, { attributes: true, attributeFilter: ["class"] });
+    });
+    cleanups.push(() => mo.disconnect());
+  }
+
+  if (typeof IntersectionObserver !== "undefined") {
+    const io = new IntersectionObserver(
+      (entries) => {
+        trackVisible = entries.some((e) => e.isIntersecting);
+        syncDeckVideos();
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(track);
+    cleanups.push(() => io.disconnect());
+  }
+
+  document.addEventListener("visibilitychange", syncDeckVideos);
+  cleanups.push(() => document.removeEventListener("visibilitychange", syncDeckVideos));
+
+  syncDeckVideos();
+}
+
+// ============================================================================
 // Bootstrapper for direct load + Astro View Transitions (ClientRouter)
 // ============================================================================
 function initAllCaseLabs() {
@@ -654,9 +745,11 @@ function initAllCaseLabs() {
   const kv = document.querySelector("[data-kvarts-lab]");
   const atl = document.querySelector("[data-atlant-lab]");
   const hasHero3d = Boolean(document.querySelector("iframe[data-live3d-hero]"));
+  const hasHeroVideo = Boolean(document.querySelector(".case-hero__video"));
+  const hasStageDeck = Boolean(document.querySelector(".stage3d-deck"));
   const hasCopy = Boolean(document.querySelector("[data-copy-url]"));
 
-  if (!orb && !kv && !atl && !hasHero3d && !hasCopy) return;
+  if (!orb && !kv && !atl && !hasHero3d && !hasHeroVideo && !hasStageDeck && !hasCopy) return;
 
   const cleanups = [];
   const reducedMotion = Boolean(
@@ -664,11 +757,14 @@ function initAllCaseLabs() {
   );
 
   initCopyButtons(cleanups);
+  initStageDeckVideoGuard(cleanups, reducedMotion);
 
-  const dispatcher = createGpuDispatcher(cleanups, reducedMotion);
-  if (orb) initOrbitaLab(orb, dispatcher, cleanups);
-  if (kv) initKvartsLab(kv, dispatcher, cleanups);
-  if (atl) initAtlantLab(atl, dispatcher, cleanups);
+  if (orb || kv || atl || hasHero3d || hasHeroVideo) {
+    const dispatcher = createGpuDispatcher(cleanups, reducedMotion);
+    if (orb) initOrbitaLab(orb, dispatcher, cleanups);
+    if (kv) initKvartsLab(kv, dispatcher, cleanups);
+    if (atl) initAtlantLab(atl, dispatcher, cleanups);
+  }
 
   window[LAB_KEY] = () => {
     cleanups.forEach((fn) => {

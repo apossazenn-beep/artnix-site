@@ -571,7 +571,7 @@ export class OrbitaScene3D {
     const height = window.innerHeight || 900;
     const isMobile = width <= 768;
 
-    const maxDpr = this.embedMode ? 1.5 : (isMobile ? 1.75 : 2);
+    const maxDpr = this.embedMode === 'lab' ? 1 : (this.embedMode ? 1.25 : (isMobile ? 1.75 : 2));
     this.dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(width, height, false);
@@ -1214,7 +1214,7 @@ export class OrbitaScene3D {
     const h = Math.max(height || window.innerHeight || 900, 1);
     const isMobile = w <= 768;
 
-    const maxDpr = this.embedMode ? 1.5 : (isMobile ? 1.75 : 2);
+    const maxDpr = this.embedMode === 'lab' ? 1 : (this.embedMode ? 1.25 : (isMobile ? 1.75 : 2));
     this.dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);

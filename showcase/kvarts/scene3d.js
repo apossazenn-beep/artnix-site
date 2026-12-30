@@ -174,7 +174,7 @@ export function createKvartsScene(canvas, options = {}) {
   const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-  const getCappedDpr = () => Math.min(window.devicePixelRatio || 1, embedMode ? 1.5 : (isMobile() ? 1.5 : 2));
+  const getCappedDpr = () => Math.min(window.devicePixelRatio || 1, embedMode === 'lab' ? 1 : (embedMode ? 1.25 : (isMobile() ? 1.5 : 2)));
 
   renderer.setPixelRatio(getCappedDpr());
   renderer.setSize(window.innerWidth, window.innerHeight, false);

@@ -1393,7 +1393,7 @@ export function createAtlantScene(canvas, options = {}) {
     const heroPose = computeFramedPose(
       new THREE.Vector3(23.8, 10.6, 32.6),
       new THREE.Vector3(0.0, 9.6, 0.0),
-      -6.6,
+      -7.2,
       isMobile,
       isTablet
     );
@@ -1404,7 +1404,7 @@ export function createAtlantScene(canvas, options = {}) {
     const tiersPose = computeFramedPose(
       new THREE.Vector3(-27.2, 12.6 + (focusY - 11.4) * 0.18, 45.8),
       new THREE.Vector3(0.0, focusY, 0.0),
-      8.8,
+      11.8,
       isMobile,
       isTablet
     );
@@ -1423,7 +1423,7 @@ export function createAtlantScene(canvas, options = {}) {
     const panoPose = computeFramedPose(
       panoPos,
       new THREE.Vector3(0.0, panoTargetY, 0.0),
-      -4.6,
+      -5.8,
       isMobile,
       isTablet
     );
@@ -1432,7 +1432,7 @@ export function createAtlantScene(canvas, options = {}) {
     const showPose = computeFramedPose(
       new THREE.Vector3(24.5, 10.6, 32.5),
       new THREE.Vector3(0.0, 10.2, 0.0),
-      7.0,
+      8.6,
       isMobile,
       isTablet
     );
@@ -1589,7 +1589,7 @@ export function createAtlantScene(canvas, options = {}) {
   function resize() {
     const w = window.innerWidth;
     const h = Math.max(1, window.innerHeight);
-    const maxDpr = embedMode ? 1.5 : (w <= 768 ? 1.5 : 2);
+    const maxDpr = embedMode === 'lab' ? 1 : (embedMode ? 1.25 : (w <= 768 ? 1.5 : 2));
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;

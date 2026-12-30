@@ -365,7 +365,7 @@ function selectAnatomyNode(nodeKey, options = {}) {
     nodeSpecsEl.innerHTML = data.specs
       .map(
         ([label, value]) =>
-          `<div class="spec-row"><dt>${label}</dt><dd class="mono">${value}</dd></div>`
+          `<div class="spec-row"><dt>${label}</dt><dd class="tnum">${value}</dd></div>`
       )
       .join('');
   }

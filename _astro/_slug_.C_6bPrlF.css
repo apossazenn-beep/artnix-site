@@ -1278,3 +1278,19 @@ hr { display: none !important; }
     font-size: clamp(30px, 8.2vw, 44px) !important;
   }
 }
+
+/* === ZERO-LAG SCROLL & GPU HYGIENE === */
+.film-grain {
+  display: none !important;
+}
+.v5-header:before,
+.stage3d-card__badge,
+.rich-case-world .case-meta-line span,
+.hero-morph__nav,
+.v5-btn--stage-all {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.case-grid-card {
+  contain: layout style;
+}
