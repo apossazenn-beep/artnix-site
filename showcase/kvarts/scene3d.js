@@ -154,6 +154,9 @@ function createPrismaticRingGeometry() {
 
 export function createKvartsScene(canvas, options = {}) {
   const reducedMotion = Boolean(options.reducedMotion);
+  const embedMode = options.embedMode === 'hero' || options.embedMode === 'lab' ? options.embedMode : null;
+  const onReady = typeof options.onReady === 'function' ? options.onReady : null;
+  let readyNotified = false;
   let renderer = null;
 
   try {
@@ -171,7 +174,7 @@ export function createKvartsScene(canvas, options = {}) {
   const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
   const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-  const getCappedDpr = () => Math.min(window.devicePixelRatio || 1, isMobile() ? 1.5 : 2);
+  const getCappedDpr = () => Math.min(window.devicePixelRatio || 1, embedMode ? 1.5 : (isMobile() ? 1.5 : 2));
 
   renderer.setPixelRatio(getCappedDpr());
   renderer.setSize(window.innerWidth, window.innerHeight, false);
@@ -452,6 +455,25 @@ export function createKvartsScene(canvas, options = {}) {
   cableMesh.frustumCulled = false;
   fixtureGroup.add(cableMesh);
 
+  let focusRing = null;
+  let focusRingMat = null;
+  if (embedMode === 'lab') {
+    const focusGeo = trackGeo(new THREE.TorusGeometry(0.74, 0.0085, 10, 72));
+    focusRingMat = trackMat(
+      new THREE.MeshBasicMaterial({
+        color: activeColor.clone(),
+        transparent: true,
+        opacity: 0.72,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      })
+    );
+    focusRing = new THREE.Mesh(focusGeo, focusRingMat);
+    focusRing.rotation.x = Math.PI / 2;
+    focusRing.position.y = NODE_FOCUS_Y.lens;
+    fixtureGroup.add(focusRing);
+  }
+
   // Studio Lights
   const keyLight = new THREE.DirectionalLight(0xfff5e6, 2.0);
   keyLight.position.set(4.6, 6.2, 5.5);
@@ -530,16 +552,72 @@ export function createKvartsScene(canvas, options = {}) {
     pointerX: 0,
     pointerY: 0,
 
+    // Embed lab controls
+    labExplodeTarget: 0,
+    dragYawTarget: 0,
+    dragYaw: 0,
+    dragPitchTarget: 0,
+    dragPitch: 0,
+    isDragging: false,
+
     spinAngle: 0,
   };
 
   let rafId = null;
   let isDisposed = false;
   let isPaused = false;
+  let externalPaused = false;
   const clock = new THREE.Clock();
 
   function computeTargetPose() {
     const mobile = isMobile();
+
+    if (embedMode === 'hero') {
+      if (mobile) {
+        return {
+          fixtureX: 0.0,
+          fixtureY: 1.05,
+          camZ: 9.7,
+          camY: 0.0,
+          lookAtX: 0.0,
+          lookAtY: 0.0,
+          explode: 0.0,
+          labLift: 0.08,
+          lightCenterX: 0.5,
+          lightCenterY: 0.62,
+        };
+      }
+      return {
+        fixtureX: 1.68,
+        fixtureY: -0.08,
+        camZ: 9.35,
+        camY: 0.04,
+        lookAtX: 0.14,
+        lookAtY: 0.0,
+        explode: 0.0,
+        labLift: 0.12,
+        lightCenterX: 0.72,
+        lightCenterY: 0.5,
+      };
+    }
+
+    if (embedMode === 'lab') {
+      const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      const exT = state.labExplodeTarget;
+      const baseZ = aspect < 0.95 ? 10.6 : 9.15;
+      return {
+        fixtureX: 0.0,
+        fixtureY: 0.0,
+        camZ: baseZ + exT * 1.65,
+        camY: state.nodeFocusYCurrent * 0.22,
+        lookAtX: 0.0,
+        lookAtY: state.nodeFocusYCurrent * 0.16,
+        explode: exT,
+        labLift: 0.55,
+        lightCenterX: 0.5,
+        lightCenterY: 0.5,
+      };
+    }
     const wA = state.anatomyWeight;
     const wP = state.photometryWeight;
     const wS = state.scenariosWeight;
@@ -599,6 +677,8 @@ export function createKvartsScene(canvas, options = {}) {
     state.nodeFocusYCurrent = damp(state.nodeFocusYCurrent, state.nodeFocusYTarget, 0.07, delta);
     state.pointerX = damp(state.pointerX, state.pointerXTarget, 0.065, delta);
     state.pointerY = damp(state.pointerY, state.pointerYTarget, 0.065, delta);
+    state.dragYaw = damp(state.dragYaw, state.dragYawTarget, 0.12, delta);
+    state.dragPitch = damp(state.dragPitch, state.dragPitchTarget, 0.12, delta);
 
     const colorFactor = 1 - Math.pow(1 - 0.075, Math.min(delta, 0.05) * 60);
     activeColor.lerp(targetColor, colorFactor);
@@ -614,24 +694,47 @@ export function createKvartsScene(canvas, options = {}) {
     state.labLiftCurrent = damp(state.labLiftCurrent, pose.labLift, 0.06, delta);
 
     if (!reducedMotion) {
-      state.spinAngle += delta * 0.2;
+      if (embedMode === 'hero') {
+        state.spinAngle += delta * 0.42;
+      } else if (embedMode === 'lab') {
+        if (!state.isDragging) state.spinAngle += delta * 0.34;
+      } else {
+        state.spinAngle += delta * 0.2;
+      }
     }
 
     // Apply transforms
     fixtureGroup.position.set(state.fixtureX, state.fixtureY, 0);
-    fixtureGroup.rotation.y = state.spinAngle + state.pointerX * 0.22;
-    fixtureGroup.rotation.x = state.pointerY * 0.07;
+    fixtureGroup.rotation.y = state.spinAngle + state.dragYaw + state.pointerX * 0.22;
+    fixtureGroup.rotation.x = state.dragPitch + state.pointerY * 0.07;
     fixtureGroup.rotation.z = -state.pointerX * 0.045;
 
-    // Explode the 3 prismatic refraction rings in Scene 2
+    // Explode the 3 prismatic refraction rings (and flanges in embed=lab)
     const ex = state.explodeCurrent;
     for (let i = 0; i < refractionRings.length; i++) {
       const ring = refractionRings[i];
       const dir = i === 0 ? 1 : i === 2 ? -1 : 0;
-      ring.position.y = ring.userData.baseY + dir * ex * 0.42;
-      const ringScale = 1.0 + ex * (i === 1 ? 0.14 : 0.09);
+      ring.position.y = ring.userData.baseY + dir * ex * (embedMode === 'lab' ? 0.56 : 0.42);
+      const ringScale = 1.0 + ex * (i === 1 ? 0.16 : 0.11);
       ring.scale.set(ringScale, 1.0, ringScale);
       ring.rotation.y = ex * (i === 1 ? -0.4 : 0.35 * dir);
+    }
+
+    if (embedMode === 'lab') {
+      const flangeLift = ex * 0.52;
+      topFlange.position.y = 2.13 + flangeLift;
+      topCollar.position.y = 2.14 + flangeLift;
+      bottomFlange.position.y = -2.13 - flangeLift;
+      bottomCollar.position.y = -2.14 - flangeLift;
+      cableMesh.position.y = 2.57 + 3.6 + flangeLift;
+
+      if (focusRing && focusRingMat) {
+        const nodeShift = state.activeNode === 'lens' ? 0 : flangeLift * 0.85;
+        focusRing.position.y = damp(focusRing.position.y, state.nodeFocusYCurrent + nodeShift, 0.1, delta);
+        focusRingMat.color.copy(activeColor);
+        const pulse = 0.56 + 0.24 * Math.sin(clock.elapsedTime * 3.0);
+        focusRingMat.opacity = pulse;
+      }
     }
 
     // Apply real-time Kelvin & intensity optics
@@ -670,10 +773,14 @@ export function createKvartsScene(canvas, options = {}) {
     }
 
     composer.render();
+    if (!readyNotified && onReady) {
+      readyNotified = true;
+      onReady();
+    }
   }
 
   function tick() {
-    if (isDisposed || isPaused) return;
+    if (isDisposed || isPaused || externalPaused) return;
     const delta = Math.min(clock.getDelta(), 0.1);
     stepFrame(delta);
     rafId = requestAnimationFrame(tick);
@@ -715,7 +822,7 @@ export function createKvartsScene(canvas, options = {}) {
     } else if (!isDisposed) {
       isPaused = false;
       clock.getDelta();
-      if (!reducedMotion && rafId === null) {
+      if (!reducedMotion && !externalPaused && rafId === null) {
         rafId = requestAnimationFrame(tick);
       }
     }
@@ -727,12 +834,25 @@ export function createKvartsScene(canvas, options = {}) {
     document.body.classList.add('no-webgl');
   }
 
-  if (!isCoarsePointer && !reducedMotion) {
+  if (!embedMode && !isCoarsePointer && !reducedMotion) {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
   }
   window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', onVisibilityChange);
   canvas.addEventListener('webglcontextlost', onContextLost);
+
+  // Snap initial pose cleanly for embed modes before first render
+  if (embedMode) {
+    const p0 = computeTargetPose();
+    state.fixtureX = p0.fixtureX;
+    state.fixtureY = p0.fixtureY;
+    state.camZ = p0.camZ;
+    state.camY = p0.camY;
+    state.lookAtX = p0.lookAtX;
+    state.lookAtY = p0.lookAtY;
+    state.labLiftCurrent = p0.labLift;
+    wallUniforms.uLightCenter.value.set(p0.lightCenterX, p0.lightCenterY);
+  }
 
   // Initial render
   if (reducedMotion) {
@@ -849,6 +969,43 @@ export function createKvartsScene(canvas, options = {}) {
       state.scenariosWeight = weights.scenarios ?? state.scenariosWeight;
       state.specWeight = weights.specification ?? state.specWeight;
     },
+    setPaused(paused) {
+      const next = Boolean(paused);
+      if (next === externalPaused) return;
+      externalPaused = next;
+      if (externalPaused) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (!isDisposed && !isPaused && !document.hidden) {
+        clock.getDelta();
+        if (!reducedMotion && rafId === null) {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+    },
+    setPointer(nx, ny) {
+      state.pointerXTarget = Math.max(-1, Math.min(1, Number(nx) || 0));
+      state.pointerYTarget = Math.max(-1, Math.min(1, Number(ny) || 0));
+    },
+    setExplode(val) {
+      state.labExplodeTarget = Math.max(0, Math.min(1, Number(val) || 0));
+      if (reducedMotion || externalPaused) {
+        state.explodeCurrent = state.labExplodeTarget;
+        stepFrame(0.016);
+      }
+    },
+    addDragDelta(dx, dy) {
+      state.dragYawTarget += dx;
+      state.dragPitchTarget = Math.max(-0.55, Math.min(0.55, state.dragPitchTarget + dy));
+      if (reducedMotion || externalPaused) {
+        stepFrame(0.016);
+      }
+    },
+    setDragging(active) {
+      state.isDragging = Boolean(active);
+    },
     getDiagnostics() {
       return {
         webglActive: true,
@@ -872,6 +1029,11 @@ function createNoopController() {
     setIntensity() {},
     setAnatomyNode() {},
     setScrollWeights() {},
+    setPaused() {},
+    setPointer() {},
+    setExplode() {},
+    addDragDelta() {},
+    setDragging() {},
     getDiagnostics() {
       return { webglActive: false, triangles: 0, dpr: 1 };
     },

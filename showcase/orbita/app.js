@@ -1,9 +1,159 @@
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { OrbitaScene3D } from './scene3d.js';
 
-gsap.registerPlugin(ScrollTrigger);
+const EMBED_MODE = new URLSearchParams(window.location.search).get('embed');
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+function cubicInOut(t) {
+  const x = clamp(t, 0, 1);
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+}
+
+function initEmbedMode(embedMode) {
+  document.documentElement.classList.add('is-embed', `is-embed-${embedMode}`);
+  document.body.classList.add('is-embed', `is-embed-${embedMode}`);
+
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let isReducedMotion = reducedMotionQuery.matches;
+  const canvas = document.getElementById('orbita-canvas');
+  const scene3d = new OrbitaScene3D(canvas, { reducedMotion: isReducedMotion, embedMode });
+
+  let paused = false;
+  let rafId = null;
+  let lastTs = 0;
+  let isReadySent = false;
+
+  function notifyReady() {
+    isReadySent = true;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'artnix:ready', embed: embedMode, slug: 'orbita' }, '*');
+    }
+  }
+
+  function tick(now) {
+    if (paused) return;
+    const rawDt = lastTs ? (now - lastTs) / 1000 : 1 / 60;
+    lastTs = now;
+    const dt = clamp(rawDt, 0.001, 0.05);
+    scene3d.renderStep(dt);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function setPaused(nextPaused) {
+    const flag = Boolean(nextPaused);
+    if (flag === paused) return;
+    paused = flag;
+    if (paused) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else {
+      lastTs = performance.now();
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+  }
+
+  window.addEventListener('message', (event) => {
+    const msg = event.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'artnix:ping') {
+      if (isReadySent) notifyReady();
+    } else if (msg.type === 'artnix:pause') {
+      setPaused(msg.paused);
+    } else if (msg.type === 'artnix:pointer') {
+      scene3d.setPointer(Number(msg.x) || 0, Number(msg.y) || 0);
+    } else if (msg.type === 'artnix:state' && embedMode === 'lab') {
+      if (typeof msg.mode === 'string') scene3d.setMode(msg.mode);
+      if (typeof msg.explode === 'number') scene3d.setLabExplode(msg.explode);
+      if (typeof msg.speed === 'number') scene3d.setSpeedMultiplier(msg.speed);
+      if (paused || isReducedMotion) {
+        scene3d.snapToTargets();
+      }
+    }
+  });
+
+  if (embedMode === 'lab' && canvas) {
+    let dragging = false;
+    let activePointerId = null;
+    let lastX = 0;
+    let lastY = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      activePointerId = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      scene3d.setDragging(true);
+      document.documentElement.classList.add('is-dragging');
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (dragging && e.pointerId === activePointerId) {
+        const dx = (e.clientX - lastX) * 0.0085;
+        const dy = (e.clientY - lastY) * 0.0065;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        scene3d.addDragDelta(dx, dy);
+        if (paused) scene3d.renderStep(1 / 60);
+      } else if (!dragging && !isReducedMotion) {
+        const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+        const ny = -((e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1);
+        scene3d.setPointer(nx, ny);
+      }
+    }, { passive: true });
+
+    const endDrag = (e) => {
+      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      dragging = false;
+      activePointerId = null;
+      scene3d.setDragging(false);
+      document.documentElement.classList.remove('is-dragging');
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointerleave', () => {
+      if (!dragging) scene3d.setPointer(0, 0);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    scene3d.resize(window.innerWidth, window.innerHeight);
+  }, { passive: true });
+
+  reducedMotionQuery.addEventListener('change', (e) => {
+    isReducedMotion = e.matches;
+    scene3d.setReducedMotion(isReducedMotion);
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    scene3d.dispose();
+  });
+
+  scene3d.snapToTargets();
+  lastTs = performance.now();
+  rafId = requestAnimationFrame((ts) => {
+    tick(ts);
+    notifyReady();
+  });
+}
+
+async function initFullApp() {
+  const [{ default: gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+    import('lenis')
+  ]);
+
+  gsap.registerPlugin(ScrollTrigger);
 
 const MODE_COPY = {
   deals: 'Холодный сапфир: все входящие обращения, этапы переговоров и скорость прохождения воронки в реальном времени.',
@@ -85,15 +235,6 @@ const CRM_DATASETS = {
     ]
   }
 };
-
-function clamp(v, min, max) {
-  return Math.max(min, Math.min(max, v));
-}
-
-function cubicInOut(t) {
-  const x = clamp(t, 0, 1);
-  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-}
 
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 let isReducedMotion = reducedMotionQuery.matches;
@@ -826,3 +967,10 @@ measureSectionStops();
 syncScrollFromDom();
 scene3d.snapToTargets();
 startRafLoop();
+}
+
+if (EMBED_MODE === 'hero' || EMBED_MODE === 'lab') {
+  initEmbedMode(EMBED_MODE);
+} else {
+  initFullApp();
+}

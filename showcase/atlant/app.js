@@ -1,9 +1,6 @@
-import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { createAtlantScene } from './scene3d.js';
 
-gsap.registerPlugin(ScrollTrigger);
+const EMBED_MODE = new URLSearchParams(window.location.search).get('embed');
 
 /* ==========================================================================
    АТЛАНТ: Интерактивный контроллер, Lenis + ScrollTrigger и хук захвата 60fps
@@ -92,7 +89,162 @@ const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-function initApp() {
+function initAtlantEmbed(embedMode) {
+  document.documentElement.classList.add('is-embed', `is-embed-${embedMode}`);
+  document.body.classList.add('is-embed', `is-embed-${embedMode}`);
+
+  const canvas = document.getElementById('scene-canvas');
+  const scene3d = createAtlantScene(canvas, { embedMode });
+
+  if (embedMode === 'hero') {
+    document.documentElement.dataset.light = 'sunset';
+    document.body.dataset.time = 'sunset';
+    scene3d.setLightMode('sunset', true);
+  } else {
+    document.documentElement.dataset.light = 'morning';
+    document.body.dataset.time = 'morning';
+    scene3d.setLightMode('morning', true);
+    scene3d.setFloor(9, true);
+    scene3d.setExplode(0, true);
+  }
+
+  let paused = false;
+  let rafId = null;
+  let lastTime = performance.now();
+  let isReadySent = false;
+
+  function notifyReady() {
+    isReadySent = true;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'artnix:ready', embed: embedMode, slug: 'atlant' }, '*');
+    }
+  }
+
+  function tick(now) {
+    if (paused) return;
+    const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
+    lastTime = now;
+    scene3d.step(dt);
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function setPaused(nextPaused) {
+    const flag = Boolean(nextPaused);
+    if (flag === paused) return;
+    paused = flag;
+    if (paused) {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else {
+      lastTime = performance.now();
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+  }
+
+  window.addEventListener('message', (event) => {
+    const msg = event.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'artnix:ping') {
+      if (isReadySent) notifyReady();
+    } else if (msg.type === 'artnix:pause') {
+      setPaused(msg.paused);
+    } else if (msg.type === 'artnix:pointer') {
+      scene3d.setPointer(Number(msg.x) || 0, Number(msg.y) || 0, false);
+    } else if (msg.type === 'artnix:state' && embedMode === 'lab') {
+      if (typeof msg.light === 'string' && LIGHT_COPY[msg.light]) {
+        document.documentElement.dataset.light = msg.light;
+        document.body.dataset.time = msg.light;
+        scene3d.setLightMode(msg.light, paused);
+      }
+      if (typeof msg.floor === 'number') {
+        scene3d.setFloor(msg.floor, paused);
+      }
+      if (typeof msg.explode === 'number') {
+        scene3d.setExplode(msg.explode, paused);
+      }
+      if (paused) {
+        scene3d.step(1 / 60);
+      }
+    }
+  });
+
+  if (embedMode === 'lab' && canvas) {
+    let dragging = false;
+    let activePointerId = null;
+    let lastX = 0;
+    let lastY = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      activePointerId = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      scene3d.setDragging(true);
+      document.documentElement.classList.add('is-dragging');
+      if (canvas.setPointerCapture) {
+        try { canvas.setPointerCapture(e.pointerId); } catch {}
+      }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (dragging && e.pointerId === activePointerId) {
+        const dx = -(e.clientX - lastX) * 0.0075;
+        const dy = (e.clientY - lastY) * 0.0045;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        scene3d.addDragDelta(dx, dy);
+        if (paused) scene3d.step(1 / 60);
+      } else if (!dragging) {
+        const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        const ny = -((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
+        scene3d.setPointer(nx, ny, false);
+      }
+    }, { passive: true });
+
+    const endDrag = (e) => {
+      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      dragging = false;
+      activePointerId = null;
+      scene3d.setDragging(false);
+      document.documentElement.classList.remove('is-dragging');
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('pointerleave', () => {
+      if (!dragging) scene3d.setPointer(0, 0, false);
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    scene3d.resize();
+    scene3d.renderOnly();
+  }, { passive: true });
+
+  window.addEventListener('beforeunload', () => {
+    if (rafId !== null) window.cancelAnimationFrame(rafId);
+    scene3d.dispose();
+  });
+
+  scene3d.step(1 / 60);
+  lastTime = performance.now();
+  rafId = window.requestAnimationFrame((ts) => {
+    tick(ts);
+    notifyReady();
+  });
+}
+
+async function initApp() {
+  const [{ default: gsap }, { default: ScrollTrigger }, { default: Lenis }] = await Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+    import('lenis')
+  ]);
+  gsap.registerPlugin(ScrollTrigger);
+
   const canvas = document.getElementById('scene-canvas');
   const scene3d = createAtlantScene(canvas);
 
@@ -621,8 +773,16 @@ function initApp() {
   };
 }
 
+function bootAtlant() {
+  if (EMBED_MODE === 'hero' || EMBED_MODE === 'lab') {
+    initAtlantEmbed(EMBED_MODE);
+  } else {
+    initApp();
+  }
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initApp, { once: true });
+  document.addEventListener('DOMContentLoaded', bootAtlant, { once: true });
 } else {
-  initApp();
+  bootAtlant();
 }

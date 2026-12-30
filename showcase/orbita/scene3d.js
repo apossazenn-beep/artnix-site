@@ -484,6 +484,7 @@ export class OrbitaScene3D {
   constructor(canvas, options = {}) {
     this.canvas = canvas;
     this.reducedMotion = Boolean(options.reducedMotion);
+    this.embedMode = options.embedMode === 'hero' || options.embedMode === 'lab' ? options.embedMode : null;
     this.webglActive = false;
     this.ready = false;
     this.disposed = false;
@@ -493,6 +494,17 @@ export class OrbitaScene3D {
     this.targetScrollProgress = 0;
     this.activeMode = 'deals';
     this.activeLayer = 'capture';
+
+    this.labExplodeTarget = 0;
+    this.labExplodeCurr = 0;
+    this.labSpeedMulTarget = 1.0;
+    this.labSpeedMulCurr = 1.0;
+    this.dragYawTarget = 0;
+    this.dragYawCurr = 0;
+    this.dragPitchTarget = 0;
+    this.dragPitchCurr = 0;
+    this.autoOrbitYaw = 0;
+    this.isDragging = false;
 
     this.sectionStops = {
       system: 0.0,
@@ -559,7 +571,8 @@ export class OrbitaScene3D {
     const height = window.innerHeight || 900;
     const isMobile = width <= 768;
 
-    this.dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2);
+    const maxDpr = this.embedMode ? 1.5 : (isMobile ? 1.75 : 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(width, height, false);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1019,9 +1032,51 @@ export class OrbitaScene3D {
 
   _computeStageTargets(p) {
     const width = window.innerWidth || 1440;
+    const height = window.innerHeight || 900;
+    const aspect = width / Math.max(height, 1);
     const isMobile = width <= 768;
     const isNarrow = width <= 375;
     const isTablet = width > 768 && width <= 1024;
+
+    if (this.embedMode === 'hero') {
+      const rootPos = isMobile
+        ? new THREE.Vector3(0.18, 1.32, 0.0)
+        : isTablet
+          ? new THREE.Vector3(1.52, -0.04, 0.0)
+          : new THREE.Vector3(2.24, 0.04, 0.0);
+      const rootScale = isMobile ? (isNarrow ? 0.42 : 0.48) : isTablet ? 0.74 : 0.86;
+      const camPos = new THREE.Vector3(0.0, 0.08, isMobile ? 8.6 : 8.25);
+      const camLook = new THREE.Vector3(0.0, 0.0, 0.0);
+      return {
+        morphFactor: 0,
+        toAnalytics: 0,
+        toPilot: 0,
+        rootPos,
+        rootScale,
+        camPos,
+        camLook,
+        activeLayerIndex: 0
+      };
+    }
+
+    if (this.embedMode === 'lab') {
+      const mf = this.labExplodeCurr;
+      const baseScale = aspect < 1.05 ? clamp(aspect * 0.82, 0.62, 0.84) : 0.86;
+      const rootPos = new THREE.Vector3(0.0, 0.0, 0.0);
+      const rootScale = lerpNum(baseScale, baseScale * 0.88, mf);
+      const camPos = new THREE.Vector3(0.0, lerpNum(0.06, 1.12, mf), lerpNum(8.15, 8.95, mf));
+      const camLook = new THREE.Vector3(0.0, 0.0, 0.0);
+      return {
+        morphFactor: mf,
+        toAnalytics: 0,
+        toPilot: 0,
+        rootPos,
+        rootScale,
+        camPos,
+        camLook,
+        activeLayerIndex: 1
+      };
+    }
 
     const s1 = this.sectionStops.system;
     const s2 = this.sectionStops.contours;
@@ -1131,6 +1186,23 @@ export class OrbitaScene3D {
     this.reducedMotion = Boolean(enabled);
   }
 
+  setLabExplode(val) {
+    this.labExplodeTarget = clamp(Number(val) || 0, 0, 1);
+  }
+
+  setSpeedMultiplier(val) {
+    this.labSpeedMulTarget = clamp(Number(val) || 1, 0.4, 2.5);
+  }
+
+  addDragDelta(dx, dy) {
+    this.dragYawTarget += dx;
+    this.dragPitchTarget = clamp(this.dragPitchTarget + dy, -0.78, 0.78);
+  }
+
+  setDragging(active) {
+    this.isDragging = Boolean(active);
+  }
+
   renderNow() {
     if (!this.webglActive || this.disposed || !this.renderer || !this.scene || !this.camera) return;
     this.renderer.render(this.scene, this.camera);
@@ -1142,7 +1214,8 @@ export class OrbitaScene3D {
     const h = Math.max(height || window.innerHeight || 900, 1);
     const isMobile = w <= 768;
 
-    this.dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.75 : 2);
+    const maxDpr = this.embedMode ? 1.5 : (isMobile ? 1.75 : 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
     this.camera.fov = isMobile ? 44 : 40;
@@ -1161,6 +1234,10 @@ export class OrbitaScene3D {
     this.scrollProgress = this.targetScrollProgress;
     this.pointerCurrent.x = this.pointerTarget.x;
     this.pointerCurrent.y = this.pointerTarget.y;
+    this.labExplodeCurr = this.labExplodeTarget;
+    this.labSpeedMulCurr = this.labSpeedMulTarget;
+    this.dragYawCurr = this.dragYawTarget;
+    this.dragPitchCurr = this.dragPitchTarget;
 
     const mode = MODES[this.activeMode] || MODES.deals;
     this.currentColorA.copy(mode.colorA);
@@ -1210,6 +1287,16 @@ export class OrbitaScene3D {
     const fSlow = dampFactor(0.068, dt);
 
     this.scrollProgress = lerpNum(this.scrollProgress, this.targetScrollProgress, dampFactor(0.16, dt));
+    this.labExplodeCurr = lerpNum(this.labExplodeCurr, this.labExplodeTarget, fMid);
+    this.labSpeedMulCurr = lerpNum(this.labSpeedMulCurr, this.labSpeedMulTarget, fMid);
+    this.dragYawCurr = lerpNum(this.dragYawCurr, this.dragYawTarget, fFast);
+    this.dragPitchCurr = lerpNum(this.dragPitchCurr, this.dragPitchTarget, fFast);
+
+    if (this.embedMode === 'hero') {
+      this.autoOrbitYaw += dt * 0.34 * this.currentSpinScale * motionScale;
+    } else if (this.embedMode === 'lab' && !this.isDragging) {
+      this.autoOrbitYaw += dt * 0.28 * this.currentSpinScale * this.labSpeedMulCurr * motionScale;
+    }
 
     const ptrScale = this.reducedMotion ? 0.0 : 1.0;
     this.pointerCurrent.x = lerpNum(this.pointerCurrent.x, this.pointerTarget.x * ptrScale, fFast);
@@ -1258,7 +1345,8 @@ export class OrbitaScene3D {
       this.ringHighlights[i] = lerpNum(this.ringHighlights[i], targetHl, fMid);
 
       const cfg = this.ringConfigs[i];
-      this.ringSpinAngles[i] += dt * cfg.baseSpin * this.currentSpinScale * motionScale;
+      const embedBoost = this.embedMode === 'hero' ? 1.65 : (this.embedMode === 'lab' ? 1.35 * this.labSpeedMulCurr : 1.0);
+      this.ringSpinAngles[i] += dt * cfg.baseSpin * this.currentSpinScale * embedBoost * motionScale;
     }
 
     this._applyVisualState(stage);
@@ -1284,11 +1372,25 @@ export class OrbitaScene3D {
     const pointerTiltX = -this.pointerCurrent.y * 0.14 * (1 - stage.morphFactor * 0.65);
     const pointerTiltY = this.pointerCurrent.x * 0.20 * (1 - stage.morphFactor * 0.65);
     const crmDiagonalRoll = (stage.toAnalytics * (1 - stage.toPilot)) * -0.24;
-    this.orbitaRoot.rotation.set(
-      pointerTiltX,
-      pointerTiltY + Math.sin(this.time * 0.24) * 0.08 * (1 - stage.morphFactor * 0.6),
-      crmDiagonalRoll
-    );
+    if (this.embedMode === 'hero') {
+      this.orbitaRoot.rotation.set(
+        pointerTiltX + Math.sin(this.time * 0.42) * 0.16,
+        pointerTiltY + this.autoOrbitYaw,
+        Math.cos(this.time * 0.31) * 0.08
+      );
+    } else if (this.embedMode === 'lab') {
+      this.orbitaRoot.rotation.set(
+        this.dragPitchCurr + pointerTiltX * 0.45,
+        this.autoOrbitYaw + this.dragYawCurr + pointerTiltY * 0.45,
+        0
+      );
+    } else {
+      this.orbitaRoot.rotation.set(
+        pointerTiltX,
+        pointerTiltY + Math.sin(this.time * 0.24) * 0.08 * (1 - stage.morphFactor * 0.6),
+        crmDiagonalRoll
+      );
+    }
 
     this.coreGroup.scale.setScalar(this.coreScaleCurr);
     this.coreMesh.rotation.y = this.time * 0.16;
@@ -1358,7 +1460,7 @@ export class OrbitaScene3D {
       pulseMat.uniforms.uColorA.value.copy(this.currentColorA);
       pulseMat.uniforms.uColorB.value.copy(this.currentColorB);
       pulseMat.uniforms.uTime.value = this.time;
-      pulseMat.uniforms.uPulseSpeed.value = this.currentPulseSpeed;
+      pulseMat.uniforms.uPulseSpeed.value = this.currentPulseSpeed * (this.embedMode === 'lab' ? this.labSpeedMulCurr : 1.0);
       pulseMat.uniforms.uHighlight.value = this.ringHighlights[i];
       pulseMat.uniforms.uRiskBeacon.value = this.currentRiskBeacon;
 

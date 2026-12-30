@@ -1,9 +1,110 @@
-import gsap from 'gsap';
-import ScrollTrigger from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { createKvartsScene } from './scene3d.js';
 
-gsap.registerPlugin(ScrollTrigger);
+const EMBED_MODE = new URLSearchParams(window.location.search).get('embed');
+
+function initKvartsEmbed(embedMode) {
+  document.documentElement.classList.add('is-embed', `is-embed-${embedMode}`);
+  document.body.classList.add('is-embed', `is-embed-${embedMode}`, 'is-ready');
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stageCanvas = document.getElementById('kvarts-stage');
+  let isReadySent = false;
+  function notifyReady() {
+    isReadySent = true;
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'artnix:ready', embed: embedMode, slug: 'kvarts' }, '*');
+    }
+  }
+
+  const sceneCtrl = createKvartsScene(stageCanvas, {
+    reducedMotion,
+    embedMode,
+    onReady() {
+      notifyReady();
+    },
+  });
+
+  window.__kvartsScene = sceneCtrl;
+  sceneCtrl.ignite();
+  sceneCtrl.setKelvin(3500);
+  sceneCtrl.setIntensity(75);
+  sceneCtrl.setAnatomyNode('lens');
+
+  window.addEventListener('message', (event) => {
+    const msg = event.data;
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'artnix:ping') {
+      if (isReadySent) notifyReady();
+    } else if (msg.type === 'artnix:pause') {
+      sceneCtrl.setPaused(Boolean(msg.paused));
+    } else if (msg.type === 'artnix:pointer') {
+      sceneCtrl.setPointer(Number(msg.x) || 0, -(Number(msg.y) || 0));
+    } else if (msg.type === 'artnix:state' && embedMode === 'lab') {
+      if (msg.kelvin !== undefined) sceneCtrl.setKelvin(Number(msg.kelvin));
+      if (typeof msg.intensity === 'number') {
+        const pct = msg.intensity <= 1.01 ? Math.round(msg.intensity * 100) : Math.round(msg.intensity);
+        sceneCtrl.setIntensity(pct);
+      }
+      if (typeof msg.explode === 'number') sceneCtrl.setExplode(msg.explode);
+      if (typeof msg.node === 'string') sceneCtrl.setAnatomyNode(msg.node);
+    }
+  });
+
+  if (embedMode === 'lab' && stageCanvas) {
+    let dragging = false;
+    let activePointerId = null;
+    let lastX = 0;
+    let lastY = 0;
+
+    stageCanvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      activePointerId = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      sceneCtrl.setDragging(true);
+      document.documentElement.classList.add('is-dragging');
+      if (stageCanvas.setPointerCapture) {
+        try { stageCanvas.setPointerCapture(e.pointerId); } catch {}
+      }
+    });
+
+    stageCanvas.addEventListener('pointermove', (e) => {
+      if (dragging && e.pointerId === activePointerId) {
+        const dx = (e.clientX - lastX) * 0.0085;
+        const dy = (e.clientY - lastY) * 0.0055;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        sceneCtrl.addDragDelta(dx, dy);
+      } else if (!dragging && !reducedMotion) {
+        const nx = (e.clientX / Math.max(window.innerWidth, 1)) * 2 - 1;
+        const ny = (e.clientY / Math.max(window.innerHeight, 1)) * 2 - 1;
+        sceneCtrl.setPointer(nx, ny);
+      }
+    }, { passive: true });
+
+    const endDrag = (e) => {
+      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      dragging = false;
+      activePointerId = null;
+      sceneCtrl.setDragging(false);
+      document.documentElement.classList.remove('is-dragging');
+    };
+    stageCanvas.addEventListener('pointerup', endDrag);
+    stageCanvas.addEventListener('pointercancel', endDrag);
+    stageCanvas.addEventListener('pointerleave', () => {
+      if (!dragging) sceneCtrl.setPointer(0, 0);
+    });
+  }
+}
+
+async function initKvartsFullApp() {
+  const [{ default: gsap }, { default: ScrollTrigger }, { default: Lenis }] = await Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+    import('lenis'),
+  ]);
+
+  gsap.registerPlugin(ScrollTrigger);
 
 const ANATOMY_NODES = {
   lens: {
@@ -525,3 +626,10 @@ setKelvin(3500);
 setIntensity(75);
 initScrollEngine();
 initPreloader();
+}
+
+if (EMBED_MODE === 'hero' || EMBED_MODE === 'lab') {
+  initKvartsEmbed(EMBED_MODE);
+} else {
+  initKvartsFullApp();
+}

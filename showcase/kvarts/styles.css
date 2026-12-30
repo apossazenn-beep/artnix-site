@@ -1683,3 +1683,39 @@ body.is-ready .reveal-hero:nth-child(3) {
     transition-duration: 140ms;
   }
 }
+
+/* =========================================================
+   EMBED 3D MODES (?embed=hero & ?embed=lab)
+   ========================================================= */
+html.is-embed,
+html.is-embed body {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden !important;
+  background-color: var(--bg-void);
+}
+
+html.is-embed .skip-link,
+html.is-embed .site-header,
+html.is-embed main,
+html.is-embed .site-footer {
+  display: none !important;
+}
+
+html.is-embed #kvarts-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+html.is-embed-lab #kvarts-stage {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+
+html.is-embed-lab.is-dragging #kvarts-stage {
+  cursor: grabbing;
+}

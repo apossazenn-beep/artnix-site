@@ -553,7 +553,8 @@ function makeTransformMatrix(x, y, z, sx = 1, sy = 1, sz = 1, ry = 0) {
 /* ==========================================================================
    Main Scene Factory
    ========================================================================== */
-export function createAtlantScene(canvas) {
+export function createAtlantScene(canvas, options = {}) {
+  const embedMode = options.embedMode === 'hero' || options.embedMode === 'lab' ? options.embedMode : null;
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
@@ -578,19 +579,27 @@ export function createAtlantScene(canvas) {
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
-  const envMaps = {
-    morning: bakePresetEnvMap(pmrem, LIGHT_PRESETS.morning),
-    day: bakePresetEnvMap(pmrem, LIGHT_PRESETS.day),
-    sunset: bakePresetEnvMap(pmrem, LIGHT_PRESETS.sunset)
-  };
-  scene.environment = envMaps.morning.texture;
+  let envMaps;
+  if (embedMode === 'hero') {
+    const sunsetEnv = bakePresetEnvMap(pmrem, LIGHT_PRESETS.sunset);
+    envMaps = { morning: sunsetEnv, day: sunsetEnv, sunset: sunsetEnv };
+    scene.environment = sunsetEnv.texture;
+  } else {
+    envMaps = {
+      morning: bakePresetEnvMap(pmrem, LIGHT_PRESETS.morning),
+      day: bakePresetEnvMap(pmrem, LIGHT_PRESETS.day),
+      sunset: bakePresetEnvMap(pmrem, LIGHT_PRESETS.sunset)
+    };
+    scene.environment = envMaps.morning.texture;
+  }
   pmrem.dispose();
 
   // Lights
   const sunLight = new THREE.DirectionalLight(LIGHT_PRESETS.morning.sunColor, LIGHT_PRESETS.morning.sunIntensity);
   sunLight.position.copy(LIGHT_PRESETS.morning.sunPos);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.set(2048, 2048);
+  const shadowSize = embedMode ? 1024 : 2048;
+  sunLight.shadow.mapSize.set(shadowSize, shadowSize);
   sunLight.shadow.camera.left = -20;
   sunLight.shadow.camera.right = 20;
   sunLight.shadow.camera.top = 26;
@@ -1232,9 +1241,12 @@ export function createAtlantScene(canvas) {
     return { y, ox: blk.ox, oz: blk.oz, w: blk.w + 0.42, d: blk.d + 0.42 };
   }
 
-  function updateFloorRingGeometry(floorVal, opacityVal) {
+  function updateFloorRingGeometry(floorVal, opacityVal, explodeFactor = 0) {
     const g = getFloorGeometryTarget(floorVal);
-    floorRingGroup.position.set(g.ox, g.y, g.oz);
+    const extraY = floorVal >= 13.5
+      ? TIER_EXPLODE_OFFSETS.penthouse * explodeFactor
+      : TIER_EXPLODE_OFFSETS.residences * explodeFactor;
+    floorRingGroup.position.set(g.ox, g.y + extraY, g.oz);
     ringFront.scale.set(g.w, 1, 1);
     ringFront.position.set(0, 0, g.d * 0.5);
     ringBack.scale.set(g.w, 1, 1);
@@ -1263,6 +1275,13 @@ export function createAtlantScene(canvas) {
     curFloor: 8,
     explode: 0,
     curExplode: 0,
+    labExplodeTarget: 0,
+    dragYawTarget: 0,
+    curDragYaw: 0,
+    dragPitchTarget: 0,
+    curDragPitch: 0,
+    autoOrbitYaw: 0,
+    isDragging: false,
     reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     elapsed: 0,
     // Smooth lighting interpolation weights (morning, day, sunset)
@@ -1326,6 +1345,48 @@ export function createAtlantScene(canvas) {
     const aspect = window.innerWidth / Math.max(1, window.innerHeight);
     const isMobile = aspect < 0.88;
     const isTablet = !isMobile && aspect < 1.2;
+
+    if (embedMode === 'hero') {
+      const sway = state.reducedMotion ? 0 : Math.sin(state.elapsed * 0.34) * 0.38;
+      const bob = state.reducedMotion ? 0 : Math.sin(state.elapsed * 0.22) * 0.55;
+      const baseAngle = 0.63 + sway;
+      const radius = isMobile ? 42.0 : 39.2;
+      const basePos = new THREE.Vector3(
+        Math.sin(baseAngle) * radius,
+        10.6 + bob,
+        Math.cos(baseAngle) * radius
+      );
+      const heroEmbedPose = computeFramedPose(
+        basePos,
+        new THREE.Vector3(0.0, 9.6, 0.0),
+        -6.8,
+        isMobile,
+        isTablet
+      );
+      if (!state.reducedMotion) {
+        _fwd.copy(heroEmbedPose.target).sub(heroEmbedPose.pos).normalize();
+        _right.crossVectors(_fwd, _up).normalize();
+        heroEmbedPose.pos.addScaledVector(_right, pointerX * 1.55);
+        heroEmbedPose.pos.y += pointerY * 0.78;
+      }
+      return heroEmbedPose;
+    }
+
+    if (embedMode === 'lab') {
+      const floorNorm = (Math.max(2, Math.min(14, floorVal)) - 2) / 12;
+      const ex = state.curExplode;
+      const baseR = aspect < 0.95 ? 49.0 : 41.0;
+      const radius = THREE.MathUtils.lerp(baseR, baseR + 10.5, ex);
+      const targetY = THREE.MathUtils.lerp(9.6 + (floorNorm - 0.5) * 2.2, 12.2, ex);
+      const angle = 0.62 + state.autoOrbitYaw + state.curDragYaw + (state.reducedMotion ? 0 : pointerX * 0.14);
+      const elev = Math.max(-0.14, Math.min(0.52, 0.10 + state.curDragPitch + (floorNorm - 0.5) * 0.12 - (state.reducedMotion ? 0 : pointerY * 0.05)));
+      const horizR = Math.cos(elev) * radius;
+      const camY = Math.max(2.2, targetY + Math.sin(elev) * radius);
+      return {
+        pos: new THREE.Vector3(Math.sin(angle) * horizR, camY, Math.cos(angle) * horizR),
+        target: new THREE.Vector3(0.0, targetY, 0.0)
+      };
+    }
 
     // Scene keyframes (Desktop tuned for >= 50px sky clearance below 72px header!)
     // Scene 1 (Hero, p=0.0): Full tower + sculpted podium framed monumentally on RIGHT with >=60px sky clearance
@@ -1528,7 +1589,7 @@ export function createAtlantScene(canvas) {
   function resize() {
     const w = window.innerWidth;
     const h = Math.max(1, window.innerHeight);
-    const maxDpr = w <= 768 ? 1.5 : 2;
+    const maxDpr = embedMode ? 1.5 : (w <= 768 ? 1.5 : 2);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -1569,6 +1630,20 @@ export function createAtlantScene(canvas) {
   function setFloor(floorNum, snap = false) {
     state.floor = Math.max(2, Math.min(14, Number(floorNum) || 8));
     if (snap) state.curFloor = state.floor;
+  }
+
+  function setExplode(val, snap = false) {
+    state.labExplodeTarget = clamp01(Number(val) || 0);
+    if (snap) state.curExplode = state.labExplodeTarget;
+  }
+
+  function addDragDelta(dx, dy) {
+    state.dragYawTarget += dx;
+    state.dragPitchTarget = Math.max(-0.24, Math.min(0.42, state.dragPitchTarget + dy));
+  }
+
+  function setDragging(active) {
+    state.isDragging = Boolean(active);
   }
 
   // Deterministic full-state setter used by window.__FLAGSHIP_CAPTURE__.runDemoTimeline(t)
@@ -1635,8 +1710,18 @@ export function createAtlantScene(canvas) {
     state.curPointerX = damp(state.curPointerX, state.pointerX, 4.5, safeDt);
     state.curPointerY = damp(state.curPointerY, state.pointerY, 4.5, safeDt);
     state.curFloor = damp(state.curFloor, state.floor, 6.5, safeDt);
+    state.curDragYaw = damp(state.curDragYaw, state.dragYawTarget, 8.0, safeDt);
+    state.curDragPitch = damp(state.curDragPitch, state.dragPitchTarget, 8.0, safeDt);
 
-    const targetExplode = computeExplodeForScroll(state.scrollProgress);
+    if (embedMode === 'lab' && !state.isDragging && !state.reducedMotion) {
+      state.autoOrbitYaw += safeDt * 0.16;
+    }
+
+    const targetExplode = embedMode === 'lab'
+      ? state.labExplodeTarget
+      : embedMode === 'hero'
+        ? 0
+        : computeExplodeForScroll(state.scrollProgress);
     state.explode = targetExplode;
     state.curExplode = damp(state.curExplode, targetExplode, 5.2, safeDt);
     applyTierPositions(state.curExplode);
@@ -1667,8 +1752,12 @@ export function createAtlantScene(canvas) {
     camera.position.copy(state.curCamPos);
     camera.lookAt(state.curLookAt);
 
-    const ringVis = computeFloorRingVisibility(state.scrollProgress);
-    updateFloorRingGeometry(state.curFloor, ringVis);
+    const ringVis = embedMode === 'lab'
+      ? (1.0 - state.curExplode * 0.35)
+      : embedMode === 'hero'
+        ? 0
+        : computeFloorRingVisibility(state.scrollProgress);
+    updateFloorRingGeometry(state.curFloor, ringVis, state.curExplode);
 
     renderer.render(scene, camera);
   }
@@ -1687,7 +1776,7 @@ export function createAtlantScene(canvas) {
   }
 
   function dispose() {
-    Object.values(envMaps).forEach((rt) => rt.dispose());
+    new Set(Object.values(envMaps)).forEach((rt) => rt.dispose());
     travTex.map.dispose();
     travTex.bumpMap.dispose();
     travTex.roughnessMap.dispose();
@@ -1724,6 +1813,9 @@ export function createAtlantScene(canvas) {
     setPointer,
     setActiveTier,
     setFloor,
+    setExplode,
+    addDragDelta,
+    setDragging,
     applyDeterministicState,
     getStats,
     dispose
