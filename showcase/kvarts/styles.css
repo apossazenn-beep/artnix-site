@@ -1484,6 +1484,25 @@ body.is-ready .reveal-hero:nth-child(3) {
   .hero-copy {
     background: none;
   }
+  .scene-anatomy,
+  .scene-photometry,
+  .scene-scenarios,
+  .scene-specification {
+    background: linear-gradient(
+      180deg,
+      rgba(9, 10, 13, 0.92) 0%,
+      rgba(9, 10, 13, 0.86) 28%,
+      rgba(9, 10, 13, 0.72) 65%,
+      rgba(9, 10, 13, 0.94) 100%
+    );
+  }
+  .section-head {
+    position: relative;
+    z-index: 2;
+  }
+  .section-head .section-lead {
+    color: #c8cdd6;
+  }
 }
 
 @media (max-width: 767px) {

@@ -112,7 +112,14 @@ function createGpuDispatcher(cleanups, reducedMotion) {
   }
 
   if (heroVideo) {
-    const revealHeroVideo = () => heroVideo.classList.add("is-ready");
+    const srcAttr = (heroVideo.querySelector("source")?.getAttribute("src") || "").toLowerCase();
+    const desiredRate = srcAttr.includes("orbita") ? 0.85 : srcAttr.includes("kvarts") ? 0.65 : 0.75;
+    heroVideo.defaultPlaybackRate = desiredRate;
+    heroVideo.playbackRate = desiredRate;
+    const revealHeroVideo = () => {
+      heroVideo.playbackRate = desiredRate;
+      heroVideo.classList.add("is-ready");
+    };
     if (heroVideo.readyState >= 2) {
       revealHeroVideo();
     } else {
