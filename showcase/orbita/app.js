@@ -19,6 +19,7 @@ function initEmbedMode(embedMode) {
   let isReducedMotion = reducedMotionQuery.matches;
   const canvas = document.getElementById('orbita-canvas');
   const scene3d = new OrbitaScene3D(canvas, { reducedMotion: isReducedMotion, embedMode });
+  window.__orbitaEmbed = { scene3d, setPaused: null };
 
   let paused = false;
   let rafId = null;
@@ -57,6 +58,7 @@ function initEmbedMode(embedMode) {
       }
     }
   }
+  if (window.__orbitaEmbed) window.__orbitaEmbed.setPaused = setPaused;
 
   window.addEventListener('message', (event) => {
     const msg = event.data;

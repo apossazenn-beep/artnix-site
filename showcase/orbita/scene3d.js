@@ -1293,9 +1293,9 @@ export class OrbitaScene3D {
     this.dragPitchCurr = lerpNum(this.dragPitchCurr, this.dragPitchTarget, fFast);
 
     if (this.embedMode === 'hero') {
-      this.autoOrbitYaw += dt * 0.34 * this.currentSpinScale * motionScale;
+      this.autoOrbitYaw += dt * 0.085 * this.currentSpinScale * motionScale;
     } else if (this.embedMode === 'lab' && !this.isDragging) {
-      this.autoOrbitYaw += dt * 0.28 * this.currentSpinScale * this.labSpeedMulCurr * motionScale;
+      this.autoOrbitYaw += dt * 0.11 * this.currentSpinScale * this.labSpeedMulCurr * motionScale;
     }
 
     const ptrScale = this.reducedMotion ? 0.0 : 1.0;
@@ -1345,7 +1345,7 @@ export class OrbitaScene3D {
       this.ringHighlights[i] = lerpNum(this.ringHighlights[i], targetHl, fMid);
 
       const cfg = this.ringConfigs[i];
-      const embedBoost = this.embedMode === 'hero' ? 1.65 : (this.embedMode === 'lab' ? 1.35 * this.labSpeedMulCurr : 1.0);
+      const embedBoost = this.embedMode === 'hero' ? 0.52 : (this.embedMode === 'lab' ? 0.72 * this.labSpeedMulCurr : 1.0);
       this.ringSpinAngles[i] += dt * cfg.baseSpin * this.currentSpinScale * embedBoost * motionScale;
     }
 
@@ -1374,9 +1374,9 @@ export class OrbitaScene3D {
     const crmDiagonalRoll = (stage.toAnalytics * (1 - stage.toPilot)) * -0.24;
     if (this.embedMode === 'hero') {
       this.orbitaRoot.rotation.set(
-        pointerTiltX + Math.sin(this.time * 0.42) * 0.16,
+        pointerTiltX + Math.sin(this.time * 0.22) * 0.08,
         pointerTiltY + this.autoOrbitYaw,
-        Math.cos(this.time * 0.31) * 0.08
+        Math.cos(this.time * 0.17) * 0.04
       );
     } else if (this.embedMode === 'lab') {
       this.orbitaRoot.rotation.set(

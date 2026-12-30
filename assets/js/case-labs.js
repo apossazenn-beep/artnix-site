@@ -113,7 +113,7 @@ function createGpuDispatcher(cleanups, reducedMotion) {
 
   if (heroVideo) {
     const srcAttr = (heroVideo.querySelector("source")?.getAttribute("src") || "").toLowerCase();
-    const desiredRate = srcAttr.includes("orbita") ? 0.85 : srcAttr.includes("kvarts") ? 0.65 : 0.75;
+    const desiredRate = srcAttr.includes("orbita") ? 1.0 : srcAttr.includes("kvarts") ? 0.65 : 0.75;
     heroVideo.defaultPlaybackRate = desiredRate;
     heroVideo.playbackRate = desiredRate;
     const revealHeroVideo = () => {
