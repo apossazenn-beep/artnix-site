@@ -103,21 +103,17 @@ function createGpuDispatcher(cleanups, reducedMotion) {
   const heroVideo = document.querySelector(".case-hero__video");
   const heroFrame = document.querySelector("iframe[data-live3d-hero]");
   const labFrame = document.querySelector("iframe[data-live3d-lab]");
+  const labStage = labFrame ? labFrame.closest(".mini-lab-stage") : null;
+  const labLaunchBtn = labStage ? labStage.querySelector("[data-launch-lab]") : null;
   const heroSection = (heroVideo && heroVideo.closest(".case-hero")) || (heroFrame && heroFrame.closest(".case-hero")) || null;
   const labSection = labFrame ? (labFrame.closest("#case-lab") || labFrame.closest(".case-mini-lab")) : null;
   const autoVideo = document.querySelector("video[data-auto-video]");
 
-  if (autoVideo) {
-    autoVideo.preload = "auto";
-  }
-
   if (heroVideo) {
-    const srcAttr = (heroVideo.querySelector("source")?.getAttribute("src") || "").toLowerCase();
-    const desiredRate = srcAttr.includes("orbita") ? 1.0 : srcAttr.includes("kvarts") ? 0.65 : 0.75;
-    heroVideo.defaultPlaybackRate = desiredRate;
-    heroVideo.playbackRate = desiredRate;
+    heroVideo.defaultPlaybackRate = 1.0;
+    heroVideo.playbackRate = 1.0;
     const revealHeroVideo = () => {
-      heroVideo.playbackRate = desiredRate;
+      heroVideo.playbackRate = 1.0;
       heroVideo.classList.add("is-ready");
     };
     if (heroVideo.readyState >= 2) {
@@ -153,7 +149,38 @@ function createGpuDispatcher(cleanups, reducedMotion) {
     const dataSrc = labFrame.getAttribute("data-src");
     if (!dataSrc) return;
     state.labMounted = true;
+    if (labStage) labStage.classList.add("is-3d-loading");
+    if (labLaunchBtn) {
+      const span = labLaunchBtn.querySelector("span");
+      if (span) span.textContent = "Загрузка 3D...";
+      labLaunchBtn.setAttribute("aria-busy", "true");
+    }
+    setHeroPaused(true);
+    if (autoVideo && !autoVideo.paused) autoVideo.pause();
     labFrame.setAttribute("src", dataSrc);
+  }
+
+  if (labLaunchBtn) {
+    const onLaunch = (e) => {
+      e.preventDefault();
+      state.labVisible = true;
+      mountLabFrameIfNeeded();
+      syncBudget();
+    };
+    labLaunchBtn.addEventListener("click", onLaunch);
+    cleanups.push(() => labLaunchBtn.removeEventListener("click", onLaunch));
+  }
+
+  if (labStage) {
+    const onStageClick = () => {
+      if (!state.labMounted) {
+        state.labVisible = true;
+        mountLabFrameIfNeeded();
+        syncBudget();
+      }
+    };
+    labStage.addEventListener("click", onStageClick);
+    cleanups.push(() => labStage.removeEventListener("click", onStageClick));
   }
 
   function setHeroVideoPlaying(shouldPlay) {
@@ -188,7 +215,14 @@ function createGpuDispatcher(cleanups, reducedMotion) {
       return;
     }
 
-    // Video has top GPU priority so 60fps walkthrough never stutters
+    // Active 3D lab (explicitly launched by user) or visible video gets exclusive GPU
+    if (state.labMounted && state.labVisible) {
+      setHeroPaused(true);
+      if (autoVideo && !autoVideo.paused) autoVideo.pause();
+      setLabPaused(false);
+      return;
+    }
+
     if (state.videoVisible) {
       setHeroPaused(true);
       setLabPaused(true);
@@ -200,12 +234,6 @@ function createGpuDispatcher(cleanups, reducedMotion) {
 
     if (autoVideo && !autoVideo.paused) {
       autoVideo.pause();
-    }
-
-    if (state.labVisible) {
-      setHeroPaused(true);
-      setLabPaused(false);
-      return;
     }
 
     if (state.heroVisible) {
@@ -297,22 +325,9 @@ function createGpuDispatcher(cleanups, reducedMotion) {
     }
 
     if (labSection) {
-      const labMountObs = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((e) => e.isIntersecting)) {
-            mountLabFrameIfNeeded();
-            labMountObs.disconnect();
-          }
-        },
-        { rootMargin: "250px 0px", threshold: 0.01 }
-      );
-      labMountObs.observe(labSection);
-      cleanups.push(() => labMountObs.disconnect());
-
       const labObs = new IntersectionObserver(
         (entries) => {
           state.labVisible = entries.some((e) => e.isIntersecting);
-          if (state.labVisible) mountLabFrameIfNeeded();
           syncBudget();
         },
         { threshold: 0.08 }
@@ -320,8 +335,6 @@ function createGpuDispatcher(cleanups, reducedMotion) {
       labObs.observe(labSection);
       cleanups.push(() => labObs.disconnect());
     }
-  } else {
-    mountLabFrameIfNeeded();
   }
 
   // Forward subtle pointer parallax to Hero 3D only when Hero is active
@@ -362,8 +375,12 @@ function createGpuDispatcher(cleanups, reducedMotion) {
   }
 
   return {
-    sendLabState(payload) {
+    sendLabState(payload, opts) {
       state.pendingLabState = payload;
+      if (opts && opts.mount) {
+        state.labVisible = true;
+        mountLabFrameIfNeeded();
+      }
       if (labFrame && state.labReady) {
         postToFrame(labFrame, { type: "artnix:state", ...payload });
       }
@@ -400,7 +417,7 @@ function initOrbitaLab(root, dispatcher, cleanups) {
   const risksEl = root.querySelector("[data-orb-risks]");
   const badgeEl = root.querySelector("[data-orb-badge]");
 
-  function sync() {
+  function sync(userInitiated = false) {
     const m = MODES[state.mode] || MODES.deals;
     root.style.setProperty("--lab-color", m.hex);
 
@@ -425,7 +442,7 @@ function initOrbitaLab(root, dispatcher, cleanups) {
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    dispatcher.sendLabState({ mode: state.mode, explode, speed });
+    dispatcher.sendLabState({ mode: state.mode, explode, speed }, { mount: userInitiated });
   }
 
   modeBtns.forEach((btn) => {
@@ -433,7 +450,7 @@ function initOrbitaLab(root, dispatcher, cleanups) {
       const k = btn.dataset.orbMode;
       if (MODES[k]) {
         state.mode = k;
-        sync();
+        sync(true);
       }
     };
     btn.addEventListener("click", fn);
@@ -443,7 +460,7 @@ function initOrbitaLab(root, dispatcher, cleanups) {
   if (explodeInput) {
     const fn = () => {
       state.explodePct = Math.max(0, Math.min(100, Math.round(Number(explodeInput.value) || 0)));
-      sync();
+      sync(true);
     };
     explodeInput.addEventListener("input", fn);
     cleanups.push(() => explodeInput.removeEventListener("input", fn));
@@ -452,13 +469,13 @@ function initOrbitaLab(root, dispatcher, cleanups) {
   if (dealsInput) {
     const fn = () => {
       state.deals = Math.max(12, Math.min(80, Math.round(Number(dealsInput.value) || 42)));
-      sync();
+      sync(true);
     };
     dealsInput.addEventListener("input", fn);
     cleanups.push(() => dealsInput.removeEventListener("input", fn));
   }
 
-  sync();
+  sync(false);
 }
 
 // ============================================================================
@@ -507,7 +524,7 @@ function initKvartsLab(root, dispatcher, cleanups) {
   const fluxEl = root.querySelector("[data-kv-flux]");
   const badgeEl = root.querySelector("[data-kv-badge]");
 
-  function sync() {
+  function sync(userInitiated = false) {
     const kInfo = KELVINS[state.kelvin] || KELVINS[3500];
     const nInfo = NODES[state.node] || NODES.lens;
     root.style.setProperty("--lab-color", kInfo.hex);
@@ -538,7 +555,7 @@ function initKvartsLab(root, dispatcher, cleanups) {
       intensity: Number((state.dim / 100).toFixed(2)),
       explode: Number((state.explodePct / 100).toFixed(3)),
       node: state.node,
-    });
+    }, { mount: userInitiated });
   }
 
   kelvinBtns.forEach((btn) => {
@@ -546,7 +563,7 @@ function initKvartsLab(root, dispatcher, cleanups) {
       const k = Number(btn.dataset.kvKelvin);
       if (KELVINS[k]) {
         state.kelvin = k;
-        sync();
+        sync(true);
       }
     };
     btn.addEventListener("click", fn);
@@ -556,7 +573,7 @@ function initKvartsLab(root, dispatcher, cleanups) {
   if (dimInput) {
     const fn = () => {
       state.dim = Math.max(10, Math.min(100, Math.round(Number(dimInput.value) || 75)));
-      sync();
+      sync(true);
     };
     dimInput.addEventListener("input", fn);
     cleanups.push(() => dimInput.removeEventListener("input", fn));
@@ -565,7 +582,7 @@ function initKvartsLab(root, dispatcher, cleanups) {
   if (explodeInput) {
     const fn = () => {
       state.explodePct = Math.max(0, Math.min(100, Math.round(Number(explodeInput.value) || 0)));
-      sync();
+      sync(true);
     };
     explodeInput.addEventListener("input", fn);
     cleanups.push(() => explodeInput.removeEventListener("input", fn));
@@ -576,14 +593,14 @@ function initKvartsLab(root, dispatcher, cleanups) {
       const key = btn.dataset.kvNode;
       if (NODES[key]) {
         state.node = key;
-        sync();
+        sync(true);
       }
     };
     btn.addEventListener("click", fn);
     cleanups.push(() => btn.removeEventListener("click", fn));
   });
 
-  sync();
+  sync(false);
 }
 
 // ============================================================================
@@ -611,7 +628,7 @@ function initAtlantLab(root, dispatcher, cleanups) {
   const viewEl = root.querySelector("[data-atl-view]");
   const badgeEl = root.querySelector("[data-atl-badge]");
 
-  function sync() {
+  function sync(userInitiated = false) {
     const s = SUN_MODES[state.light] || SUN_MODES.morning;
     root.style.setProperty("--lab-color", s.color);
 
@@ -648,7 +665,7 @@ function initAtlantLab(root, dispatcher, cleanups) {
       light: state.light,
       floor: state.floor,
       explode: state.explode,
-    });
+    }, { mount: userInitiated });
   }
 
   sunBtns.forEach((btn) => {
@@ -656,7 +673,7 @@ function initAtlantLab(root, dispatcher, cleanups) {
       const k = btn.dataset.atlSun;
       if (SUN_MODES[k]) {
         state.light = k;
-        sync();
+        sync(true);
       }
     };
     btn.addEventListener("click", fn);
@@ -666,7 +683,7 @@ function initAtlantLab(root, dispatcher, cleanups) {
   if (floorInput) {
     const fn = () => {
       state.floor = Math.max(2, Math.min(14, Math.round(Number(floorInput.value) || 9)));
-      sync();
+      sync(true);
     };
     floorInput.addEventListener("input", fn);
     cleanups.push(() => floorInput.removeEventListener("input", fn));
@@ -675,13 +692,13 @@ function initAtlantLab(root, dispatcher, cleanups) {
   explodeBtns.forEach((btn) => {
     const fn = () => {
       state.explode = Number(btn.dataset.atlExplode) ? 1 : 0;
-      sync();
+      sync(true);
     };
     btn.addEventListener("click", fn);
     cleanups.push(() => btn.removeEventListener("click", fn));
   });
 
-  sync();
+  sync(false);
 }
 
 // ============================================================================

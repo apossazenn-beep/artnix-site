@@ -253,6 +253,7 @@ const state = {
   activeScene: 'system',
   scrollProgress: 0,
   rafPaused: false,
+  smoothStepping: false,
   rafId: null,
   lastFrameTs: 0,
   lastDemoTime: null,
@@ -533,7 +534,7 @@ function wireTablist(selector, triggerAttr, onSelect, isVertical = false) {
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => {
         onSelect(tab.getAttribute(triggerAttr));
-        if (state.rafPaused) {
+        if (state.rafPaused && !state.smoothStepping) {
           scene3d.snapToTargets();
         }
       });
@@ -878,11 +879,25 @@ window.__FLAGSHIP_CAPTURE__ = {
     startRafLoop();
   },
 
+  setSmoothStepping(enabled) {
+    state.smoothStepping = Boolean(enabled);
+  },
+
+  getSectionStops() {
+    return measureSectionStops();
+  },
+
+  setScrollProgressSmooth(progress) {
+    measureSectionStops();
+    setScrollProgressDeterministic(progress);
+    state.demoJustRendered = false;
+  },
+
   setScrollProgress(progress) {
     measureSectionStops();
     setScrollProgressDeterministic(progress);
     state.demoJustRendered = false;
-    if (state.rafPaused) {
+    if (state.rafPaused && !state.smoothStepping) {
       scene3d.snapToTargets();
     }
   },
@@ -890,7 +905,7 @@ window.__FLAGSHIP_CAPTURE__ = {
   setPointer(nx, ny) {
     scene3d.setPointer(nx, ny);
     state.demoJustRendered = false;
-    if (state.rafPaused) {
+    if (state.rafPaused && !state.smoothStepping) {
       scene3d.renderStep(1 / 60);
     }
   },
@@ -898,7 +913,7 @@ window.__FLAGSHIP_CAPTURE__ = {
   triggerMode(modeKey) {
     triggerMode(modeKey, { immediate: state.rafPaused });
     state.demoJustRendered = false;
-    if (state.rafPaused) {
+    if (state.rafPaused && !state.smoothStepping) {
       scene3d.snapToTargets();
     }
   },

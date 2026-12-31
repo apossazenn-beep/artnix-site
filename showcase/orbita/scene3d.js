@@ -11,7 +11,7 @@ const MODES = {
       [0.26, -0.58, 0.42]
     ],
     spinScale: 1.0,
-    pulseSpeed: 0.52,
+    pulseSpeed: 0.22,
     noiseAmp: 0.044,
     riskBeacon: 0.0
   },
@@ -25,7 +25,7 @@ const MODES = {
       [0.12, -0.12, 0.05]
     ],
     spinScale: 0.58,
-    pulseSpeed: 0.28,
+    pulseSpeed: 0.14,
     noiseAmp: 0.022,
     riskBeacon: 0.0
   },
@@ -39,7 +39,7 @@ const MODES = {
       [0.44, 0.68, -0.52]
     ],
     spinScale: 0.84,
-    pulseSpeed: 0.44,
+    pulseSpeed: 0.19,
     noiseAmp: 0.064,
     riskBeacon: 1.0
   }
@@ -134,7 +134,7 @@ float snoise(vec3 v) {
 }
 
 float evalDisplacement(vec3 p) {
-  vec3 flow = vec3(uTime * 0.24, -uTime * 0.18, uTime * 0.14);
+  vec3 flow = vec3(uTime * 0.12, -uTime * 0.09, uTime * 0.07);
   float n1 = snoise(p * uNoiseFreq + flow);
   float n2 = snoise(p * (uNoiseFreq * 1.65) - flow * 0.9);
   float d = (n1 * 0.80 + n2 * 0.20) * uNoiseAmp;
@@ -240,7 +240,7 @@ void main() {
   vec3 V = normalize(vViewPosition);
   float facing = clamp(dot(N, V), 0.0, 1.0);
   float rim = pow(1.0 - facing, 2.2);
-  float pulse = 0.90 + 0.10 * sin(uTime * 1.8);
+  float pulse = 0.90 + 0.10 * sin(uTime * 0.9);
   vec3 hotCore = mix(uColorA, uColorB, pow(facing, 0.85));
   hotCore = mix(hotCore, vec3(0.95, 0.97, 1.0), pow(facing, 2.4) * 0.85);
   hotCore += uColorB * rim * 0.45;
@@ -312,7 +312,7 @@ uniform float uTime;
 varying vec2 vUv;
 
 void main() {
-  float gleam = 0.74 + 0.26 * sin(vUv.x * 12.56637 - uTime * 1.35);
+  float gleam = 0.74 + 0.26 * sin(vUv.x * 12.56637 - uTime * 0.65);
   vec3 col = mix(uColorA, uColorB, 0.45 + 0.38 * uHighlight);
   float alpha = (0.24 + uHighlight * 0.62) * gleam;
   gl_FragColor = vec4(col * (0.85 + uHighlight * 1.05), alpha);
@@ -345,7 +345,7 @@ void main() {
   float p3 = pulsePacket(vUv.x, fract(travel + 0.24), 12.0, uDirection) * 0.68;
   float intensity = max(max(p1, p2), p3);
 
-  float beacon = 1.0 + uRiskBeacon * 0.36 * (0.5 + 0.5 * sin(uTime * 5.0 + uPhaseOffset * 6.283));
+  float beacon = 1.0 + uRiskBeacon * 0.36 * (0.5 + 0.5 * sin(uTime * 2.4 + uPhaseOffset * 6.283));
   float boost = (0.95 + uHighlight * 1.10) * beacon;
 
   vec3 headCol = vec3(0.96, 0.98, 1.0);
@@ -378,7 +378,7 @@ varying vec2 vUv;
 
 void main() {
   float edgeFade = smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.88, vUv.y);
-  float flow = fract(vUv.y + uTime * 0.44 + uPhase);
+  float flow = fract(vUv.y + uTime * 0.24 + uPhase);
   float signal = exp(-pow((flow - 0.5) * 4.4, 2.0));
   vec3 col = mix(uColorA, uColorB, signal);
   float alpha = uOpacity * edgeFade * (0.44 + signal * 0.92);
@@ -405,13 +405,13 @@ varying float vAlpha;
 
 void main() {
   vec3 pos = position;
-  float angle = uTime * (0.045 + aSeed * 0.03) * uSpinSpeed;
+  float angle = uTime * (0.032 + aSeed * 0.022) * uSpinSpeed;
   float cs = cos(angle);
   float sn = sin(angle);
   vec2 rotated = mat2(cs, -sn, sn, cs) * pos.xz;
   pos.x = rotated.x;
   pos.z = rotated.y;
-  pos.y += sin(uTime * 0.55 + aSeed * 6.283) * 0.12;
+  pos.y += sin(uTime * 0.24 + aSeed * 6.283) * 0.09;
 
   pos.x += uPointer.x * (0.32 + aSeed * 0.45) * uPointerInfluence;
   pos.y += uPointer.y * (0.26 + aSeed * 0.35) * uPointerInfluence;
@@ -744,7 +744,7 @@ export class OrbitaScene3D {
         innerR: 1.77,
         pulseDir: 1.0,
         phase: 0.08,
-        baseSpin: 0.24,
+        baseSpin: 0.095,
         ticksCount: 16,
         tickScale: [0.015, 0.054, 0.012],
         outerWire: false
@@ -761,7 +761,7 @@ export class OrbitaScene3D {
         innerR: 2.24,
         pulseDir: -1.0,
         phase: 0.41,
-        baseSpin: -0.17,
+        baseSpin: -0.072,
         ticksCount: 24,
         tickScale: [0.020, 0.082, 0.014],
         outerWire: false
@@ -778,7 +778,7 @@ export class OrbitaScene3D {
         innerR: 2.72,
         pulseDir: 1.0,
         phase: 0.72,
-        baseSpin: 0.12,
+        baseSpin: 0.055,
         ticksCount: 0,
         tickScale: [0, 0, 0],
         outerWire: true
@@ -1293,9 +1293,9 @@ export class OrbitaScene3D {
     this.dragPitchCurr = lerpNum(this.dragPitchCurr, this.dragPitchTarget, fFast);
 
     if (this.embedMode === 'hero') {
-      this.autoOrbitYaw += dt * 0.085 * this.currentSpinScale * motionScale;
+      this.autoOrbitYaw += dt * 0.055 * this.currentSpinScale * motionScale;
     } else if (this.embedMode === 'lab' && !this.isDragging) {
-      this.autoOrbitYaw += dt * 0.11 * this.currentSpinScale * this.labSpeedMulCurr * motionScale;
+      this.autoOrbitYaw += dt * 0.062 * this.currentSpinScale * this.labSpeedMulCurr * motionScale;
     }
 
     const ptrScale = this.reducedMotion ? 0.0 : 1.0;
@@ -1345,7 +1345,7 @@ export class OrbitaScene3D {
       this.ringHighlights[i] = lerpNum(this.ringHighlights[i], targetHl, fMid);
 
       const cfg = this.ringConfigs[i];
-      const embedBoost = this.embedMode === 'hero' ? 0.52 : (this.embedMode === 'lab' ? 0.72 * this.labSpeedMulCurr : 1.0);
+      const embedBoost = this.embedMode === 'hero' ? 0.92 : (this.embedMode === 'lab' ? 0.85 * this.labSpeedMulCurr : 1.0);
       this.ringSpinAngles[i] += dt * cfg.baseSpin * this.currentSpinScale * embedBoost * motionScale;
     }
 
@@ -1387,20 +1387,20 @@ export class OrbitaScene3D {
     } else {
       this.orbitaRoot.rotation.set(
         pointerTiltX,
-        pointerTiltY + Math.sin(this.time * 0.24) * 0.08 * (1 - stage.morphFactor * 0.6),
+        pointerTiltY + Math.sin(this.time * 0.15) * 0.07 * (1 - stage.morphFactor * 0.6),
         crmDiagonalRoll
       );
     }
 
     this.coreGroup.scale.setScalar(this.coreScaleCurr);
-    this.coreMesh.rotation.y = this.time * 0.16;
-    this.coreMesh.rotation.x = Math.sin(this.time * 0.22) * 0.10;
-    this.innerCoreMesh.rotation.y = -this.time * 0.34;
-    this.innerCoreMesh.rotation.z = this.time * 0.20;
-    this.latticeMesh.rotation.y = -this.time * 0.22;
-    this.latticeMesh.rotation.x = this.time * 0.15;
-    this.meridianMesh.rotation.z = this.time * 0.42;
-    this.meridianMesh.rotation.y = this.time * 0.18;
+    this.coreMesh.rotation.y = this.time * 0.072;
+    this.coreMesh.rotation.x = Math.sin(this.time * 0.10) * 0.10;
+    this.innerCoreMesh.rotation.y = -this.time * 0.15;
+    this.innerCoreMesh.rotation.z = this.time * 0.09;
+    this.latticeMesh.rotation.y = -this.time * 0.10;
+    this.latticeMesh.rotation.x = this.time * 0.068;
+    this.meridianMesh.rotation.z = this.time * 0.19;
+    this.meridianMesh.rotation.y = this.time * 0.082;
 
     this.coreMat.uniforms.uTime.value = this.time;
     this.coreMat.uniforms.uNoiseAmp.value = this.currentNoiseAmp;
@@ -1482,7 +1482,7 @@ export class OrbitaScene3D {
     this.verticalLinksGroup.visible = this.linksOpacityCurr > 0.005;
     if (this.verticalLinksGroup.visible) {
       this.verticalLinksGroup.rotation.x = -0.14 * stage.morphFactor;
-      this.verticalLinksGroup.rotation.y = this.time * 0.08;
+      this.verticalLinksGroup.rotation.y = this.time * 0.045;
       for (const lMat of this.linkMats) {
         lMat.uniforms.uColorA.value.copy(this.currentColorA);
         lMat.uniforms.uColorB.value.copy(this.currentColorB);
@@ -1497,7 +1497,7 @@ export class OrbitaScene3D {
     this.particleMat.uniforms.uColorB.value.copy(this.currentColorB);
     this.particleMat.uniforms.uPointer.value.set(this.pointerCurrent.x, this.pointerCurrent.y);
     this.particleMat.uniforms.uPointerInfluence.value = lerpNum(0.45, 1.15, stage.toPilot);
-    this.particleMat.uniforms.uSpinSpeed.value = this.currentSpinScale;
+    this.particleMat.uniforms.uSpinSpeed.value = this.currentSpinScale * 0.4;
   }
 
   getTriangleCount() {

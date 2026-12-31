@@ -1195,12 +1195,12 @@ main,
 
   .ambient-veil {
     background:
-      linear-gradient(180deg, rgba(7, 11, 20, 0) 0%, rgba(7, 11, 20, 0.06) 28%, rgba(7, 11, 20, 0.62) 48%, rgba(7, 11, 20, 0.80) 100%);
+      linear-gradient(180deg, rgba(7, 11, 20, 0) 0%, rgba(7, 11, 20, 0.08) 26%, rgba(7, 11, 20, 0.78) 39%, rgba(7, 11, 20, 0.93) 54%, rgba(7, 11, 20, 0.96) 100%);
   }
 
   .scene-hero {
     align-items: flex-start;
-    padding-top: clamp(238px, 29.5svh, 260px);
+    padding-top: clamp(296px, 36.5svh, 330px);
     padding-bottom: 44px;
   }
 
@@ -1260,7 +1260,7 @@ main,
   }
 
   .scene-contours {
-    padding-top: clamp(238px, 31svh, 286px);
+    padding-top: clamp(344px, 42.5svh, 386px);
     padding-bottom: 64px;
   }
 

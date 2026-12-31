@@ -144,6 +144,7 @@ function initAtlantEmbed(embedMode) {
       }
     }
   }
+  window.__atlantEmbed = { scene3d, setPaused };
 
   window.addEventListener('message', (event) => {
     const msg = event.data;
